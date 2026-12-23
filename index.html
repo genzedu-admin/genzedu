@@ -28,6 +28,12 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
 
 /* Tên người dùng trong lời chào: nhấn bằng màu chữ, không dùng nền */
 .hero .greeting strong{display:inline-block;margin:0 0 0 8px;padding:0;border:0;border-radius:0;background:none;color:#ffad72;font-size:inherit;line-height:inherit;font-weight:900;letter-spacing:.2px;box-shadow:none;vertical-align:baseline}
+
+/* Giữ "Xin chào, Tên người dùng!" trên cùng một hàng */
+.hero .greeting-head{display:flex;flex-direction:row;align-items:baseline;justify-content:flex-start;gap:8px;flex-wrap:wrap;width:100%}
+.hero .greeting-head .greeting-line{display:inline;font-size:clamp(23px,2.5vw,32px);margin:0;white-space:nowrap}
+.hero .greeting-head strong{display:inline;margin:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none;color:#ffad72;font-size:clamp(36px,4.8vw,58px);line-height:1.25;white-space:nowrap}
+.hero .greeting-mark{display:inline;font-size:clamp(25px,3vw,39px);font-weight:900;color:#eaf4ff;margin:0}
 </style>
 </head>
 <body>
@@ -49,7 +55,7 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
 <main id="home">
 <header class="top"><div style="display:flex;align-items:center"><button class="mobile-menu" id="menuBtn" aria-label="Mở menu">☰</button><div class="crumb">GenZ Edu &nbsp;/&nbsp; <b>Tổng quan</b></div></div><div class="tools"><div class="login-user" id="loginUser" hidden><span class="login-user-name" id="loginUserName"></span><button class="logout-btn" id="logoutBtn" type="button">Đăng xuất</button></div><label class="search"><input id="search" placeholder="Tìm kiếm tri thức..."></label><button class="circle" onclick="notify('Bạn chưa có thông báo mới.')" aria-label="Thông báo">♧</button><button class="login-trigger" id="loginOpen" type="button">Đăng nhập</button></div></header>
 <div class="content">
-<section class="section welcome-block" id="welcome"><div class="hero"><div class="hero-copy"><div class="greeting"><span class="greeting-line">Xin chào,</span> <strong id="userGreetingName">bạn</strong>!<span class="greeting-message">Chào mừng bạn đến với GenZ Edu! Đây là không gian học tập và kết nối dành cho những tâm hồn ham khám phá. Hãy cùng bắt đầu hành trình mới, nuôi dưỡng đam mê, mở rộng tri thức và tạo nên những dấu ấn của riêng bạn nhé!</span></div></div></div></section>
+<section class="section welcome-block" id="welcome"><div class="hero"><div class="hero-copy"><div class="greeting"><div class="greeting-head"><span class="greeting-line">Xin chào,</span><strong id="userGreetingName">bạn</strong><span class="greeting-mark">!</span></div><span class="greeting-message">Chào mừng bạn đến với GenZ Edu! Đây là không gian học tập và kết nối dành cho những tâm hồn ham khám phá. Hãy cùng bắt đầu hành trình mới, nuôi dưỡng đam mê, mở rộng tri thức và tạo nên những dấu ấn của riêng bạn nhé!</span></div></div></div></section>
 <section class="section" id="genz-news"><div class="heading"><div><h3>Bảng tin GenZ</h3><p>Cập nhật thông báo, hoạt động và những tin tức mới từ hệ sinh thái.</p></div><a href="#genz-news">Xem tất cả</a></div><div class="empty-content">Chưa có bản tin nào được đăng tải.</div></section>
 <section class="section" id="featured-articles"><div class="heading"><div><h3>Bài viết nổi bật</h3><p>Những câu chuyện, góc nhìn và tri thức truyền cảm hứng học tập.</p></div><a href="#featured-articles">Khám phá bài viết</a></div><div class="empty-content">Chưa có bài viết nổi bật nào.</div></section>
 <section class="section"><div class="heading"><div><h3>GenZ Edu – Trong tầm nhìn</h3><p>Một hệ sinh thái, nhiều hành trình, không giới hạn lĩnh vực.</p></div></div><div class="values">
