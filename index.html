@@ -80,7 +80,9 @@ const side=document.querySelector('.side'),overlay=document.getElementById('side
 function closeMenu(){side.classList.remove('open');overlay.classList.remove('show')}
 function updateSidebarForUser(user){
  const ownerSpace=document.getElementById('ownerSpace');
- if(ownerSpace) ownerSpace.hidden=!(user && user.isOwner===true);\n const ownerSettings=document.getElementById("owner-settings");\n if(ownerSettings) ownerSettings.hidden=!(user && user.isOwner===true);
+ if(ownerSpace) ownerSpace.hidden=!(user && user.isOwner===true);
+ const ownerSettings=document.getElementById("owner-settings");
+ if(ownerSettings) ownerSettings.hidden=!(user && user.isOwner===true);
 }
 // Không gian Thầy Hiếu GenZ mặc định được ẩn; chỉ hiển thị sau khi hệ thống đăng nhập xác thực đúng tài khoản chủ sở hữu.
 document.getElementById('menuBtn').addEventListener('click',()=>{side.classList.add('open');overlay.classList.add('show')});
