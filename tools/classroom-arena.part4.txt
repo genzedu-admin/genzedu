@@ -8722,7 +8722,7 @@ d(e, n);
                     const gameId = String(event.data.payload?.gameId || "");
                     if (dB.some(game => game.id === gameId)) Rm(gameId);
                 }
-            }),,
+            }),
             requestAnimationFrame(qm);
         </script>
         <style rel="stylesheet" crossorigin>
