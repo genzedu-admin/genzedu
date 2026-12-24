@@ -14,7 +14,7 @@ Deno.serve(async (req) => {
 
   try {
     const { genz_id, password } = await req.json();
-    if (typeof genz_id !== "string" || !/^GZ-\d{6,}$/.test(genz_id.trim().toUpperCase()) ||
+    if (typeof genz_id !== "string" || !/^[a-z0-9]{2,50}$/.test(genz_id.trim().toLowerCase()) ||
         typeof password !== "string" || password.length < 1) {
       return new Response(JSON.stringify({ error: "Vui lòng nhập GenZ ID và mật khẩu hợp lệ." }), {
         status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -27,7 +27,7 @@ Deno.serve(async (req) => {
     const admin = createClient(url, serviceKey, { auth: { persistSession: false } });
 
     const { data: email, error: lookupError } = await admin
-      .rpc("resolve_genzedu_login_email", { p_genz_id: genz_id.trim().toUpperCase() });
+      .rpc("resolve_genzedu_login_email", { p_genz_id: genz_id.trim().toLowerCase() });
 
     if (lookupError || !email) {
       return new Response(JSON.stringify({ error: "GenZ ID hoặc mật khẩu không chính xác." }), {
