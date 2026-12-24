@@ -6128,13 +6128,13 @@ $$\\text{Fe} + \\text{HCl} \\rightarrow \\text{FeCl}_2 + \\text{H}_2\\uparrow$$`
                 ),
                 i
             }
-            function _B(e=`cls_demo_8a1`, t=`Lớp 8A1 (Mẫu)`) {
+            function _B(e=`cls_genzedu_current`, t=`Lớp đang chọn`) {
                 return {
                     id: e,
                     name: t,
-                    students: gB(cB),
+                    students: [],
                     calledIds: [],
-                    isSample: !0
+                    isSample: !1
                 }
             }
             var vB = {
@@ -6159,8 +6159,8 @@ $$\\text{Fe} + \\text{HCl} \\rightarrow \\text{FeCl}_2 + \\text{H}_2\\uparrow$$`
                   , r = null
                   , i = null
                   , a = {
-                    activeClassId: `cls_demo_8a1`,
-                    classes: [_B(`cls_demo_8a1`, `Lớp 8A1 (Mẫu)`)],
+                    activeClassId: `cls_genzedu_current`,
+                    classes: [_B()],
                     questions: lB.slice(),
                     settings: {
                         ...vB
@@ -6269,13 +6269,9 @@ $$\\text{Fe} + \\text{HCl} \\rightarrow \\text{FeCl}_2 + \\text{H}_2\\uparrow$$`
                         if (t.empty) {
                             if (i !== e.uid) {
                                 i = e.uid;
-                                let t = _B(`cls_${e.uid.slice(0, 8)}_${Date.now()}`, `Lớp 8A1`);
-                                t.isSample = !1,
+                                let t = _B(`cls_genzedu_current`, `Lớp đang chọn`);
                                 a.classes = [t],
-                                a.activeClassId = t.id,
-                                c(t, !0).catch( () => {}
-                                ),
-                                f().catch( () => {}
+                                a.activeClassId = t.id;
                                 )
                             }
                             return
@@ -6285,7 +6281,7 @@ $$\\text{Fe} + \\text{HCl} \\rightarrow \\text{FeCl}_2 + \\text{H}_2\\uparrow$$`
                             return {
                                 id: e.id,
                                 name: t.name || `Lớp mới`,
-                                students: Array.isArray(t.students) && t.students.length > 0 ? t.students : gB(cB),
+                                students: Array.isArray(t.students) ? t.students : [],
                                 calledIds: Array.isArray(t.calledIds) ? t.calledIds : [],
                                 _persisted: !0
                             }
@@ -6337,8 +6333,8 @@ $$\\text{Fe} + \\text{HCl} \\rightarrow \\text{FeCl}_2 + \\text{H}_2\\uparrow$$`
                             B.emit(`auth_changed`, t),
                             t ? p(t) : (s(),
                             i = null,
-                            a.classes = [_B(`cls_demo_8a1`, `Lớp 8A1 (Mẫu)`)],
-                            a.activeClassId = `cls_demo_8a1`,
+                            a.classes = [_B()],
+                            a.activeClassId = `cls_genzedu_current`,
                             a.questions = lB.slice(),
                             B.emit(`classes_changed`, m.getClassesMeta()),
                             B.emit(`students_changed`, m.getSummary()),
