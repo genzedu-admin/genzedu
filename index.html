@@ -58,7 +58,7 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
 .settings-group>.settings-fields{margin-bottom:14px}
 .settings-group>.save-settings{margin-bottom:18px}
 .class-add-row{display:flex;gap:9px;align-items:center}
-.class-add-row input{flex:1;min-width:0;border:1px solid #dce7f2;border-radius:9px;padding:11px 12px;font:14px "Mali",sans-serif}
+.class-add-row input{flex:1;min-width:0;width:0;border:1px solid #dce7f2;border-radius:9px;padding:11px 12px;font:14px "Mali",sans-serif}
 .managed-class-list{display:grid;gap:7px;margin:13px 0}
 .managed-class-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;background:#f5f9fd;border:1px solid #e7eef6;border-radius:9px;color:#45627f;font-size:13px}
 .managed-class-row button{border:0;background:#fff;color:#b45c54;border-radius:7px;padding:6px 9px;font:800 11px "Mali",sans-serif;cursor:pointer}
@@ -102,10 +102,10 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
 <a href="#literature">▤<b>Thư viện học liệu</b></a><a href="#teacher">▣<b>Teacher Studio</b></a><a href="#community">◌<b>Cộng đồng</b></a><a href="#technology">✧<b>AI & sáng tạo</b></a>
 </div></section></div>
 </div>
-<section class="admin-review app-page" id="adminCenter" hidden><div id="admin"><h2 style="margin:0 0 6px;color:#174477;font-size:21px">Trung tâm quản trị</h2><p style="margin:0 0 20px;color:#8799ad;font-size:13px">Không gian quản lý hệ thống dành riêng cho Founder và Quản trị viên.</p><h3 style="margin:0 0 6px;color:#174477">Phê duyệt tài khoản</h3><p style="margin:0 0 12px;color:#8799ad;font-size:12px">Các đăng ký đang chờ quản trị viên xét duyệt.</p><div id="pendingAccounts"></div><div class="bulk-create"><h3>Quản lý tài khoản · Tạo tài khoản hàng loạt</h3><p>Dán dữ liệu từ Excel theo 3 cột: Họ tên · Lớp · Email. Mỗi dòng một tài khoản, tối đa 200 tài khoản/lần.</p><label>Loại tài khoản<select id="bulkAccountType"><option value="learner">Học sinh</option><option value="teacher">Giáo viên</option><option value="admin">Quản trị viên (chỉ Founder)</option></select></label><label>Lớp mặc định<select id="bulkDefaultClass"><option value="">Đang tải danh sách lớp…</option></select></label><p class="class-manager-note">Nếu cột Lớp trong Excel để trống, hệ thống sẽ tự dùng lớp mặc định đã chọn. Nếu có ghi lớp riêng, lớp trong Excel được ưu tiên.</p><label>Danh sách Excel<textarea id="bulkRows" rows="7" placeholder="Nguyễn Văn An&#9;6/10&#9;an@example.com&#10;Trần Thị Bình&#9;&#9;binh@example.com"></textarea></label><button type="button" id="bulkCreateBtn">Tạo tài khoản</button><div id="bulkResult" aria-live="polite"></div></div></div></section>
+<section class="admin-review app-page" id="adminCenter" hidden><div id="admin"><h2 style="margin:0 0 6px;color:#174477;font-size:21px">Trung tâm quản trị</h2><p style="margin:0 0 20px;color:#8799ad;font-size:13px">Không gian quản lý hệ thống dành riêng cho Founder và Quản trị viên.</p><h3 style="margin:0 0 6px;color:#174477">Phê duyệt tài khoản</h3><p style="margin:0 0 12px;color:#8799ad;font-size:12px">Các đăng ký đang chờ quản trị viên xét duyệt.</p><div id="pendingAccounts"></div><div class="bulk-create"><h3>Quản lý tài khoản · Tạo tài khoản hàng loạt</h3><p>Dán dữ liệu từ Excel theo 3 cột: Họ tên · Lớp · Email. Mỗi dòng một tài khoản, tối đa 200 tài khoản/lần.</p><label>Loại tài khoản<select id="bulkAccountType"><option value="learner">Học sinh</option><option value="teacher">Giáo viên</option><option value="admin">Quản trị viên (chỉ Founder)</option></select></label><label>Năm học<select id="bulkAcademicYear"><option value="2026-2027">2026-2027</option></select></label><label>Lớp mặc định<select id="bulkDefaultClass"><option value="">Đang tải danh sách lớp…</option></select></label><p class="class-manager-note">Nếu cột Lớp trong Excel để trống, hệ thống sẽ tự dùng lớp mặc định đã chọn. Nếu có ghi lớp riêng, lớp trong Excel được ưu tiên.</p><label>Danh sách Excel<textarea id="bulkRows" rows="7" placeholder="Nguyễn Văn An&#9;6/10&#9;an@example.com&#10;Trần Thị Bình&#9;&#9;binh@example.com"></textarea></label><button type="button" id="bulkCreateBtn">Tạo tài khoản</button><div id="bulkResult" aria-live="polite"></div></div></div></section>
 <div class="app-page" id="ownerPage" hidden><section class="owner-settings" id="owner-settings"><h2 style="margin:0 0 14px;color:#174477;font-size:21px">Không gian quản lý của Thầy Hiếu GenZ</h2>
 <details class="settings-group"><summary>Cài đặt nhận diện chân trang</summary><p>Quản lý dòng ghi nhận tác giả và tên phiên bản hiển thị ở cuối website.</p><div class="settings-fields"><label for="footerCreditInput">Dòng ghi nhận tác giả<input id="footerCreditInput" maxlength="120" value="Dự án dạy học số được thiết kế bởi #thayHieuGenZ | 2025"></label><label for="footerVersionInput">Tên phiên bản<input id="footerVersionInput" maxlength="60" value="Phiên bản 1.0.0"></label></div><button class="save-settings" id="saveFooterSettings" type="button">Lưu cài đặt</button></details>
-<details class="settings-group"><summary>Danh sách lớp học</summary><p>Quản lý danh sách lớp dùng chung. Danh sách này sẽ tự đồng bộ sang giao diện tạo tài khoản hàng loạt.</p><div class="class-manager"><div class="class-add-row"><input id="newClassName" maxlength="30" placeholder="Ví dụ: 6/10"><button class="save-settings" id="addClassBtn" type="button">Thêm lớp</button></div><div id="managedClassList" class="managed-class-list">Đang tải danh sách lớp…</div><p id="classManagerNote" class="class-manager-note" aria-live="polite"></p></div></details></section></div>
+<details class="settings-group"><summary>Danh sách lớp học</summary><p>Quản lý danh sách lớp dùng chung. Danh sách này sẽ tự đồng bộ sang giao diện tạo tài khoản hàng loạt.</p><div class="class-manager"><div class="class-add-row"><input id="newClassName" maxlength="30" placeholder="Ví dụ: 6/10"><input id="newClassYear" maxlength="9" placeholder="Năm học 2026-2027" value="2026-2027"><button class="save-settings" id="addClassBtn" type="button">Thêm lớp</button></div><div id="managedClassList" class="managed-class-list">Đang tải danh sách lớp…</div><p id="classManagerNote" class="class-manager-note" aria-live="polite"></p></div></details></section></div>
 <footer><div class="footer-brand"><div class="footer-credit" id="footerCredit">Dự án dạy học số được thiết kế bởi <strong>#thayHieuGenZ</strong> | 2025</div><div class="footer-version" id="footerVersion">Phiên bản 1.0.0</div></div></footer>
 </div></main></div>
 <div class="login-modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><div class="login-card"><button class="login-close" id="loginClose" type="button" aria-label="Đóng">×</button><div class="login-brand" id="loginTitle">Gen<span>Z</span> Edu</div><p class="login-subtitle">Một tài khoản – một GenZ ID – mở ra hành trình tri thức của bạn.</p><div class="auth-tabs"><button type="button" class="active" id="tabLogin">Đăng nhập</button><button type="button" id="tabRegister">Tạo tài khoản</button></div><form class="login-form auth-pane" id="loginForm"><label>GenZ ID<input id="loginId" autocomplete="username" placeholder="Ví dụ: nvan610" required></label><label>Mật khẩu<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required></label><button class="login-submit" type="submit">Đăng nhập</button></form><form class="login-form auth-pane" id="registerForm" hidden><label>Họ và tên<input id="registerName" autocomplete="name" placeholder="Nhập họ và tên" required maxlength="100"></label><label>Lớp học<input id="registerClass" autocomplete="off" placeholder="Ví dụ: 6/10" required maxlength="20"></label><label>Email liên hệ<input id="registerEmail" type="email" autocomplete="email" placeholder="name@example.com" required></label><label>Số điện thoại <span style="font-weight:500;color:#91a2b5">(không bắt buộc)</span><input id="registerPhone" type="tel" autocomplete="tel" placeholder="Số điện thoại"></label><label>Mật khẩu<input id="registerPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Tối thiểu 8 ký tự" required></label><label>Nhập lại mật khẩu<input id="registerPassword2" type="password" autocomplete="new-password" minlength="8" placeholder="Nhập lại mật khẩu" required></label><button class="login-submit" type="submit">Gửi đăng ký</button></form><div class="login-note" id="authNote">Đăng nhập bằng GenZ ID và mật khẩu. Nếu chưa có tài khoản, hãy chọn Tạo tài khoản.</div></div></div><div class="side-overlay" id="sideOverlay"></div><div class="toast" id="toast" role="status"></div>
@@ -353,59 +353,68 @@ registerForm.addEventListener('submit',async e=>{
 });
 
 let genzEduClasses=[];
+function currentAcademicYear(){return document.getElementById('bulkAcademicYear')?.value||'2026-2027';}
+function renderAcademicYears(){
+ const select=document.getElementById('bulkAcademicYear');if(!select)return;
+ const previous=select.value;const years=[...new Set(genzEduClasses.map(x=>x.academic_year))].filter(Boolean).sort().reverse();
+ if(!years.includes('2026-2027'))years.unshift('2026-2027');
+ select.replaceChildren();years.forEach(y=>{const o=document.createElement('option');o.value=y;o.textContent=y;select.append(o);});
+ if(years.includes(previous))select.value=previous;
+}
 function renderClassOptions(){
- const select=document.getElementById('bulkDefaultClass');
- if(!select)return;
- const previous=select.value;
- select.replaceChildren();
- const empty=document.createElement('option');empty.value='';empty.textContent='— Không đặt lớp mặc định —';select.append(empty);
- genzEduClasses.forEach(item=>{const option=document.createElement('option');option.value=item.class_name;option.textContent=item.class_name;select.append(option);});
- if(genzEduClasses.some(x=>x.class_name===previous))select.value=previous;
+ const select=document.getElementById('bulkDefaultClass');if(!select)return;
+ const previous=select.value;select.replaceChildren();
+ const empty=document.createElement('option');empty.value='';empty.textContent='— Chọn lớp mặc định —';select.append(empty);
+ genzEduClasses.filter(x=>x.academic_year===currentAcademicYear()).forEach(item=>{const option=document.createElement('option');option.value=item.class_name;option.textContent=item.class_name;select.append(option);});
+ if([...select.options].some(x=>x.value===previous))select.value=previous;
 }
 function renderManagedClasses(){
- const list=document.getElementById('managedClassList');if(!list)return;
- list.replaceChildren();
+ const list=document.getElementById('managedClassList');if(!list)return;list.replaceChildren();
  if(!genzEduClasses.length){list.textContent='Chưa có lớp nào. Thầy hãy thêm lớp đầu tiên.';return;}
- genzEduClasses.forEach(item=>{
-  const row=document.createElement('div');row.className='managed-class-row';
-  const name=document.createElement('strong');name.textContent=item.class_name;
-  const del=document.createElement('button');del.type='button';del.textContent='Xóa';
-  del.addEventListener('click',async()=>{
-   if(!window.genzeduCurrentIsOwner){notify('Chỉ Founder mới được quản lý danh sách lớp.');return;}
-   del.disabled=true;
-   const {error}=await supabase.from('genzedu_classes').delete().eq('id',item.id);
-   if(error){document.getElementById('classManagerNote').textContent='Không thể xóa lớp: '+error.message;del.disabled=false;return;}
-   await loadGenZEduClasses();document.getElementById('classManagerNote').textContent='Đã xóa lớp '+item.class_name+'.';
+ const groups={};genzEduClasses.forEach(x=>(groups[x.academic_year]??=[]).push(x));
+ Object.keys(groups).sort().reverse().forEach(year=>{
+  const heading=document.createElement('strong');heading.textContent='Năm học '+year;heading.style.cssText='display:block;margin:12px 0 5px;color:#245b91;font-size:12px';list.append(heading);
+  groups[year].forEach(item=>{
+   const row=document.createElement('div');row.className='managed-class-row';
+   const name=document.createElement('strong');name.textContent=item.class_name;
+   const del=document.createElement('button');del.type='button';del.textContent='Xóa';
+   del.addEventListener('click',async()=>{
+    if(!window.genzeduCurrentIsOwner){notify('Chỉ Founder mới được quản lý danh sách lớp.');return;}
+    del.disabled=true;const {error}=await supabase.from('genzedu_classes').delete().eq('id',item.id);
+    if(error){document.getElementById('classManagerNote').textContent='Không thể xóa lớp: '+error.message;del.disabled=false;return;}
+    await loadGenZEduClasses();document.getElementById('classManagerNote').textContent='Đã xóa lớp '+item.class_name+' ('+item.academic_year+').';
+   });
+   row.append(name,del);list.append(row);
   });
-  row.append(name,del);list.append(row);
  });
 }
 async function loadGenZEduClasses(){
  const list=document.getElementById('managedClassList');
- const {data,error}=await supabase.from('genzedu_classes').select('id,class_name').order('class_name',{ascending:true});
+ const {data,error}=await supabase.from('genzedu_classes').select('id,class_name,academic_year').order('academic_year',{ascending:false}).order('class_name',{ascending:true});
  if(error){if(list)list.textContent='Không tải được danh sách lớp: '+error.message;return;}
- genzEduClasses=data||[];renderManagedClasses();renderClassOptions();
+ genzEduClasses=data||[];renderAcademicYears();renderManagedClasses();renderClassOptions();
 }
+document.getElementById('bulkAcademicYear').addEventListener('change',renderClassOptions);
 document.getElementById('addClassBtn').addEventListener('click',async()=>{
- const input=document.getElementById('newClassName'),note=document.getElementById('classManagerNote');
- const className=input.value.trim().replace(/\s+/g,'');
- if(!className){note.textContent='Thầy hãy nhập tên lớp.';return;}
+ const input=document.getElementById('newClassName'),yearInput=document.getElementById('newClassYear'),note=document.getElementById('classManagerNote');
+ const className=input.value.trim().replace(/\\s+/g,''),academicYear=yearInput.value.trim();
+ if(!className||!/^\\d{4}-\\d{4}$/.test(academicYear)){note.textContent='Thầy hãy nhập tên lớp và năm học theo dạng 2026-2027.';return;}
  if(!window.genzeduCurrentIsOwner){note.textContent='Chỉ Founder mới được thêm lớp.';return;}
  const btn=document.getElementById('addClassBtn');btn.disabled=true;
- const {error}=await supabase.from('genzedu_classes').insert({class_name:className});
+ const {error}=await supabase.from('genzedu_classes').insert({class_name:className,academic_year:academicYear,created_by:(await supabase.auth.getUser()).data.user?.id});
  if(error)note.textContent='Không thể thêm lớp: '+error.message;
- else{input.value='';note.textContent='Đã thêm lớp '+className+' và đồng bộ danh sách.';await loadGenZEduClasses();}
+ else{input.value='';note.textContent='Đã thêm lớp '+className+' · '+academicYear+' và đồng bộ danh sách.';await loadGenZEduClasses();}
  btn.disabled=false;
 });
 document.getElementById('bulkCreateBtn').addEventListener('click',async()=>{
  const btn=document.getElementById('bulkCreateBtn'),out=document.getElementById('bulkResult');
  const raw=document.getElementById('bulkRows').value.trim();
- const rows=raw.split(/\r?\n/).filter(Boolean).map(line=>{const c=line.split(/\t|,/).map(x=>x.trim());return {full_name:c[0]||'',class_name:c[1]||(document.getElementById('bulkAccountType').value==='learner'?document.getElementById('bulkDefaultClass').value:''),email:c[2]||''};});
+ const academicYear=document.getElementById('bulkAcademicYear').value;const rows=raw.split(/\r?\n/).filter(Boolean).map(line=>{const c=line.split(/\t|,/).map(x=>x.trim());return {full_name:c[0]||'',class_name:c[1]||(document.getElementById('bulkAccountType').value==='learner'?document.getElementById('bulkDefaultClass').value:''),email:c[2]||'',academic_year:academicYear};});
  if(!rows.length){out.textContent='Thầy hãy dán danh sách trước.';return;} if(rows.length>200){out.textContent='Mỗi lần chỉ tạo tối đa 200 tài khoản.';return;}
  btn.disabled=true;btn.textContent='Đang tạo tài khoản…';out.textContent='Đang xử lý '+rows.length+' tài khoản…';
- try{const {data,error}=await supabase.functions.invoke('genzedu-bulk-create',{body:{account_type:document.getElementById('bulkAccountType').value,accounts:rows}});if(error)throw error;if(data&&data.error)throw new Error(data.error);
+ try{const {data,error}=await supabase.functions.invoke('genzedu-bulk-create',{body:{account_type:document.getElementById('bulkAccountType').value,academic_year:academicYear,accounts:rows}});if(error)throw error;if(data&&data.error)throw new Error(data.error);
  const created=data.created||[],failed=data.failed||[];out.textContent='Tạo thành công: '+created.length+' · Thất bại: '+failed.length+'\n'+failed.map(x=>'Dòng '+x.row+' ('+x.full_name+'): '+x.error).join('\n');
- if(created.length){const header=['Họ tên','Lớp','Email','GenZ ID','Mật khẩu tạm'];const csv=[header,...created.map(x=>[x.full_name,x.class_name,x.email,x.genz_id,x.temporary_password])].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='GenZ-Edu-tai-khoan.csv';a.click();URL.revokeObjectURL(url);out.textContent+='\nĐã tải danh sách thông tin đăng nhập. Hãy lưu trữ an toàn.';document.getElementById('bulkRows').value='';}
+ if(created.length){const header=['Họ tên','Lớp','Năm học','Email','GenZ ID','Mật khẩu tạm'];const csv=[header,...created.map(x=>[x.full_name,x.class_name,x.academic_year,x.email,x.genz_id,x.temporary_password])].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='GenZ-Edu-tai-khoan.csv';a.click();URL.revokeObjectURL(url);out.textContent+='\nĐã tải danh sách thông tin đăng nhập. Hãy lưu trữ an toàn.';document.getElementById('bulkRows').value='';}
  }catch(e){out.textContent='Không thể tạo tài khoản: '+(e.message||'Lỗi kết nối.');}finally{btn.disabled=false;btn.textContent='Tạo tài khoản';}
 });
 document.getElementById('logoutBtn').addEventListener('click',async()=>{const {error}=await supabase.auth.signOut();if(error){message(error.message,true);return;}setSignedOut();message('Bạn đã đăng xuất khỏi GenZ Edu.');});
