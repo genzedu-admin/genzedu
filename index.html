@@ -135,6 +135,11 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
 .sm-note{margin:10px 0;color:#42617f;font-size:.86rem;white-space:pre-wrap}
 @media(max-width:700px){.sm-panel-grid{grid-template-columns:1fr}.sm-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.sm-stat{padding:10px}.sm-stat strong{font-size:1.2rem}}
 
+
+.my-class-page{max-width:1200px;margin:0 auto;padding:28px 34px 40px}.my-class-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}.my-class-head h2{margin:5px 0;color:#174477;font:800 29px 'Mali',sans-serif}.my-class-head p{margin:0;color:#8496aa;font-size:13px}.my-class-profile{background:linear-gradient(110deg,#eaf4fc,#f8fbff);border:1px solid #dceaf7;border-radius:15px;padding:15px 18px;color:#28659e;font-size:13px;min-width:180px}.my-class-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.my-class-tile{border:1px solid #e1ebf5;border-radius:14px;background:#fff;padding:16px;min-height:110px}.my-class-tile b{display:block;color:#174477;font-size:14px;margin:8px 0 3px}.my-class-tile small{color:#8799ad;font-size:11px}.my-class-icon{width:36px;height:36px;border-radius:11px;background:#eaf3fb;color:#347fc8;display:grid;place-items:center;font-size:19px}.my-class-section{background:#fff;border:1px solid #e1ebf5;border-radius:15px;padding:18px;margin-top:15px}.my-class-section h3{margin:0 0 12px;color:#174477;font:800 17px 'Mali',sans-serif}.my-class-toolbar{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}.my-class-toolbar button,.my-class-form button{border:0;border-radius:9px;background:#347fc8;color:#fff;padding:9px 13px;font:800 11px 'Mali',sans-serif;cursor:pointer}.my-class-list{display:grid;gap:9px}.my-class-row{border:1px solid #edf2f7;border-radius:11px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:12px}.my-class-row strong{display:block;color:#315777;font-size:13px}.my-class-row small{display:block;color:#91a0b1;font-size:11px;margin-top:4px}.my-class-row a{color:#347fc8;text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap}.my-class-empty{padding:22px;text-align:center;border:1px dashed #d4e2ef;border-radius:11px;color:#91a0b1;font-size:12px}.my-class-form{display:grid;grid-template-columns:1fr 1.3fr auto;gap:8px;margin:12px 0}.my-class-form input{min-width:0;border:1px solid #dce7f2;border-radius:9px;padding:10px;font:12px 'Mali',sans-serif}.my-class-status{font-size:11px;color:#6f89a3;margin-top:9px;min-height:17px}.my-class-table{width:100%;border-collapse:collapse;font-size:12px}.my-class-table th,.my-class-table td{padding:10px 8px;border-bottom:1px solid #edf2f7;text-align:left}.my-class-table th{color:#7890a8;background:#f7fafd}.my-class-tag{display:inline-block;border-radius:30px;background:#edf5fc;color:#3476b5;padding:4px 8px;font-size:10px;font-weight:800}
+@media(max-width:900px){.my-class-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.my-class-page{padding:20px 15px}.my-class-head{display:block}.my-class-profile{margin-top:12px}.my-class-form{grid-template-columns:1fr}.my-class-section{padding:14px;overflow-x:auto}.my-class-row{align-items:flex-start}.my-class-row a{white-space:normal}}
+
 </style>
 <style>
 .teaching-tools-page{max-width:1500px}
@@ -441,7 +446,28 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
  </section>
 </section>
 <footer><div class="footer-brand"><div class="footer-credit" id="footerCredit">Dự án dạy học số được thiết kế bởi <strong>#thayHieuGenZ</strong> | 2025</div><div class="footer-version" id="footerVersion">Phiên bản 1.0.0</div></div></footer>
-</div></main></div>
+</div>
+<section class="app-page my-class-page" id="myClassroomPage" hidden>
+ <div class="my-class-head">
+  <div><span class="eyebrow">MY LEARNING SPACE</span><h2>Lớp học của tôi</h2><p>Nơi theo dõi kết quả, bài tập, bài kiểm tra và những khóa học Thầy/Cô đã lưu để truy cập nhanh.</p></div>
+  <div class="my-class-profile" id="myClassProfile">Đang tải thông tin lớp…</div>
+ </div>
+ <div class="my-class-grid">
+  <div class="my-class-tile"><div class="my-class-icon">▤</div><b>Kết quả học tập cá nhân</b><small id="myClassResultSummary">Điểm số và nhận xét của bạn</small></div>
+  <div class="my-class-tile"><div class="my-class-icon">✎</div><b>Bài tập</b><small id="myClassAssignmentSummary">Bài được giao và hạn nộp</small></div>
+  <div class="my-class-tile"><div class="my-class-icon">◷</div><b>Bài kiểm tra</b><small id="myClassTestSummary">Lịch kiểm tra và kết quả</small></div>
+  <div class="my-class-tile"><div class="my-class-icon">☆</div><b>Khóa học đã lựa chọn</b><small id="myClassCourseSummary">Lối tắt đến khóa học yêu thích</small></div>
+ </div>
+ <section class="my-class-section" id="myClassResultsSection"><h3>Kết quả học tập cá nhân</h3><div id="myClassResults" class="my-class-empty">Đang tải kết quả…</div></section>
+ <section class="my-class-section"><div class="my-class-toolbar"><h3 style="margin:0">Bài tập được giao</h3><span class="my-class-tag" id="myClassAssignmentCount">0 bài</span></div><div id="myClassAssignments" class="my-class-list"><div class="my-class-empty">Đang tải bài tập…</div></div></section>
+ <section class="my-class-section"><div class="my-class-toolbar"><h3 style="margin:0">Bài kiểm tra</h3><span class="my-class-tag" id="myClassTestCount">0 bài</span></div><div id="myClassTests" class="my-class-list"><div class="my-class-empty">Đang tải bài kiểm tra…</div></div></section>
+ <section class="my-class-section"><div class="my-class-toolbar"><h3 style="margin:0">Khóa học đã lựa chọn</h3><span class="my-class-tag" id="myClassCourseCount">0 khóa học</span></div>
+  <form class="my-class-form" id="myClassCourseForm"><input id="myClassCourseTitle" maxlength="120" placeholder="Tên khóa học" required><input id="myClassCourseUrl" type="url" placeholder="Đường dẫn khóa học (https://…)" required><button type="submit">＋ Lưu lối tắt</button></form>
+  <div id="myClassCourses" class="my-class-list"><div class="my-class-empty">Chưa có khóa học nào được lựa chọn.</div></div><div class="my-class-status" id="myClassStatus" aria-live="polite"></div>
+ </section>
+</section>
+
+</main></div>
 <div class="login-modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><div class="login-card"><button class="login-close" id="loginClose" type="button" aria-label="Đóng">×</button><div class="login-brand" id="loginTitle">Gen<span>Z</span> Edu</div><p class="login-subtitle">Một tài khoản – một GenZ ID – mở ra hành trình tri thức của bạn.</p><div class="auth-tabs"><button type="button" class="active" id="tabLogin">Đăng nhập</button><button type="button" id="tabRegister">Tạo tài khoản</button></div><form class="login-form auth-pane" id="loginForm"><label>GenZ ID<input id="loginId" autocomplete="username" placeholder="Ví dụ: nvan610" required></label><label>Mật khẩu<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required></label><button class="login-submit" type="submit">Đăng nhập</button></form><form class="login-form auth-pane" id="registerForm" hidden><label>Họ và tên<input id="registerName" autocomplete="name" placeholder="Nhập họ và tên" required maxlength="100"></label><label>Lớp học<input id="registerClass" autocomplete="off" placeholder="Ví dụ: 6/10" required maxlength="20"></label><label>Email liên hệ<input id="registerEmail" type="email" autocomplete="email" placeholder="name@example.com" required></label><label>Số điện thoại <span style="font-weight:500;color:#91a2b5">(không bắt buộc)</span><input id="registerPhone" type="tel" autocomplete="tel" placeholder="Số điện thoại"></label><label>Mật khẩu<input id="registerPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Tối thiểu 8 ký tự" required></label><label>Nhập lại mật khẩu<input id="registerPassword2" type="password" autocomplete="new-password" minlength="8" placeholder="Nhập lại mật khẩu" required></label><button class="login-submit" type="submit">Gửi đăng ký</button></form><div class="login-note" id="authNote">Đăng nhập bằng GenZ ID và mật khẩu. Nếu chưa có tài khoản, hãy chọn Tạo tài khoản.</div></div></div><div class="side-overlay" id="sideOverlay"></div><div class="toast" id="toast" role="status"></div>
 <script>
 const toast=document.getElementById('toast');let timer;
@@ -466,17 +492,18 @@ function showAppPage(page){
  if(page==="students"&&!isOwner){page="overview";notify("Quản lý học sinh chỉ dành cho Thầy Hiếu GenZ.");}
  if(page==="kingdom"&&!isOwner){page="overview";notify("Vương quốc văn học trong khu vực này chỉ dành cho Thầy Hiếu GenZ.");}
  if(page==="library"&&!isOwner){page="overview";notify("Thư viện cá nhân chỉ dành cho Thầy Hiếu GenZ.");}
- const pages={overview:"overviewPage",admin:"adminCenter",owner:"ownerPage",tools:"teachingToolsPage",results:"learningResultsPage",students:"studentManagementPage",kingdom:"literatureKingdomPage",library:"personalLibraryPage"};
+ const pages={overview:"overviewPage",admin:"adminCenter",owner:"ownerPage",tools:"teachingToolsPage",results:"learningResultsPage",students:"studentManagementPage",kingdom:"literatureKingdomPage",library:"personalLibraryPage",classes:"myClassroomPage"};
  Object.entries(pages).forEach(([key,id])=>{
   const el=document.getElementById(id);
   if(el){el.hidden=key!==page;el.classList.toggle("active",key===page);}
  });
- const labels={overview:"Tổng quan",admin:"Trung tâm quản trị",owner:"Thầy Hiếu GenZ",tools:"Công cụ dạy học",results:"Kết quả học tập",students:"Quản lý học sinh",kingdom:"Vương quốc văn học",library:"Thư viện cá nhân"};
+ const labels={overview:"Tổng quan",admin:"Trung tâm quản trị",owner:"Thầy Hiếu GenZ",tools:"Công cụ dạy học",results:"Kết quả học tập",students:"Quản lý học sinh",kingdom:"Vương quốc văn học",library:"Thư viện cá nhân",classes:"Lớp học của tôi"};
  const crumb=document.querySelector(".crumb b");if(crumb)crumb.textContent=labels[page];
  document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("active",
   (page==="admin"&&a.getAttribute("href")==="#admin")||
   (page==="owner"&&a.getAttribute("href")==="#owner-settings")||
-  (page==="overview"&&a.getAttribute("href")==="#home")));
+  (page==="overview"&&a.getAttribute("href")==="#home")||
+  (page==="classes"&&a.getAttribute("href")==="#classes")));
  if(page==="admin")document.getElementById("adminCenter").classList.add("show");
 }
 document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{
@@ -484,6 +511,7 @@ document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{
  if(href==="#admin"){e.preventDefault();showAppPage("admin");history.replaceState(null,"","#admin");}
  else if(href==="#owner-settings"){e.preventDefault();showAppPage("owner");history.replaceState(null,"","#owner-settings");}
  else if(href==="#home"){e.preventDefault();showAppPage("overview");history.replaceState(null,"","#home");}
+ else if(href==="#classes"){e.preventDefault();showAppPage("classes");history.replaceState(null,"","#classes");window.loadMyClassroom?.();}
  else {showAppPage("overview");}
  closeMenu();
 }));
@@ -1168,6 +1196,86 @@ document.getElementById('libraryReload').addEventListener('click',loadPersonalLi
 document.getElementById('librarySearch').addEventListener('input',libRender);
 document.getElementById('libraryCategoryFilter').addEventListener('change',libRender);
 /* ===== END THƯ VIỆN CÁ NHÂN ===== */
+
+
+/* ===== LỚP HỌC CỦA TÔI ===== */
+let myClassroomLoadedUser=null;
+const myClassEsc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function myClassStatus(t,bad=false){const el=document.getElementById('myClassStatus');if(el){el.textContent=t||'';el.style.color=bad?'#b42318':'';}}
+function myClassDate(v){if(!v)return 'Chưa đặt hạn';const d=new Date(v);return Number.isNaN(d.getTime())?'':d.toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'});}
+function myClassEmpty(t){return '<div class="my-class-empty">'+myClassEsc(t)+'</div>';}
+async function loadMyClassroom(){
+ const userId=window.genzeduCurrentUserId;
+ if(!userId){document.getElementById('myClassProfile').textContent='Hãy đăng nhập để xem lớp học của bạn.';return;}
+ if(myClassroomLoadedUser===userId)return;
+ myClassroomLoadedUser=userId;myClassStatus('Đang tải dữ liệu lớp học…');
+ const {data:profile,error:profileError}=await supabase.from('profiles').select('display_name,full_name,class_name,academic_year,account_type').eq('id',userId).maybeSingle();
+ if(profileError||!profile){myClassStatus('Không tải được hồ sơ: '+(profileError?.message||'Không tìm thấy hồ sơ.'),true);return;}
+ document.getElementById('myClassProfile').innerHTML='<strong>'+myClassEsc(profile.class_name||'Chưa xếp lớp')+'</strong><br>Năm học: '+myClassEsc(profile.academic_year||'—')+'<br>'+myClassEsc(profile.display_name||profile.full_name||'Học sinh');
+ if(!profile.class_name||!profile.academic_year){
+  ['myClassResults','myClassAssignments','myClassTests'].forEach(id=>document.getElementById(id).innerHTML=myClassEmpty('Hồ sơ của bạn chưa được xếp lớp.'));
+  await myClassLoadCourses(userId);myClassStatus('Tài khoản chưa có lớp học và năm học.');return;
+ }
+ const {data:cls,error:classError}=await supabase.from('genzedu_classes').select('id').eq('class_name',profile.class_name).eq('academic_year',profile.academic_year).maybeSingle();
+ if(classError){myClassStatus('Không tải được thông tin lớp: '+classError.message,true);return;}
+ const [grades,assignments,tests]=await Promise.all([
+  cls?.id?supabase.from('genzedu_learning_results').select('semester,tx_scores,gk_score,ck_score,teacher_note,updated_at').eq('student_id',userId).eq('class_id',cls.id).eq('academic_year',profile.academic_year).order('semester'):Promise.resolve({data:[],error:null}),
+  supabase.from('genzedu_assignments').select('id,title,description,subject,due_at,attachment_url,created_at').eq('class_name',profile.class_name).eq('academic_year',profile.academic_year).order('due_at',{ascending:true}),
+  supabase.from('genzedu_tests').select('id,title,description,subject,starts_at,ends_at,duration_minutes,max_score').eq('class_name',profile.class_name).eq('academic_year',profile.academic_year).eq('published',true).order('starts_at',{ascending:true})
+ ]);
+ if(grades.error)document.getElementById('myClassResults').innerHTML=myClassEmpty('Chưa thể tải kết quả: '+grades.error.message);
+ else myClassRenderResults(grades.data||[]);
+ if(assignments.error)document.getElementById('myClassAssignments').innerHTML=myClassEmpty('Chưa thể tải bài tập: '+assignments.error.message);
+ else await myClassRenderAssignments(assignments.data||[],userId);
+ if(tests.error)document.getElementById('myClassTests').innerHTML=myClassEmpty('Chưa thể tải bài kiểm tra: '+tests.error.message);
+ else await myClassRenderTests(tests.data||[],userId);
+ document.getElementById('myClassAssignmentCount').textContent=(assignments.data||[]).length+' bài';
+ document.getElementById('myClassTestCount').textContent=(tests.data||[]).length+' bài';
+ document.getElementById('myClassAssignmentSummary').textContent=(assignments.data||[]).length+' bài tập được giao';
+ document.getElementById('myClassTestSummary').textContent=(tests.data||[]).length+' bài kiểm tra đã công bố';
+ await myClassLoadCourses(userId);
+ myClassStatus('Dữ liệu được tải theo lớp và tài khoản của bạn.');
+}
+window.loadMyClassroom=loadMyClassroom;
+function myClassRenderResults(rows){
+ if(!rows.length){document.getElementById('myClassResults').innerHTML=myClassEmpty('Chưa có kết quả học tập được công bố.');document.getElementById('myClassResultSummary').textContent='Chưa có dữ liệu điểm';return;}
+ const average=r=>{const tx=Array.isArray(r.tx_scores)?r.tx_scores.map(Number).filter(Number.isFinite):[];const nums=[...tx,...(r.gk_score===null?[]:[Number(r.gk_score)*2]),...(r.ck_score===null?[]:[Number(r.ck_score)*3])];const weights=tx.length+ (r.gk_score===null?0:2)+(r.ck_score===null?0:3);return weights?nums.reduce((a,b)=>a+b,0)/weights:null;};
+ document.getElementById('myClassResults').innerHTML='<table class="my-class-table"><thead><tr><th>Học kỳ</th><th>Điểm TX</th><th>Giữa kỳ</th><th>Cuối kỳ</th><th>Điểm TB</th><th>Nhận xét</th></tr></thead><tbody>'+rows.map(r=>{const tx=Array.isArray(r.tx_scores)?r.tx_scores.filter(v=>v!==null&&v!=='').join(', '):'—';const avg=average(r);return '<tr><td>'+ (r.semester==='hk1'?'Học kỳ 1':'Học kỳ 2')+'</td><td>'+myClassEsc(tx||'—')+'</td><td>'+myClassEsc(r.gk_score??'—')+'</td><td>'+myClassEsc(r.ck_score??'—')+'</td><td><strong>'+(avg===null?'—':avg.toFixed(1))+'</strong></td><td>'+myClassEsc(r.teacher_note||'—')+'</td></tr>';}).join('')+'</tbody></table>';
+ document.getElementById('myClassResultSummary').textContent=rows.length+' học kỳ có dữ liệu';
+}
+async function myClassRenderAssignments(rows,userId){
+ if(!rows.length){document.getElementById('myClassAssignments').innerHTML=myClassEmpty('Hiện chưa có bài tập nào được giao.');return;}
+ const {data:subs,error}=await supabase.from('genzedu_assignment_submissions').select('assignment_id,status,grade,feedback,submitted_at').eq('student_id',userId).in('assignment_id',rows.map(x=>x.id));
+ if(error){document.getElementById('myClassAssignments').innerHTML=myClassEmpty('Không tải được trạng thái nộp bài: '+error.message);return;}
+ const byId=Object.fromEntries((subs||[]).map(x=>[x.assignment_id,x]));
+ document.getElementById('myClassAssignments').innerHTML=rows.map(r=>{const st=byId[r.id]||{};const label=st.status==='graded'?'Đã chấm':st.status==='submitted'?'Đã nộp':'Chưa làm';return '<div class="my-class-row"><div><strong>'+myClassEsc(r.title)+'</strong><small>'+myClassEsc(r.subject||'')+' · Hạn: '+myClassDate(r.due_at)+(st.grade!==null&&st.grade!==undefined?' · Điểm: '+myClassEsc(st.grade):'')+'</small>'+(st.feedback?'<small>Nhận xét: '+myClassEsc(st.feedback)+'</small>':'')+'</div><span class="my-class-tag">'+label+'</span></div>';}).join('');
+}
+async function myClassRenderTests(rows,userId){
+ if(!rows.length){document.getElementById('myClassTests').innerHTML=myClassEmpty('Chưa có bài kiểm tra nào được công bố.');return;}
+ const {data:attempts,error}=await supabase.from('genzedu_test_attempts').select('test_id,status,score,submitted_at,feedback').eq('student_id',userId).in('test_id',rows.map(x=>x.id));
+ if(error){document.getElementById('myClassTests').innerHTML=myClassEmpty('Không tải được kết quả kiểm tra: '+error.message);return;}
+ const byId=Object.fromEntries((attempts||[]).map(x=>[x.test_id,x]));
+ document.getElementById('myClassTests').innerHTML=rows.map(r=>{const a=byId[r.id]||{};const label=a.status==='graded'?'Đã có kết quả':a.status==='submitted'?'Đã nộp bài':a.status==='in_progress'?'Đang làm':'Chưa thực hiện';return '<div class="my-class-row"><div><strong>'+myClassEsc(r.title)+'</strong><small>'+myClassEsc(r.subject||'')+' · '+myClassDate(r.starts_at)+(r.duration_minutes?' · '+r.duration_minutes+' phút':'')+(a.score!==null&&a.score!==undefined?' · Điểm: '+myClassEsc(a.score)+'/'+myClassEsc(r.max_score):'')+'</small>'+(a.feedback?'<small>Nhận xét: '+myClassEsc(a.feedback)+'</small>':'')+'</div><span class="my-class-tag">'+label+'</span></div>';}).join('');
+}
+async function myClassLoadCourses(userId){
+ const {data,error}=await supabase.from('genzedu_course_shortcuts').select('id,title,url,description,created_at').eq('student_id',userId).order('created_at',{ascending:false});
+ if(error){document.getElementById('myClassCourses').innerHTML=myClassEmpty('Không tải được khóa học đã chọn: '+error.message);return;}
+ document.getElementById('myClassCourseCount').textContent=(data||[]).length+' khóa học';
+ document.getElementById('myClassCourseSummary').textContent=(data||[]).length+' lối tắt đã lưu';
+ document.getElementById('myClassCourses').innerHTML=data?.length?data.map(c=>'<div class="my-class-row"><div><strong>'+myClassEsc(c.title)+'</strong><small>'+myClassEsc(c.description||c.url)+'</small></div><div style="display:flex;gap:10px;align-items:center"><a href="'+myClassEsc(c.url)+'" target="_blank" rel="noopener noreferrer">Mở khóa học ↗</a><button type="button" data-my-course-delete="'+myClassEsc(c.id)+'" style="border:0;background:#fff1f1;color:#bd4b55;border-radius:8px;padding:7px 9px;cursor:pointer">×</button></div></div>').join(''):myClassEmpty('Bạn chưa lưu khóa học nào. Thêm đường dẫn ở phía trên để truy cập nhanh.');
+ document.querySelectorAll('[data-my-course-delete]').forEach(b=>b.onclick=async()=>{const {error}=await supabase.from('genzedu_course_shortcuts').delete().eq('id',b.dataset.myCourseDelete);if(error){myClassStatus('Không thể xóa lối tắt: '+error.message,true);return;}await myClassLoadCourses(userId);myClassStatus('Đã bỏ khóa học khỏi danh sách đã lựa chọn.');});
+}
+document.getElementById('myClassCourseForm').addEventListener('submit',async e=>{
+ e.preventDefault();const userId=window.genzeduCurrentUserId;if(!userId){myClassStatus('Hãy đăng nhập trước.',true);return;}
+ const title=document.getElementById('myClassCourseTitle').value.trim(),url=document.getElementById('myClassCourseUrl').value.trim();
+ if(!title||!/^https:\/\//i.test(url)){myClassStatus('Vui lòng nhập tên và đường dẫn HTTPS hợp lệ.',true);return;}
+ const {error}=await supabase.from('genzedu_course_shortcuts').insert({student_id:userId,title,url});
+ if(error){myClassStatus('Không thể lưu khóa học: '+error.message,true);return;}
+ e.target.reset();await myClassLoadCourses(userId);myClassStatus('Đã lưu khóa học để truy cập nhanh.');
+});
+document.getElementById('myClassCourseForm').addEventListener('reset',()=>{});
+document.getElementById('myClassProfile').addEventListener('click',()=>{});
+document.getElementById('myClassResultsSection').addEventListener('click',()=>{});
 
 /* ===== VƯƠNG QUỐC VĂN HỌC – GENZ EDU / SUPABASE ===== */
 const KG_DEFAULTS=[{name:'Học đồ',medals:3},{name:'Thi sĩ',medals:8},{name:'Văn sĩ',medals:15},{name:'Hiệp sĩ Văn chương',medals:25},{name:'Đại văn hào',medals:40}];
