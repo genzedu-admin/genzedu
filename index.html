@@ -953,7 +953,7 @@ document.getElementById('communityPostForm').addEventListener('submit',async e=>
  e.preventDefault();if(!window.genzeduCurrentUserId){communityStatus('Hãy đăng nhập để đăng bài.',true);return;}
  const btn=document.getElementById('communityPublish');btn.disabled=true;
  const title=document.getElementById('communityPostTitle').value.trim(),body=communitySafeHtml(communityEditor.innerHTML),plain=communityEditor.innerText.trim(),category=document.getElementById('communityPostCategory').value;
- if(!plain&&!/<img\\b/i.test(body)){communityStatus('Nội dung bài viết không được để trống.',true);btn.disabled=false;return;}
+ if(!plain&&!/<img\b/i.test(body)){communityStatus('Nội dung bài viết không được để trống.',true);btn.disabled=false;return;}
  const {error}=await supabase.from('genzedu_community_posts').insert({author_id:window.genzeduCurrentUserId,author_name:window.genzeduCurrentDisplayName||'Thành viên GenZ Edu',title:title||null,body,category,image_url:null,moderation_status:'pending'});
  btn.disabled=false;if(error){communityStatus('Không đăng được bài: '+error.message,true);return;}
  e.target.reset();communityEditor.innerHTML='';document.getElementById('communityComposer').hidden=true;communityStatus('Bài viết đã gửi và đang chờ quản trị viên kiểm duyệt.');await loadCommunity();
