@@ -14,7 +14,7 @@ Deno.serve(async (req) => {
 
   try {
     const { genz_id, password } = await req.json();
-    if (typeof genz_id !== "string" || !/^(?:gz-\\d{6,}|[a-z0-9]{2,50})$/.test(genz_id.trim().toLowerCase()) ||
+    if (typeof genz_id !== "string" || !/^(?:gz-[0-9]{6,}|[a-z0-9]{2,50})$/.test(genz_id.trim().toLowerCase()) ||
         typeof password !== "string" || password.length < 1) {
       return new Response(JSON.stringify({ error: "Vui lòng nhập GenZ ID và mật khẩu hợp lệ." }), {
         status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
