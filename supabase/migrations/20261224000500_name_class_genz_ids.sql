@@ -6,7 +6,7 @@ create extension if not exists unaccent with schema extensions;
 
 -- If unaccent was installed earlier in another schema, move it so the
 -- schema-qualified call below works consistently.
-do $
+do $unaccent_schema$
 declare
   v_schema text;
 begin
@@ -19,7 +19,7 @@ begin
     execute 'alter extension unaccent set schema extensions';
   end if;
 end;
-$;
+$unaccent_schema$;
 
 alter table public.profiles
   add column if not exists class_name text,
