@@ -303,9 +303,9 @@ function renderAccountDirectory(){
   const name=(x.display_name||x.full_name||'').toLocaleLowerCase('vi'),id=(x.genz_id||'').toLocaleLowerCase('vi');
   return (!q||name.includes(q)||id.includes(q))&&(!year||x.academic_year===year)&&(!cls||x.class_name===cls);
  });
- const manager=rows.filter(x=>x.account_type==='admin'||x.account_type==='founder');
+ const manager=rows.filter(x=>x.account_type==='admin'||x.account_type==='founder'||(window.genzeduCurrentIsOwner&&x.id===window.genzeduCurrentUserId));
  const teachers=rows.filter(x=>x.account_type==='teacher');
- const learners=rows.filter(x=>x.account_type==='learner');
+ const learners=rows.filter(x=>x.account_type==='learner'&&!manager.some(m=>m.id===x.id));
  const other=rows.filter(x=>!['admin','founder','teacher','learner'].includes(x.account_type||''));
  groups.replaceChildren();
  function makeRow(x){
@@ -382,7 +382,7 @@ async function applySession(session){
  document.getElementById('loginOpen').hidden=true;document.getElementById('registerOpen').hidden=true;
  document.getElementById('loginUser').hidden=false;document.getElementById('loginUserName').textContent=name;
  document.getElementById('userGreetingName').textContent=name;
- window.genzeduCurrentIsOwner=isOwner;window.genzeduCurrentIsAdmin=isAdmin;updateSidebarForUser({isOwner,isAdmin});if(isAdmin)watchPendingAccounts();else stopWatchingPendingAccounts();
+ window.genzeduCurrentIsOwner=isOwner;window.genzeduCurrentIsAdmin=isAdmin;window.genzeduCurrentUserId=user.id;updateSidebarForUser({isOwner,isAdmin});if(isAdmin)watchPendingAccounts();else stopWatchingPendingAccounts();
  showAccountStatus(profile);
  try{localStorage.setItem('genzedu-user-profile',JSON.stringify({displayName:name,genzId:profile.genz_id}));}catch(e){}
  if(isAdmin){await loadPendingAccounts();await loadAccountDirectory();await loadGenZEduClasses();}else document.getElementById('adminCenter').classList.remove('show');
