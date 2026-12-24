@@ -212,6 +212,51 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
 @media(max-width:900px){#personalLibraryPage .library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#personalLibraryPage .library-form,#personalLibraryPage .library-filters,#personalLibraryPage .library-grid{grid-template-columns:1fr}}
 </style>
+
+<style>
+.community-page{max-width:1050px;margin:0 auto;padding:28px 34px 44px}
+.community-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}
+.community-head h2{margin:5px 0;color:#174477;font:800 30px 'Mali',sans-serif}
+.community-head p,.community-feed-head p{margin:0;color:#8496aa;font-size:13px}
+.community-head-note{padding:10px 14px;border-radius:12px;background:#eaf3fb;color:#3476b5;font-size:12px;font-weight:800;white-space:nowrap}
+.community-composer,.community-post{background:#fff;border:1px solid #e1ebf5;border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 6px 20px #234c7608}
+.community-composer-title{display:flex;align-items:center;gap:11px;margin-bottom:13px}
+.community-avatar{width:40px;height:40px;border-radius:13px;background:#eaf3fb;color:#347fc8;display:grid;place-items:center;font-weight:900}
+.community-composer-title strong{display:block;color:#245b91;font-size:14px}
+.community-composer-title small{display:block;color:#91a0b1;font-size:11px;margin-top:3px}
+#communityPostForm{display:grid;gap:9px}
+#communityPostForm input,#communityPostForm textarea,.community-comment-form input{width:100%;min-width:0;border:1px solid #dce8f4;border-radius:10px;padding:11px 12px;font:13px 'Mali',sans-serif;color:#30445d;background:#fff}
+#communityPostForm textarea{resize:vertical;line-height:1.7}
+.community-compose-bottom{display:grid;grid-template-columns:145px minmax(0,1fr) auto;gap:9px}
+.community-compose-bottom select{border:1px solid #dce8f4;border-radius:10px;padding:9px;background:#fff;color:#456785;font:12px 'Mali',sans-serif}
+.community-compose-bottom button,.community-feed-head button,.community-post-actions button,.community-comment-form button{border:0;border-radius:9px;background:#347fc8;color:#fff;padding:10px 15px;font:800 12px 'Mali',sans-serif;cursor:pointer}
+.community-compose-bottom button:disabled{opacity:.6;cursor:wait}
+.community-status{font-size:11px;color:#7890a8;margin-top:9px;min-height:16px}
+.community-feed-head{display:flex;align-items:end;justify-content:space-between;margin:23px 0 12px}
+.community-feed-head h3{margin:0 0 4px;color:#174477;font:800 18px 'Mali',sans-serif}
+.community-feed-head button{background:#eef5fb;color:#3476b5}
+.community-feed{display:grid;gap:12px}
+.community-empty{padding:28px;text-align:center;border:1px dashed #cbdced;border-radius:14px;background:#fff;color:#91a2b5;font-size:13px}
+.community-post-head{display:flex;align-items:center;gap:10px}
+.community-post-author{min-width:0;flex:1}
+.community-post-author strong{display:block;color:#245b91;font-size:13px}
+.community-post-author small,.community-post-time{font-size:10px;color:#91a0b1}
+.community-post-category{display:inline-block;padding:4px 8px;border-radius:30px;background:#edf5fc;color:#3476b5;font-size:10px;font-weight:800}
+.community-post h4{margin:14px 0 7px;color:#174477;font:800 17px/1.45 'Mali',sans-serif}
+.community-post-body{font-size:13px;line-height:1.85;color:#526d89;white-space:pre-wrap;overflow-wrap:anywhere}
+.community-post-image{display:block;max-width:100%;max-height:460px;object-fit:contain;border-radius:12px;margin-top:12px;background:#f4f8fc}
+.community-post-actions{display:flex;align-items:center;gap:8px;border-top:1px solid #edf2f7;margin-top:14px;padding-top:11px}
+.community-post-actions button{background:#f0f6fc;color:#3476b5;padding:8px 12px}
+.community-post-actions button.liked{background:#eaf3fb;color:#1f67a7}
+.community-post-actions .community-delete{margin-left:auto;background:#fff1f1;color:#b74b55}
+.community-comments{margin-top:12px;padding-top:10px;border-top:1px solid #edf2f7}
+.community-comment{padding:8px 0;font-size:12px;line-height:1.6;color:#627d98}
+.community-comment strong{color:#315b83}
+.community-comment-form{display:flex;gap:8px;margin-top:8px}
+.community-comment-form button{white-space:nowrap;padding:8px 12px}
+.community-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:700px){.community-page{padding:20px 15px}.community-head{display:block}.community-head-note{display:inline-block;margin-top:12px}.community-compose-bottom{grid-template-columns:1fr}.community-post{padding:14px}.community-comment-form{flex-direction:column}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -467,7 +512,21 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
  </section>
 </section>
 
-</main></div>
+
+<section class="app-page community-page" id="communityPage" hidden>
+ <div class="community-head"><div><span class="eyebrow">GENZ EDU COMMUNITY</span><h2>Cộng đồng GenZ Edu</h2><p>Nơi chia sẻ kiến thức, câu chuyện học tập, ý tưởng và những điều tích cực.</p></div><div class="community-head-note">Kết nối · Chia sẻ · Cùng phát triển</div></div>
+ <section class="community-composer">
+  <div class="community-composer-title"><span class="community-avatar">G</span><div><strong>Chia sẻ điều bạn muốn lan tỏa</strong><small>Bài viết sẽ hiển thị trong cộng đồng GenZ Edu.</small></div></div>
+  <form id="communityPostForm">
+   <label class="community-sr-only" for="communityPostTitle">Tiêu đề bài viết</label><input id="communityPostTitle" maxlength="180" placeholder="Tiêu đề bài viết (không bắt buộc)">
+   <label class="community-sr-only" for="communityPostBody">Nội dung bài viết</label><textarea id="communityPostBody" maxlength="10000" rows="5" required placeholder="Bạn đang nghĩ gì? Hãy chia sẻ một câu chuyện, kiến thức hay ý tưởng..."></textarea>
+   <div class="community-compose-bottom"><select id="communityPostCategory" aria-label="Chủ đề"><option value="Chia sẻ">Chia sẻ</option><option value="Học tập">Học tập</option><option value="Sáng tạo">Sáng tạo</option><option value="Thông báo">Thông báo</option><option value="Khác">Khác</option></select><input id="communityPostImage" type="url" placeholder="Link ảnh minh họa (không bắt buộc)"><button type="submit" id="communityPublish">Đăng bài</button></div>
+  </form><div class="community-status" id="communityComposeStatus" aria-live="polite">Đăng nhập để chia sẻ bài viết với cộng đồng.</div>
+ </section>
+ <div class="community-feed-head"><div><h3>Bài viết cộng đồng</h3><p>Những chia sẻ mới nhất từ các thành viên.</p></div><button type="button" id="communityReload">↻ Làm mới</button></div>
+ <div id="communityFeed" class="community-feed"><div class="community-empty">Đang tải bài viết…</div></div>
+</section>
+\n</main></div>
 <div class="login-modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><div class="login-card"><button class="login-close" id="loginClose" type="button" aria-label="Đóng">×</button><div class="login-brand" id="loginTitle">Gen<span>Z</span> Edu</div><p class="login-subtitle">Một tài khoản – một GenZ ID – mở ra hành trình tri thức của bạn.</p><div class="auth-tabs"><button type="button" class="active" id="tabLogin">Đăng nhập</button><button type="button" id="tabRegister">Tạo tài khoản</button></div><form class="login-form auth-pane" id="loginForm"><label>GenZ ID<input id="loginId" autocomplete="username" placeholder="Ví dụ: nvan610" required></label><label>Mật khẩu<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required></label><button class="login-submit" type="submit">Đăng nhập</button></form><form class="login-form auth-pane" id="registerForm" hidden><label>Họ và tên<input id="registerName" autocomplete="name" placeholder="Nhập họ và tên" required maxlength="100"></label><label>Lớp học<input id="registerClass" autocomplete="off" placeholder="Ví dụ: 6/10" required maxlength="20"></label><label>Email liên hệ<input id="registerEmail" type="email" autocomplete="email" placeholder="name@example.com" required></label><label>Số điện thoại <span style="font-weight:500;color:#91a2b5">(không bắt buộc)</span><input id="registerPhone" type="tel" autocomplete="tel" placeholder="Số điện thoại"></label><label>Mật khẩu<input id="registerPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Tối thiểu 8 ký tự" required></label><label>Nhập lại mật khẩu<input id="registerPassword2" type="password" autocomplete="new-password" minlength="8" placeholder="Nhập lại mật khẩu" required></label><button class="login-submit" type="submit">Gửi đăng ký</button></form><div class="login-note" id="authNote">Đăng nhập bằng GenZ ID và mật khẩu. Nếu chưa có tài khoản, hãy chọn Tạo tài khoản.</div></div></div><div class="side-overlay" id="sideOverlay"></div><div class="toast" id="toast" role="status"></div>
 <script>
 const toast=document.getElementById('toast');let timer;
@@ -492,18 +551,18 @@ function showAppPage(page){
  if(page==="students"&&!isOwner){page="overview";notify("Quản lý học sinh chỉ dành cho Thầy Hiếu GenZ.");}
  if(page==="kingdom"&&!isOwner){page="overview";notify("Vương quốc văn học trong khu vực này chỉ dành cho Thầy Hiếu GenZ.");}
  if(page==="library"&&!isOwner){page="overview";notify("Thư viện cá nhân chỉ dành cho Thầy Hiếu GenZ.");}
- const pages={overview:"overviewPage",admin:"adminCenter",owner:"ownerPage",tools:"teachingToolsPage",results:"learningResultsPage",students:"studentManagementPage",kingdom:"literatureKingdomPage",library:"personalLibraryPage",classes:"myClassroomPage"};
+ const pages={overview:"overviewPage",admin:"adminCenter",owner:"ownerPage",tools:"teachingToolsPage",results:"learningResultsPage",students:"studentManagementPage",kingdom:"literatureKingdomPage",library:"personalLibraryPage",classes:"myClassroomPage",community:"communityPage"};
  Object.entries(pages).forEach(([key,id])=>{
   const el=document.getElementById(id);
   if(el){el.hidden=key!==page;el.classList.toggle("active",key===page);}
  });
- const labels={overview:"Tổng quan",admin:"Trung tâm quản trị",owner:"Thầy Hiếu GenZ",tools:"Công cụ dạy học",results:"Kết quả học tập",students:"Quản lý học sinh",kingdom:"Vương quốc văn học",library:"Thư viện cá nhân",classes:"Lớp học của tôi"};
+ const labels={overview:"Tổng quan",admin:"Trung tâm quản trị",owner:"Thầy Hiếu GenZ",tools:"Công cụ dạy học",results:"Kết quả học tập",students:"Quản lý học sinh",kingdom:"Vương quốc văn học",library:"Thư viện cá nhân",classes:"Lớp học của tôi",community:"Cộng đồng"};
  const crumb=document.querySelector(".crumb b");if(crumb)crumb.textContent=labels[page];
  document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("active",
   (page==="admin"&&a.getAttribute("href")==="#admin")||
   (page==="owner"&&a.getAttribute("href")==="#owner-settings")||
   (page==="overview"&&a.getAttribute("href")==="#home")||
-  (page==="classes"&&a.getAttribute("href")==="#classes")));
+  (page==="classes"&&a.getAttribute("href")==="#classes")||(page==="community"&&a.getAttribute("href")==="#community")));
  if(page==="admin")document.getElementById("adminCenter").classList.add("show");
 }
 document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{
@@ -511,7 +570,7 @@ document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{
  if(href==="#admin"){e.preventDefault();showAppPage("admin");history.replaceState(null,"","#admin");}
  else if(href==="#owner-settings"){e.preventDefault();showAppPage("owner");history.replaceState(null,"","#owner-settings");}
  else if(href==="#home"){e.preventDefault();showAppPage("overview");history.replaceState(null,"","#home");}
- else if(href==="#classes"){e.preventDefault();showAppPage("classes");history.replaceState(null,"","#classes");window.loadMyClassroom?.();}
+ else if(href==="#classes"){e.preventDefault();showAppPage("classes");history.replaceState(null,"","#classes");window.loadMyClassroom?.();}\n else if(href==="#community"){e.preventDefault();showAppPage("community");history.replaceState(null,"","#community");loadCommunity();}
  else {showAppPage("overview");}
  closeMenu();
 }));
@@ -796,7 +855,82 @@ async function loadPendingAccounts(){
   row.append(who,select,approve);list.append(row);
  }
 }
-async function applySession(session){
+
+/* ===== CỘNG ĐỒNG GENZ EDU ===== */
+let communityRows=[],communityLikeIds=new Set(),communityProfiles={},communityChannel=null;
+const communityEsc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function communityStatus(t,bad=false){const e=document.getElementById('communityComposeStatus');if(e){e.textContent=t||'';e.style.color=bad?'#b42318':'';}}
+function communityDate(v){try{return new Date(v).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'});}catch(_){return '';}}
+async function loadCommunity(){
+ const feed=document.getElementById('communityFeed');if(!feed)return;
+ feed.innerHTML='<div class="community-empty">Đang tải bài viết…</div>';
+ const {data,error}=await supabase.from('genzedu_community_posts').select('id,author_id,title,body,category,image_url,created_at').order('created_at',{ascending:false}).limit(60);
+ if(error){feed.innerHTML='<div class="community-empty">Không tải được bài viết: '+communityEsc(error.message)+'</div>';return;}
+ communityRows=data||[];
+ const ids=[...new Set(communityRows.map(x=>x.author_id))];
+ communityProfiles={};
+ if(ids.length){const {data:p}=await supabase.from('profiles').select('id,display_name,full_name').in('id',ids);(p||[]).forEach(x=>communityProfiles[x.id]=x);}
+ const postIds=communityRows.map(x=>x.id);communityLikeIds=new Set();
+ let likesByPost={},commentsByPost={};
+ if(postIds.length){
+  const [likes,comments]=await Promise.all([
+   supabase.from('genzedu_community_likes').select('post_id,user_id').in('post_id',postIds),
+   supabase.from('genzedu_community_comments').select('id,post_id,author_id,body,created_at').in('post_id',postIds).order('created_at',{ascending:true})
+  ]);
+  (likes.data||[]).forEach(x=>{(likesByPost[x.post_id]??=[]).push(x);if(x.user_id===window.genzeduCurrentUserId)communityLikeIds.add(x.post_id);});
+  (comments.data||[]).forEach(x=>{(commentsByPost[x.post_id]??=[]).push(x);});
+  const commentAuthors=[...new Set((comments.data||[]).map(x=>x.author_id))].filter(id=>!communityProfiles[id]);
+  if(commentAuthors.length){const {data:p}=await supabase.from('profiles').select('id,display_name,full_name').in('id',commentAuthors);(p||[]).forEach(x=>communityProfiles[x.id]=x);}
+ }
+ if(!communityRows.length){feed.innerHTML='<div class="community-empty">Chưa có bài viết nào. Hãy là người đầu tiên chia sẻ điều thú vị nhé!</div>';return;}
+ feed.innerHTML=communityRows.map(post=>{
+  const author=communityProfiles[post.author_id],name=author?.display_name||author?.full_name||'Thành viên GenZ Edu';
+  const likes=likesByPost[post.id]||[],comments=commentsByPost[post.id]||[];
+  const isMine=post.author_id===window.genzeduCurrentUserId,isAdmin=window.genzeduCurrentIsAdmin===true;
+  return '<article class="community-post" data-community-post="'+communityEsc(post.id)+'"><div class="community-post-head"><span class="community-avatar">G</span><div class="community-post-author"><strong>'+communityEsc(name)+'</strong><small>'+communityDate(post.created_at)+'</small></div><span class="community-post-category">'+communityEsc(post.category||'Chia sẻ')+'</span></div>'+
+   (post.title?'<h4>'+communityEsc(post.title)+'</h4>':'')+'<div class="community-post-body">'+communityEsc(post.body)+'</div>'+
+   (post.image_url?'<a href="'+communityEsc(post.image_url)+'" target="_blank" rel="noopener"><img class="community-post-image" src="'+communityEsc(post.image_url)+'" alt="Ảnh minh họa bài viết" loading="lazy"></a>':'')+
+   '<div class="community-post-actions"><button type="button" data-community-like="'+communityEsc(post.id)+'" class="'+(communityLikeIds.has(post.id)?'liked':'')+'">♡ '+likes.length+' Thích</button><button type="button" data-community-comments="'+communityEsc(post.id)+'">Bình luận · '+comments.length+'</button>'+
+   ((isMine||isAdmin)?'<button type="button" class="community-delete" data-community-delete="'+communityEsc(post.id)+'">Xóa bài</button>':'')+'</div>'+
+   '<div class="community-comments" id="communityComments-'+communityEsc(post.id)+'" hidden>'+comments.map(c=>'<div class="community-comment"><strong>'+communityEsc(communityProfiles[c.author_id]?.display_name||communityProfiles[c.author_id]?.full_name||'Thành viên')+':</strong> '+communityEsc(c.body)+'</div>').join('')+
+   '<form class="community-comment-form" data-community-comment-form="'+communityEsc(post.id)+'"><input maxlength="1500" required placeholder="Viết bình luận…"><button type="submit">Gửi</button></form></div></article>';
+ }).join('');
+}
+document.getElementById('communityPostForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!window.genzeduCurrentUserId){communityStatus('Hãy đăng nhập để đăng bài.',true);return;}
+ const btn=document.getElementById('communityPublish');btn.disabled=true;
+ const title=document.getElementById('communityPostTitle').value.trim(),body=document.getElementById('communityPostBody').value.trim(),category=document.getElementById('communityPostCategory').value,imageUrl=document.getElementById('communityPostImage').value.trim();
+ if(!body){communityStatus('Nội dung bài viết không được để trống.',true);btn.disabled=false;return;}
+ if(imageUrl&&!/^https:\/\//i.test(imageUrl)){communityStatus('Đường dẫn ảnh phải bắt đầu bằng https://',true);btn.disabled=false;return;}
+ const {error}=await supabase.from('genzedu_community_posts').insert({author_id:window.genzeduCurrentUserId,title:title||null,body,category,image_url:imageUrl||null});
+ btn.disabled=false;if(error){communityStatus('Không đăng được bài: '+error.message,true);return;}
+ e.target.reset();communityStatus('Bài viết đã được đăng.');await loadCommunity();
+});
+document.getElementById('communityReload').addEventListener('click',loadCommunity);
+document.getElementById('communityFeed').addEventListener('click',async e=>{
+ const like=e.target.closest('[data-community-like]');if(like){
+  if(!window.genzeduCurrentUserId){notify('Đăng nhập để thích bài viết.');return;}
+  const id=like.dataset.communityLike;
+  const result=communityLikeIds.has(id)?await supabase.from('genzedu_community_likes').delete().eq('post_id',id).eq('user_id',window.genzeduCurrentUserId):await supabase.from('genzedu_community_likes').insert({post_id:id,user_id:window.genzeduCurrentUserId});
+  if(result.error){notify('Không thể cập nhật lượt thích: '+result.error.message);return;}await loadCommunity();return;
+ }
+ const comments=e.target.closest('[data-community-comments]');if(comments){const el=document.getElementById('communityComments-'+comments.dataset.communityComments);if(el)el.hidden=!el.hidden;return;}
+ const del=e.target.closest('[data-community-delete]');if(del){
+  if(!confirm('Thầy/Cô có chắc muốn xóa bài viết này?'))return;
+  const {error}=await supabase.from('genzedu_community_posts').delete().eq('id',del.dataset.communityDelete);
+  if(error){notify('Không thể xóa bài viết: '+error.message);return;}await loadCommunity();
+ }
+});
+document.getElementById('communityFeed').addEventListener('submit',async e=>{
+ const form=e.target.closest('[data-community-comment-form]');if(!form)return;e.preventDefault();
+ if(!window.genzeduCurrentUserId){notify('Đăng nhập để bình luận.');return;}
+ const input=form.querySelector('input'),body=input.value.trim();if(!body)return;
+ const {error}=await supabase.from('genzedu_community_comments').insert({post_id:form.dataset.communityCommentForm,author_id:window.genzeduCurrentUserId,body});
+ if(error){notify('Không thể gửi bình luận: '+error.message);return;}await loadCommunity();const el=document.getElementById('communityComments-'+form.dataset.communityCommentForm);if(el)el.hidden=false;
+});
+function watchCommunity(){if(communityChannel)return;communityChannel=supabase.channel('genzedu-community-feed').on('postgres_changes',{event:'*',schema:'public',table:'genzedu_community_posts'},()=>loadCommunity()).subscribe();}
+function unwatchCommunity(){if(communityChannel){supabase.removeChannel(communityChannel);communityChannel=null;}}
+\nasync function applySession(session){
  if(!session?.user){setSignedOut();return;}
  const user=session.user;
  const [pr,rr]=await Promise.all([
