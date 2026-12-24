@@ -4,6 +4,23 @@ begin;
 create schema if not exists extensions;
 create extension if not exists unaccent with schema extensions;
 
+-- If unaccent was installed earlier in another schema, move it so the
+-- schema-qualified call below works consistently.
+do $
+declare
+  v_schema text;
+begin
+  select n.nspname into v_schema
+  from pg_extension e
+  join pg_namespace n on n.oid = e.extnamespace
+  where e.extname = 'unaccent';
+
+  if v_schema is not null and v_schema <> 'extensions' then
+    execute 'alter extension unaccent set schema extensions';
+  end if;
+end;
+$;
+
 alter table public.profiles
   add column if not exists class_name text,
   add column if not exists account_type text not null default 'learner';
