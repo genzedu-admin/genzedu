@@ -397,8 +397,8 @@ async function loadGenZEduClasses(){
 document.getElementById('bulkAcademicYear').addEventListener('change',renderClassOptions);
 document.getElementById('addClassBtn').addEventListener('click',async()=>{
  const input=document.getElementById('newClassName'),yearInput=document.getElementById('newClassYear'),note=document.getElementById('classManagerNote');
- const className=input.value.trim().replace(/\\s+/g,''),academicYear=yearInput.value.trim();
- if(!className||!/^\\d{4}-\\d{4}$/.test(academicYear)){note.textContent='Thầy hãy nhập tên lớp và năm học theo dạng 2026-2027.';return;}
+ const className=input.value.trim().replace(/\s+/g,''),academicYear=yearInput.value.trim();
+ if(!className||!/^\d{4}-\d{4}$/.test(academicYear)){note.textContent='Thầy hãy nhập tên lớp và năm học theo dạng 2026-2027.';return;}
  if(!window.genzeduCurrentIsOwner){note.textContent='Chỉ Founder mới được thêm lớp.';return;}
  const btn=document.getElementById('addClassBtn');btn.disabled=true;
  const {error}=await supabase.from('genzedu_classes').insert({class_name:className,academic_year:academicYear,created_by:(await supabase.auth.getUser()).data.user?.id});
