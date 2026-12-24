@@ -110,6 +110,31 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
 .teaching-tool-category-head h4{margin:0;color:#245b91;font:900 17px "Mali",sans-serif}
 .teaching-category-back{margin:0;padding:8px 12px;white-space:nowrap}
 @media(max-width:600px){.teaching-category-card{padding:13px}.teaching-tool-category-head{align-items:flex-start;flex-direction:column}}
+
+/* Founder student management */
+.sm-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:14px 0}
+.sm-toolbar label{display:grid;gap:5px;font-size:.82rem;font-weight:700;color:#42617f}
+.sm-toolbar select,.sm-toolbar input,.sm-panel input,.sm-panel textarea{border:1px solid #d7e5f3;border-radius:12px;padding:10px 12px;background:#fff;color:#24435f;font:inherit;min-width:0}
+.sm-toolbar select{min-width:150px}
+.sm-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.sm-stat,.sm-panel{background:#fff;border:1px solid #e1ebf5;border-radius:16px;padding:14px}
+.sm-stat strong{display:block;font-size:1.5rem;color:#2469a6}
+.sm-stat span{font-size:.82rem;color:#627d98}
+.sm-panel h3{margin:0 0 6px;color:#245b91}
+.sm-panel p{margin:0 0 12px;color:#68819a;font-size:.86rem}
+.sm-panel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.sm-panel textarea{width:100%;min-height:110px;resize:vertical}
+.sm-panel input{width:100%}
+.sm-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sm-table-wrap{overflow:auto;border:1px solid #e2ebf4;border-radius:14px;background:#fff}
+.sm-table{width:100%;border-collapse:collapse;min-width:620px}
+.sm-table th,.sm-table td{padding:11px 12px;text-align:left;border-bottom:1px solid #edf2f7;font-size:.88rem}
+.sm-table th{background:#f2f8fd;color:#42617f;position:sticky;top:0}
+.sm-muted{color:#7b8fa4;font-size:.8rem}
+.sm-status{padding:4px 8px;border-radius:99px;background:#eef5fb;color:#3e6c96;font-size:.75rem;white-space:nowrap}
+.sm-note{margin:10px 0;color:#42617f;font-size:.86rem;white-space:pre-wrap}
+@media(max-width:700px){.sm-panel-grid{grid-template-columns:1fr}.sm-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.sm-stat{padding:10px}.sm-stat strong{font-size:1.2rem}}
+
 </style>
 <style>
 .teaching-tools-page{max-width:1500px}
@@ -224,7 +249,7 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
  </div></details>
  <details class="owner-area" open><summary>Dạy học và quản lý lớp học</summary><p class="owner-area-desc">Các công cụ phục vụ trực tiếp cho hoạt động giảng dạy và theo dõi học sinh.</p><div class="owner-module-grid">
  <button class="owner-module" type="button" id="openTeachingTools"><span class="owner-module-icon">▣</span><span><strong>Công cụ dạy học</strong><small>Tập hợp công cụ tương tác, trò chơi và hoạt động lớp học.</small><span class="module-state">Mở không gian công cụ dạy học</span></span></button>
- <button class="owner-module" type="button" data-owner-module="Quản lý học sinh"><span class="owner-module-icon">♙</span><span><strong>Quản lý học sinh</strong><small>Hồ sơ, danh sách lớp và thông tin từng học sinh.</small><span class="module-state">Đang phát triển</span></span></button>
+ <button class="owner-module" type="button" id="openStudentManagement"><span class="owner-module-icon">♙</span><span><strong>Quản lý học sinh</strong><small>Hồ sơ, danh sách lớp, tạo tài khoản và xếp lớp học sinh.</small><span class="module-state">Mở khu vực quản lý học sinh</span></span></button>
  <button class="owner-module" type="button" id="openLearningResults"><span class="owner-module-icon">◇</span><span><strong>Kết quả học tập</strong><small>Bảng điểm, điểm trung bình học kỳ – năm học và nhận xét học sinh.</small><span class="module-state">Mở sổ kết quả học tập</span></span></button>
  </div></details>
  <details class="owner-area" open><summary>Sáng tạo và phát triển nội dung</summary><p class="owner-area-desc">Không gian xây dựng học liệu, nội dung văn học và các sản phẩm sáng tạo.</p><div class="owner-module-grid">
@@ -250,6 +275,47 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
  </section>
  <section class="tools-roster" id="grWorkspace" hidden></section>
 </section>
+
+<section class="app-page teaching-tools-page" id="studentManagementPage" hidden>
+ <div class="teaching-tools-head">
+  <button type="button" class="tools-back" id="backFromStudentManagement">← Thầy Hiếu GenZ</button>
+  <div><span class="tools-eyebrow">STUDENT MANAGEMENT</span><h2>Quản lý học sinh</h2><p>Quản lý danh sách theo lớp và năm học, tạo tài khoản mới hoặc gắn tài khoản đã có vào lớp.</p></div>
+ </div>
+ <section class="tools-roster">
+  <div class="tools-section-title"><div><h3>Danh sách học sinh</h3><p>Dữ liệu lấy trực tiếp từ hồ sơ GenZ Edu và đồng bộ trên Supabase.</p></div><button type="button" id="smReload">↻ Làm mới</button></div>
+  <div class="sm-toolbar">
+   <label>Năm học<select id="smYear"><option value="">Đang tải…</option></select></label>
+   <label>Lớp<select id="smClass" disabled><option value="">Chọn năm học</option></select></label>
+   <label style="flex:1;min-width:180px">Tìm học sinh<input id="smSearch" placeholder="Họ tên hoặc GenZ ID…"></label>
+  </div>
+  <div class="sm-stats"><div class="sm-stat"><strong id="smTotal">0</strong><span>Tổng học sinh</span></div><div class="sm-stat"><strong id="smApproved">0</strong><span>Đã duyệt</span></div><div class="sm-stat"><strong id="smPending">0</strong><span>Chờ duyệt</span></div></div>
+  <div id="smRoster" class="sm-table-wrap"><div class="sm-note">Đang tải dữ liệu…</div></div>
+  <div id="smStatus" class="sm-note" aria-live="polite"></div>
+ </section>
+ <div class="sm-panel-grid">
+  <section class="sm-panel">
+   <h3>Thêm học sinh / tạo tài khoản</h3><p>Tạo tài khoản học sinh trong GenZ Edu và tự động xếp vào lớp đang chọn. Mật khẩu mặc định theo quy tắc tạo tài khoản hiện hành.</p>
+   <input id="smNewName" maxlength="100" placeholder="Họ và tên học sinh">
+   <div class="sm-actions"><button type="button" class="save-settings" id="smCreateOne">Tạo tài khoản</button></div>
+  </section>
+  <section class="sm-panel">
+   <h3>Thêm danh sách hàng loạt</h3><p>Dán mỗi học sinh trên một dòng. Có thể dán trực tiếp từ Excel; tối đa 200 học sinh mỗi lần.</p>
+   <textarea id="smBulkNames" placeholder="Nguyễn Văn An&#10;Trần Thị Bình&#10;Lê Hoàng Cường"></textarea>
+   <div class="sm-actions"><button type="button" class="save-settings" id="smCreateBulk">Tạo tài khoản hàng loạt</button></div>
+  </section>
+  <section class="sm-panel">
+   <h3>Gắn tài khoản đã có</h3><p>Nhập GenZ ID của học sinh đã đăng ký hoặc đã được tạo trước đó để xếp em vào lớp đang chọn.</p>
+   <input id="smExistingId" placeholder="Nhập GenZ ID">
+   <div class="sm-actions"><button type="button" class="save-settings" id="smAssignExisting">Gắn vào lớp</button></div>
+  </section>
+  <section class="sm-panel">
+   <h3>Tạo lớp mới</h3><p>Tạo lớp thuộc năm học đang chọn. Lớp mới sẽ xuất hiện trong bộ lọc và các công cụ dạy học.</p>
+   <input id="smNewClass" maxlength="30" placeholder="Tên lớp, ví dụ 6/10">
+   <div class="sm-actions"><button type="button" class="save-settings" id="smAddClass">Tạo lớp</button></div>
+  </section>
+ </div>
+</section>
+
 <section class="app-page teaching-tools-page" id="teachingToolsPage" hidden>
  <div class="teaching-tools-head">
   <button type="button" class="tools-back" id="backToOwner">← Thầy Hiếu GenZ</button>
@@ -328,12 +394,12 @@ function showAppPage(page){
  if(page==="owner"&&!isOwner){page="overview";notify("Khu vực này chỉ dành cho Thầy Hiếu GenZ.");}
  if(page==="tools"&&!isOwner){page="overview";notify("Công cụ dạy học trong khu vực này chỉ dành cho Thầy Hiếu GenZ.");}
  if(page==="results"&&!isOwner){page="overview";notify("Sổ kết quả học tập chỉ dành cho Thầy Hiếu GenZ.");}
- const pages={overview:"overviewPage",admin:"adminCenter",owner:"ownerPage",tools:"teachingToolsPage",results:"learningResultsPage"};
+ const pages={overview:"overviewPage",admin:"adminCenter",owner:"ownerPage",tools:"teachingToolsPage",results:"learningResultsPage",students:"studentManagementPage"};
  Object.entries(pages).forEach(([key,id])=>{
   const el=document.getElementById(id);
   if(el){el.hidden=key!==page;el.classList.toggle("active",key===page);}
  });
- const labels={overview:"Tổng quan",admin:"Trung tâm quản trị",owner:"Thầy Hiếu GenZ",tools:"Công cụ dạy học",results:"Kết quả học tập"};
+ const labels={overview:"Tổng quan",admin:"Trung tâm quản trị",owner:"Thầy Hiếu GenZ",tools:"Công cụ dạy học",results:"Kết quả học tập",students:"Quản lý học sinh"};
  const crumb=document.querySelector(".crumb b");if(crumb)crumb.textContent=labels[page];
  document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("active",
   (page==="admin"&&a.getAttribute("href")==="#admin")||
@@ -350,6 +416,8 @@ document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{
  closeMenu();
 }));
 document.getElementById('openTeachingTools').addEventListener('click',()=>{showAppPage('tools');history.replaceState(null,'','#teaching-tools');window.loadTeachingTools?.();});
+document.getElementById('openStudentManagement').addEventListener('click',()=>{if(!window.genzeduCurrentIsOwner){notify('Chỉ Founder mới được quản lý học sinh.');return;}showAppPage('students');history.replaceState(null,'','#student-management');window.loadStudentManagement?.();});
+document.getElementById('backFromStudentManagement').addEventListener('click',()=>{showAppPage('owner');history.replaceState(null,'','#owner-settings');});
 document.getElementById('openLearningResults').addEventListener('click',()=>{if(!window.genzeduCurrentIsOwner){notify('Chỉ Founder mới được nhập và chỉnh sửa điểm.');return;}showAppPage('results');history.replaceState(null,'','#learning-results');window.loadLearningResults?.();});
 document.getElementById('backFromLearningResults').addEventListener('click',()=>{showAppPage('owner');history.replaceState(null,'','#owner-settings');});
 
@@ -901,6 +969,111 @@ document.getElementById('addClassBtn').addEventListener('click',async()=>{
  else{input.value='';note.textContent='Đã thêm lớp '+className+' · '+academicYear+' và đồng bộ danh sách.';await loadGenZEduClasses();}
  btn.disabled=false;
 });
+
+/* ===== QUẢN LÝ HỌC SINH – FOUNDER ===== */
+let smClasses=[],smStudents=[],smYear='',smClassId='';
+const smEsc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function smStatus(t,isError=false){const el=document.getElementById('smStatus');if(el){el.textContent=t||'';el.style.color=isError?'#b42318':'';}}
+async function loadStudentManagement(){
+ if(!window.genzeduCurrentIsOwner){showAppPage('owner');notify('Chỉ Founder mới được quản lý học sinh.');return;}
+ smStatus('Đang tải lớp học…');
+ const {data,error}=await supabase.from('genzedu_classes').select('id,class_name,academic_year').order('academic_year',{ascending:false}).order('class_name',{ascending:true});
+ if(error){smStatus('Không tải được lớp học: '+error.message,true);return;}
+ smClasses=data||[];
+ const years=[...new Set(smClasses.map(c=>c.academic_year).filter(Boolean))].sort().reverse();
+ const ys=document.getElementById('smYear');ys.replaceChildren(new Option('— Chọn năm học —',''));
+ years.forEach(y=>ys.add(new Option(y,y)));
+ smYear=years.includes(smYear)?smYear:(years.includes(currentAcademicYear())?currentAcademicYear():(years[0]||''));
+ ys.value=smYear;
+ ys.onchange=()=>{smYear=ys.value;smClassId='';smRenderClassChoices();};
+ document.getElementById('smClass').onchange=()=>{smClassId=document.getElementById('smClass').value;smLoadRoster();};
+ document.getElementById('smSearch').oninput=smRenderRoster;
+ document.getElementById('smReload').onclick=loadStudentManagement;
+ smRenderClassChoices();
+}
+window.loadStudentManagement=loadStudentManagement;
+function smRenderClassChoices(){
+ const sel=document.getElementById('smClass');sel.replaceChildren(new Option('— Chọn lớp —',''));
+ smClasses.filter(c=>c.academic_year===smYear).forEach(c=>sel.add(new Option(c.class_name,c.id)));
+ sel.disabled=sel.options.length<=1;
+ if(!smClasses.some(c=>c.id===smClassId&&c.academic_year===smYear))smClassId='';
+ if(!smClassId&&sel.options.length>1)smClassId=sel.options[1].value;
+ sel.value=smClassId;
+ if(smClassId)smLoadRoster();else{smStudents=[];smRenderRoster();smStatus(smYear?'Năm học này chưa có lớp.':'Chưa có lớp học.');}
+}
+async function smLoadRoster(){
+ if(!smClassId)return;
+ const c=smClasses.find(x=>x.id===smClassId);if(!c)return;
+ smStatus('Đang tải danh sách học sinh…');
+ const {data,error}=await supabase.from('profiles').select('id,genz_id,display_name,full_name,class_name,academic_year,approval_status,account_type,created_at').eq('class_name',c.class_name).eq('academic_year',c.academic_year).eq('account_type','learner').order('full_name',{ascending:true});
+ if(error){smStatus('Không tải được danh sách học sinh: '+error.message,true);return;}
+ smStudents=data||[];smRenderRoster();smStatus('Đã tải '+smStudents.length+' học sinh của lớp '+c.class_name+'.');
+}
+function smRenderRoster(){
+ const q=(document.getElementById('smSearch')?.value||'').trim().toLocaleLowerCase('vi');
+ const list=smStudents.filter(s=>[s.display_name,s.full_name,s.genz_id].join(' ').toLocaleLowerCase('vi').includes(q));
+ document.getElementById('smTotal').textContent=smStudents.length;
+ document.getElementById('smApproved').textContent=smStudents.filter(s=>s.approval_status==='approved').length;
+ document.getElementById('smPending').textContent=smStudents.filter(s=>s.approval_status==='pending').length;
+ const root=document.getElementById('smRoster');
+ if(!smClassId){root.innerHTML='<div class="sm-note">Chọn năm học và lớp để xem danh sách.</div>';return;}
+ if(!list.length){root.innerHTML='<div class="sm-note">Chưa có học sinh phù hợp trong lớp này.</div>';return;}
+ root.innerHTML='<table class="sm-table"><thead><tr><th>#</th><th>Họ và tên</th><th>GenZ ID</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>'+list.map((s,i)=>'<tr><td>'+(i+1)+'</td><td><strong>'+smEsc(s.display_name||s.full_name||'Chưa có tên')+'</strong></td><td>'+smEsc(s.genz_id||'—')+'</td><td><span class="sm-status">'+(s.approval_status==='approved'?'Đã duyệt':s.approval_status==='pending'?'Chờ duyệt':smEsc(s.approval_status||'Chưa rõ'))+'</span></td><td><button type="button" class="btn btn-outline btn-sm" data-sm-unassign="'+smEsc(s.id)+'">Gỡ khỏi lớp</button></td></tr>').join('')+'</tbody></table>';
+ root.querySelectorAll('[data-sm-unassign]').forEach(b=>b.addEventListener('click',()=>smUnassign(b.dataset.smUnassign)));
+}
+async function smUnassign(id){
+ if(!window.genzeduCurrentIsOwner||!confirm('Gỡ học sinh này khỏi lớp? Tài khoản GenZ Edu vẫn được giữ nguyên.'))return;
+ const {error}=await supabase.from('profiles').update({class_name:null,academic_year:null}).eq('id',id);
+ if(error){smStatus('Không thể gỡ học sinh: '+error.message,true);return;}
+ await smLoadRoster();smStatus('Đã gỡ học sinh khỏi lớp. Tài khoản vẫn được giữ nguyên.');
+}
+function smSelectedClass(){return smClasses.find(c=>c.id===smClassId&&c.academic_year===smYear);}
+async function smCreateAccounts(names){
+ const c=smSelectedClass();if(!c){smStatus('Thầy hãy chọn năm học và lớp trước.',true);return;}
+ const clean=names.map(n=>n.replace(/^\s*\d+[.)-]?\s*/, '').trim()).filter(Boolean);
+ if(!clean.length){smStatus('Chưa có tên học sinh để tạo.',true);return;}
+ if(clean.length>200){smStatus('Mỗi lần chỉ tạo tối đa 200 tài khoản.',true);return;}
+ const accounts=clean.map(full_name=>({full_name,class_name:c.class_name,academic_year:c.academic_year}));
+ smStatus('Đang tạo '+accounts.length+' tài khoản…');
+ const {data,error}=await supabase.functions.invoke('genzedu-bulk-create',{body:{account_type:'learner',academic_year:c.academic_year,accounts}});
+ if(error){smStatus('Không thể tạo tài khoản: '+error.message,true);return;}
+ if(data?.error){smStatus('Không thể tạo tài khoản: '+data.error,true);return;}
+ const created=data.created||[],failed=data.failed||[];
+ if(created.length){
+  const rows=[['Họ tên','Lớp','Năm học','GenZ ID','Mật khẩu'],...created.map(a=>[a.full_name,a.class_name,a.academic_year,a.genz_id,a.temporary_password])];
+  const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'})),a=document.createElement('a');a.href=url;a.download='GenZ-Edu-hoc-sinh-'+c.class_name+'-'+c.academic_year+'.csv';a.click();URL.revokeObjectURL(url);
+ }
+ await smLoadRoster();
+ smStatus('Tạo thành công: '+created.length+' · Thất bại: '+failed.length+(failed.length?'\n'+failed.map(v=>'Dòng '+v.row+' ('+v.full_name+'): '+v.error).join('\n'):'')+(created.length?'\nĐã tải CSV chứa GenZ ID và mật khẩu tạm. Hãy lưu trữ an toàn.':''));
+}
+document.getElementById('smCreateOne').addEventListener('click',async()=>{
+ const inp=document.getElementById('smNewName'),name=inp.value.trim();if(!name){smStatus('Hãy nhập họ tên học sinh.',true);return;}
+ const b=document.getElementById('smCreateOne');b.disabled=true;try{await smCreateAccounts([name]);if(!document.getElementById('smStatus').textContent.startsWith('Không thể'))inp.value='';}finally{b.disabled=false;}
+});
+document.getElementById('smCreateBulk').addEventListener('click',async()=>{
+ const area=document.getElementById('smBulkNames'),names=area.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ const b=document.getElementById('smCreateBulk');b.disabled=true;try{await smCreateAccounts(names);if(!document.getElementById('smStatus').textContent.startsWith('Không thể'))area.value='';}finally{b.disabled=false;}
+});
+document.getElementById('smAssignExisting').addEventListener('click',async()=>{
+ const c=smSelectedClass(),id=document.getElementById('smExistingId').value.trim();
+ if(!c){smStatus('Thầy hãy chọn lớp trước.',true);return;}if(!id){smStatus('Hãy nhập GenZ ID.',true);return;}
+ const {data,error}=await supabase.from('profiles').select('id,genz_id,display_name,full_name,account_type').eq('genz_id',id).maybeSingle();
+ if(error){smStatus('Không tìm được tài khoản: '+error.message,true);return;}if(!data){smStatus('Không tìm thấy GenZ ID này.',true);return;}if(data.account_type!=='learner'){smStatus('Tài khoản này không phải tài khoản học sinh.',true);return;}
+ const {error:upErr}=await supabase.from('profiles').update({class_name:c.class_name,academic_year:c.academic_year}).eq('id',data.id);
+ if(upErr){smStatus('Không thể xếp lớp: '+upErr.message,true);return;}
+ document.getElementById('smExistingId').value='';await smLoadRoster();smStatus('Đã gắn '+(data.display_name||data.full_name||id)+' vào lớp '+c.class_name+'.');
+});
+document.getElementById('smAddClass').addEventListener('click',async()=>{
+ const name=document.getElementById('smNewClass').value.trim().replace(/\s+/g,''),year=smYear;
+ if(!year){smStatus('Hãy chọn năm học trước khi tạo lớp.',true);return;}if(!name){smStatus('Hãy nhập tên lớp.',true);return;}
+ if(smClasses.some(c=>c.class_name.toLowerCase()===name.toLowerCase()&&c.academic_year===year)){smStatus('Lớp này đã tồn tại trong năm học đã chọn.',true);return;}
+ const {data:userData}=await supabase.auth.getUser();
+ const {error}=await supabase.from('genzedu_classes').insert({class_name:name,academic_year:year,created_by:userData.user?.id});
+ if(error){smStatus('Không thể tạo lớp: '+error.message,true);return;}
+ document.getElementById('smNewClass').value='';await loadStudentManagement();smStatus('Đã tạo lớp '+name+' · '+year+'.');
+});
+
 document.getElementById('bulkCreateBtn').addEventListener('click',async()=>{
  const btn=document.getElementById('bulkCreateBtn'),out=document.getElementById('bulkResult');
  const raw=document.getElementById('bulkRows').value.trim();
