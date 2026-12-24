@@ -319,7 +319,7 @@ document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{
  closeMenu();
 }));
 document.getElementById('openTeachingTools').addEventListener('click',()=>{showAppPage('tools');history.replaceState(null,'','#teaching-tools');window.loadTeachingTools?.();});
-document.getElementById('openLearningResults').addEventListener('click',()=>{if(!window.genzeduCurrentIsOwner){notify('Chỉ Founder mới được nhập và chỉnh sửa điểm.');return;}showAppPage('results');history.replaceState(null,'','#learning-results');window.loadLearningResults?.();});
+document.getElementById('openLearningResults').addEventListener('click',()=>{if(!window.genzeduCurrentIsOwner){notify('Chỉ Founder mới được nhập và chỉnh sửa điểm.');return;}showAppPage('results');history.replaceState(null,'','#learning-results');loadLearningResults();});
 document.getElementById('backFromLearningResults').addEventListener('click',()=>{showAppPage('owner');history.replaceState(null,'','#owner-settings');});
 
 document.getElementById('backToOwner').addEventListener('click',()=>{showAppPage('owner');history.replaceState(null,'','#owner-settings');});
