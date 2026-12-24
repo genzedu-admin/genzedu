@@ -231,7 +231,7 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
 .community-compose-bottom select{border:1px solid #dce8f4;border-radius:10px;padding:9px;background:#fff;color:#456785;font:12px 'Mali',sans-serif}
 .community-compose-bottom button,.community-feed-head button,.community-post-actions button,.community-comment-form button{border:0;border-radius:9px;background:#347fc8;color:#fff;padding:10px 15px;font:800 12px 'Mali',sans-serif;cursor:pointer}
 .community-compose-bottom button:disabled{opacity:.6;cursor:wait}
-.community-status{font-size:11px;color:#7890a8;margin-top:9px;min-height:16px}
+.community-moderation-pending{display:inline-block;margin-top:12px;padding:5px 9px;border-radius:8px;background:#fff5df;color:#94651b;font-size:11px;font-weight:800}.community-status{font-size:11px;color:#7890a8;margin-top:9px;min-height:16px}
 .community-feed-head{display:flex;align-items:end;justify-content:space-between;margin:23px 0 12px}
 .community-feed-head h3{margin:0 0 4px;color:#174477;font:800 18px 'Mali',sans-serif}
 .community-feed-head button{background:#eef5fb;color:#3476b5}
@@ -865,7 +865,7 @@ async function loadCommunity(){
  watchCommunity();
  const feed=document.getElementById('communityFeed');if(!feed)return;
  feed.innerHTML='<div class="community-empty">Đang tải bài viết…</div>';
- const {data,error}=await supabase.from('genzedu_community_posts').select('id,author_id,author_name,title,body,category,image_url,created_at').order('created_at',{ascending:false}).limit(60);
+ const {data,error}=await supabase.from('genzedu_community_posts').select('id,author_id,author_name,title,body,category,image_url,created_at,moderation_status').order('created_at',{ascending:false}).limit(60);
  if(error){feed.innerHTML='<div class="community-empty">Không tải được bài viết: '+communityEsc(error.message)+'</div>';return;}
  communityRows=data||[];
  const ids=[...new Set(communityRows.map(x=>x.author_id))];
@@ -876,24 +876,24 @@ async function loadCommunity(){
  if(postIds.length){
   const [likes,comments]=await Promise.all([
    supabase.from('genzedu_community_likes').select('post_id,user_id').in('post_id',postIds),
-   supabase.from('genzedu_community_comments').select('id,post_id,author_id,body,created_at').in('post_id',postIds).order('created_at',{ascending:true})
+   supabase.from('genzedu_community_comments').select('id,post_id,author_id,body,created_at,moderation_status').in('post_id',postIds).order('created_at',{ascending:true})
   ]);
   (likes.data||[]).forEach(x=>{(likesByPost[x.post_id]??=[]).push(x);if(x.user_id===window.genzeduCurrentUserId)communityLikeIds.add(x.post_id);});
-  (comments.data||[]).forEach(x=>{(commentsByPost[x.post_id]??=[]).push(x);});
+  (comments.data||[]).filter(x=>window.genzeduCurrentIsAdmin===true||x.moderation_status==='approved').forEach(x=>{(commentsByPost[x.post_id]??=[]).push(x);});
   const commentAuthors=[...new Set((comments.data||[]).map(x=>x.author_id))].filter(id=>!communityProfiles[id]);
   if(commentAuthors.length){const {data:p}=await supabase.from('profiles').select('id,display_name,full_name').in('id',commentAuthors);(p||[]).forEach(x=>communityProfiles[x.id]=x);}
  }
  if(!communityRows.length){feed.innerHTML='<div class="community-empty">Chưa có bài viết nào. Hãy là người đầu tiên chia sẻ điều thú vị nhé!</div>';return;}
  feed.innerHTML=communityRows.map(post=>{
   const author=communityProfiles[post.author_id],name=post.author_name||author?.display_name||author?.full_name||'Thành viên GenZ Edu';
-  const likes=likesByPost[post.id]||[],comments=commentsByPost[post.id]||[];
+  const likes=likesByPost[post.id]||[],comments=commentsByPost[post.id]||[];const pendingPost=post.moderation_status!=='approved';
   const isMine=post.author_id===window.genzeduCurrentUserId,isAdmin=window.genzeduCurrentIsAdmin===true;
   return '<article class="community-post" data-community-post="'+communityEsc(post.id)+'"><div class="community-post-head"><span class="community-avatar">G</span><div class="community-post-author"><strong>'+communityEsc(name)+'</strong><small>'+communityDate(post.created_at)+'</small></div><span class="community-post-category">'+communityEsc(post.category||'Chia sẻ')+'</span></div>'+
-   (post.title?'<h4>'+communityEsc(post.title)+'</h4>':'')+'<div class="community-post-body">'+communityEsc(post.body)+'</div>'+
+   (pendingPost?'<div class="community-moderation-pending">Bài viết đang chờ duyệt</div>':'')+(post.title?'<h4>'+communityEsc(post.title)+'</h4>':'')+'<div class="community-post-body">'+communityEsc(post.body)+'</div>'+
    (post.image_url?'<a href="'+communityEsc(post.image_url)+'" target="_blank" rel="noopener"><img class="community-post-image" src="'+communityEsc(post.image_url)+'" alt="Ảnh minh họa bài viết" loading="lazy"></a>':'')+
    '<div class="community-post-actions"><button type="button" data-community-like="'+communityEsc(post.id)+'" class="'+(communityLikeIds.has(post.id)?'liked':'')+'">♡ '+likes.length+' Thích</button><button type="button" data-community-comments="'+communityEsc(post.id)+'">Bình luận · '+comments.length+'</button>'+
-   ((isMine||isAdmin)?'<button type="button" class="community-delete" data-community-delete="'+communityEsc(post.id)+'">Xóa bài</button>':'')+'</div>'+
-   '<div class="community-comments" id="communityComments-'+communityEsc(post.id)+'" hidden>'+comments.map(c=>'<div class="community-comment"><strong>'+communityEsc(communityProfiles[c.author_id]?.display_name||communityProfiles[c.author_id]?.full_name||'Thành viên')+':</strong> '+communityEsc(c.body)+'</div>').join('')+
+   (isAdmin&&pendingPost?'<button type="button" data-community-approve-post="'+communityEsc(post.id)+'">Duyệt bài</button>':'')+((isMine||isAdmin)?'<button type="button" class="community-delete" data-community-delete="'+communityEsc(post.id)+'">Xóa bài</button>':'')+'</div>'+
+   '<div class="community-comments" id="communityComments-'+communityEsc(post.id)+'" hidden>'+comments.map(c=>'<div class="community-comment"><strong>'+communityEsc(communityProfiles[c.author_id]?.display_name||communityProfiles[c.author_id]?.full_name||'Thành viên')+':</strong> '+communityEsc(c.body)+(c.moderation_status!=='approved'?' <em>(Chờ duyệt)</em>':'')+(window.genzeduCurrentIsAdmin===true&&c.moderation_status!=='approved'?' <button type="button" data-community-approve-comment="'+communityEsc(c.id)+'">Duyệt</button>':'')+'</div>').join('')+
    '<form class="community-comment-form" data-community-comment-form="'+communityEsc(post.id)+'"><input maxlength="1500" required placeholder="Viết bình luận…"><button type="submit">Gửi</button></form></div></article>';
  }).join('');
 }
@@ -903,13 +903,13 @@ document.getElementById('communityPostForm').addEventListener('submit',async e=>
  const title=document.getElementById('communityPostTitle').value.trim(),body=document.getElementById('communityPostBody').value.trim(),category=document.getElementById('communityPostCategory').value,imageUrl=document.getElementById('communityPostImage').value.trim();
  if(!body){communityStatus('Nội dung bài viết không được để trống.',true);btn.disabled=false;return;}
  if(imageUrl&&!/^https:\/\//i.test(imageUrl)){communityStatus('Đường dẫn ảnh phải bắt đầu bằng https://',true);btn.disabled=false;return;}
- const {error}=await supabase.from('genzedu_community_posts').insert({author_id:window.genzeduCurrentUserId,author_name:window.genzeduCurrentDisplayName||'Thành viên GenZ Edu',title:title||null,body,category,image_url:imageUrl||null});
+ const {error}=await supabase.from('genzedu_community_posts').insert({author_id:window.genzeduCurrentUserId,author_name:window.genzeduCurrentDisplayName||'Thành viên GenZ Edu',title:title||null,body,category,image_url:imageUrl||null,moderation_status:'pending'});
  btn.disabled=false;if(error){communityStatus('Không đăng được bài: '+error.message,true);return;}
- e.target.reset();communityStatus('Bài viết đã được đăng.');await loadCommunity();
+ e.target.reset();communityStatus('Bài viết đã gửi và đang chờ quản trị viên kiểm duyệt.');await loadCommunity();
 });
 document.getElementById('communityReload').addEventListener('click',loadCommunity);
 document.getElementById('communityFeed').addEventListener('click',async e=>{
- const like=e.target.closest('[data-community-like]');if(like){
+ const approvePost=e.target.closest('[data-community-approve-post]');if(approvePost){if(window.genzeduCurrentIsAdmin!==true)return;const {error}=await supabase.from('genzedu_community_posts').update({moderation_status:'approved',moderated_by:window.genzeduCurrentUserId,moderated_at:new Date().toISOString()}).eq('id',approvePost.dataset.communityApprovePost);if(error){notify('Không duyệt được bài viết: '+error.message);return;}await loadCommunity();return;}\n const approveComment=e.target.closest('[data-community-approve-comment]');if(approveComment){if(window.genzeduCurrentIsAdmin!==true)return;const {error}=await supabase.from('genzedu_community_comments').update({moderation_status:'approved',moderated_by:window.genzeduCurrentUserId,moderated_at:new Date().toISOString()}).eq('id',approveComment.dataset.communityApproveComment);if(error){notify('Không duyệt được bình luận: '+error.message);return;}await loadCommunity();return;}\n const like=e.target.closest('[data-community-like]');if(like){
   if(!window.genzeduCurrentUserId){notify('Đăng nhập để thích bài viết.');return;}
   const id=like.dataset.communityLike;
   const result=communityLikeIds.has(id)?await supabase.from('genzedu_community_likes').delete().eq('post_id',id).eq('user_id',window.genzeduCurrentUserId):await supabase.from('genzedu_community_likes').insert({post_id:id,user_id:window.genzeduCurrentUserId});
@@ -926,8 +926,8 @@ document.getElementById('communityFeed').addEventListener('submit',async e=>{
  const form=e.target.closest('[data-community-comment-form]');if(!form)return;e.preventDefault();
  if(!window.genzeduCurrentUserId){notify('Đăng nhập để bình luận.');return;}
  const input=form.querySelector('input'),body=input.value.trim();if(!body)return;
- const {error}=await supabase.from('genzedu_community_comments').insert({post_id:form.dataset.communityCommentForm,author_id:window.genzeduCurrentUserId,body});
- if(error){notify('Không thể gửi bình luận: '+error.message);return;}await loadCommunity();const el=document.getElementById('communityComments-'+form.dataset.communityCommentForm);if(el)el.hidden=false;
+ const {error}=await supabase.from('genzedu_community_comments').insert({post_id:form.dataset.communityCommentForm,author_id:window.genzeduCurrentUserId,body,moderation_status:'pending'});
+ if(error){notify('Không thể gửi bình luận: '+error.message);return;}notify('Bình luận đã gửi và đang chờ quản trị viên kiểm duyệt.');await loadCommunity();const el=document.getElementById('communityComments-'+form.dataset.communityCommentForm);if(el)el.hidden=false;
 });
 window.loadCommunity=loadCommunity;\nfunction watchCommunity(){if(communityChannel)return;communityChannel=supabase.channel('genzedu-community-feed').on('postgres_changes',{event:'*',schema:'public',table:'genzedu_community_posts'},()=>loadCommunity()).subscribe();}
 function unwatchCommunity(){if(communityChannel){supabase.removeChannel(communityChannel);communityChannel=null;}}
