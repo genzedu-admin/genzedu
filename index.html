@@ -264,6 +264,67 @@ footer{margin-top:auto;padding:17px 0 7px;border-top:1px solid var(--line);displ
 .community-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:700px){.community-page{padding:20px 15px}.community-head{display:block}.community-head-note{display:inline-block;margin-top:12px}.community-compose-bottom{grid-template-columns:1fr}.community-post{padding:14px}.community-comment-form{flex-direction:column}}
 </style>
+
+<style id="community-blog-layout-refresh">
+/* Cộng đồng: tận dụng chiều ngang, giảm khoảng trắng nhưng giữ nguyên chức năng */
+.community-page{max-width:1500px;padding:22px 30px 30px}
+.community-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 10px;padding:0 0 14px;border-bottom:1px solid #e1ebf5}
+.community-head h2{margin:4px 0 3px;font:900 25px 'Mali',sans-serif;color:#245b91}
+.community-head p{margin:0;color:#8196ac;font-size:12px;line-height:1.6}
+.community-head-note{padding:9px 13px;border:1px solid #dceaf7;border-radius:30px;background:#f7fbff;color:#5680a8;font-size:11px;font-weight:800;white-space:nowrap}
+.community-compose-trigger{display:flex;justify-content:flex-end;margin:12px 0 15px}
+.community-feed-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:15px 0 11px;padding-bottom:10px;border-bottom:1px solid #e3edf6}
+.community-feed-head h3{margin:0;color:#245b91;font:800 17px 'Mali',sans-serif}
+.community-feed-head p{margin:3px 0 0;color:#899caf;font-size:11px}
+.community-feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:start}
+.community-feed>.community-empty{grid-column:1/-1}
+.community-post{min-width:0;margin:0!important;border:1px solid #e0eaf4!important;border-radius:14px!important;box-shadow:0 5px 18px #234c7608}
+.community-composer{margin:0 0 16px!important}
+.community-editor{min-height:170px}
+@media(max-width:850px){.community-feed{grid-template-columns:1fr}}
+@media(max-width:600px){.community-page{padding:18px 14px 25px}.community-head{align-items:flex-start}.community-head-note{display:none}.community-head h2{font-size:22px}.community-compose-trigger{margin:10px 0 13px}}
+/* Blog GenZ: bố cục tạp chí rộng, nhiều lớp nội dung */
+.blog-page{max-width:1500px;padding:20px 30px 30px}
+.blog-topline{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 0 13px;border-bottom:1px solid #e1ebf5}
+.blog-topline h2{margin:3px 0;color:#245b91;font:900 27px 'Mali',sans-serif}
+.blog-topline p{margin:0;color:#8196ac;font-size:12px}
+.blog-topline-mark{width:52px;height:52px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#2c79bd,#6aa9d9);color:white;font:900 23px 'Mali',sans-serif;box-shadow:0 7px 18px #347fc821}
+.blog-topline-mark span{color:#ffd18a}
+.blog-category-nav{display:flex;gap:8px;align-items:center;overflow:auto;padding:12px 0 14px;border-bottom:1px solid #e7eef6}
+.blog-category-nav span{flex:none;padding:7px 14px;border:1px solid #dce8f4;border-radius:30px;background:#fff;color:#66819b;font-size:11px;font-weight:800}
+.blog-category-nav .blog-category-active{background:#eaf4fd;border-color:#c9e0f5;color:#2469a8}
+.blog-editorial-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(270px,.85fr);gap:15px;margin-top:16px}
+.blog-feature-placeholder{display:grid;grid-template-columns:minmax(220px,.95fr) minmax(0,1.05fr);min-height:260px;overflow:hidden;border:1px solid #dce8f4;border-radius:16px;background:#fff;box-shadow:0 6px 20px #234c7608}
+.blog-feature-art{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:260px;padding:21px;background:radial-gradient(circle at 80% 15%,#75b5e4 0,transparent 34%),linear-gradient(145deg,#174477,#347fc8 68%,#75b3dc);color:#fff;overflow:hidden}
+.blog-feature-art:after{content:"";position:absolute;width:210px;height:210px;right:-75px;bottom:-105px;border:1px solid #ffffff45;border-radius:50%;box-shadow:0 0 0 20px #ffffff0b,0 0 0 42px #ffffff0b}
+.blog-feature-art span,.blog-feature-art small{position:relative;z-index:1;font-size:9px;font-weight:900;letter-spacing:1.5px;color:#d9ecff}
+.blog-feature-art b{position:relative;z-index:1;font:900 clamp(25px,3vw,39px)/1.25 'Mali',sans-serif;letter-spacing:.4px}
+.blog-feature-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:23px}
+.blog-kicker{font-size:9px;letter-spacing:1.3px;color:#4386bd;font-weight:900}
+.blog-feature-copy h3{margin:9px 0;color:#24527e;font:900 19px/1.45 'Mali',sans-serif}
+.blog-feature-copy p{margin:0;color:#8397ab;font-size:12px;line-height:1.8}
+.blog-coming{margin-top:15px;padding:6px 10px;border-radius:20px;background:#f0f6fc;color:#6d8eae;font-size:10px;font-weight:800}
+.blog-side-panel{padding:17px 18px;border:1px solid #dce8f4;border-radius:16px;background:linear-gradient(160deg,#fff,#f7fbff)}
+.blog-side-heading{display:grid;gap:5px;margin-bottom:8px}
+.blog-side-heading strong{color:#294f76;font:800 16px 'Mali',sans-serif}
+.blog-topic-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #eaf0f6}
+.blog-topic-icon{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:10px;background:#eaf4fd;color:#347fc8;font-size:17px}
+.blog-topic-row div{min-width:0;flex:1}
+.blog-topic-row b{display:block;color:#416586;font-size:12px}
+.blog-topic-row small{display:block;margin-top:2px;color:#91a2b3;font-size:10px}
+.blog-topic-row>span:last-child{color:#8aabc9;font-size:16px}
+.blog-lower-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:22px 0 11px}
+.blog-lower-heading h3{margin:4px 0;color:#294f76;font:900 17px 'Mali',sans-serif}
+.blog-lower-heading p{margin:0;color:#899caf;font-size:11px}
+.blog-count{padding:6px 10px;border-radius:20px;background:#eef5fb;color:#7795b2;font-size:9px;font-weight:900;letter-spacing:.7px;white-space:nowrap}
+.blog-reading-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.blog-reading-placeholder{display:flex;align-items:flex-start;gap:12px;min-height:105px;padding:16px;border:1px solid #e0eaf4;border-radius:13px;background:#fff}
+.blog-reading-symbol{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:11px;background:linear-gradient(145deg,#eaf4fd,#dcecf9);color:#4386bd;font:900 13px 'Mali',sans-serif}
+.blog-reading-placeholder b{display:block;margin:1px 0 5px;color:#416586;font-size:12px}
+.blog-reading-placeholder p{margin:0;color:#8b9eb1;font-size:10px;line-height:1.7}
+@media(max-width:950px){.blog-editorial-grid{grid-template-columns:1fr}.blog-side-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.blog-side-heading{grid-column:1/-1}.blog-reading-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.blog-page{padding:17px 14px 25px}.blog-topline h2{font-size:23px}.blog-topline-mark{width:44px;height:44px}.blog-feature-placeholder{grid-template-columns:1fr}.blog-feature-art{min-height:180px}.blog-feature-art b{font-size:29px}.blog-feature-copy{padding:18px}.blog-side-panel{display:block}.blog-reading-grid{grid-template-columns:1fr}.blog-lower-heading{align-items:flex-start;flex-direction:column}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -541,12 +602,14 @@ footer{margin-top:auto;padding:17px 0 7px;border-top:1px solid var(--line);displ
  <div id="communityFeed" class="community-feed"><div class="community-empty">Đang tải bài viết…</div></div>
 </section>
 <section class="app-page blog-page" id="blogPage" hidden>
- <div class="blog-hero">
-  <div class="blog-hero-copy"><span class="eyebrow">GENZ EDU · BLOG</span><h2>Blog GenZ</h2><p>Góc đọc và khám phá những câu chuyện, góc nhìn, tri thức và ý tưởng sáng tạo dành cho cộng đồng GenZ Edu.</p><div class="blog-tags"><span>Tri thức</span><span>Giáo dục</span><span>Sáng tạo</span><span>Cảm hứng</span></div></div>
-  <div class="blog-hero-mark" aria-hidden="true">G<span>Z</span></div>
+ <div class="blog-topline"><div><span class="eyebrow">GENZ EDU · EDITORIAL</span><h2>Blog GenZ</h2><p>Không gian đọc, khám phá và lan tỏa những ý tưởng có giá trị.</p></div><div class="blog-topline-mark">G<span>Z</span></div></div>
+ <nav class="blog-category-nav" aria-label="Chuyên mục Blog GenZ"><span class="blog-category-active">Tất cả</span><span>Tri thức</span><span>Giáo dục</span><span>Sáng tạo</span><span>Cảm hứng</span></nav>
+ <div class="blog-editorial-grid">
+  <section class="blog-feature-placeholder"><div class="blog-feature-art"><span>GENZ EDU · BLOG</span><b>Ý TƯỞNG<br>KHƠI NGUỒN<br>TRI THỨC</b><small>READ · THINK · CREATE</small></div><div class="blog-feature-copy"><span class="blog-kicker">BÀI VIẾT NỔI BẬT</span><h3>Góc nội dung nổi bật đang được chuẩn bị</h3><p>Những bài viết chuyên đề, góc nhìn giáo dục và câu chuyện truyền cảm hứng sẽ được giới thiệu tại đây.</p><span class="blog-coming">Chờ bài viết đầu tiên</span></div></section>
+  <aside class="blog-side-panel"><div class="blog-side-heading"><span class="blog-kicker">KHÁM PHÁ</span><strong>Điều bạn quan tâm</strong></div><div class="blog-topic-row"><span class="blog-topic-icon">✦</span><div><b>Tri thức</b><small>Kiến thức và khám phá mới</small></div><span>→</span></div><div class="blog-topic-row"><span class="blog-topic-icon">⌂</span><div><b>Giáo dục</b><small>Học tập và phương pháp</small></div><span>→</span></div><div class="blog-topic-row"><span class="blog-topic-icon">✎</span><div><b>Sáng tạo</b><small>Ý tưởng và cách làm mới</small></div><span>→</span></div><div class="blog-topic-row"><span class="blog-topic-icon">♡</span><div><b>Cảm hứng</b><small>Câu chuyện tích cực</small></div><span>→</span></div></aside>
  </div>
- <div class="blog-section-heading"><div><h3>Khám phá Blog GenZ</h3><p>Những bài viết chọn lọc sẽ được giới thiệu tại đây.</p></div></div>
- <div class="blog-empty"><div class="blog-empty-icon">✎</div><strong>Blog GenZ đang chờ những bài viết đầu tiên</strong><p>Không gian này dành riêng cho các bài viết chuyên đề, chia sẻ kiến thức và câu chuyện truyền cảm hứng.</p></div>
+ <div class="blog-lower-heading"><div><span class="blog-kicker">THE GENZ JOURNAL</span><h3>Những góc nhìn đáng đọc</h3><p>Khu vực dành cho các bài viết mới và chuyên đề chọn lọc.</p></div><span class="blog-count">ĐANG CẬP NHẬT</span></div>
+ <div class="blog-reading-grid"><div class="blog-reading-placeholder"><div class="blog-reading-symbol">01</div><div><b>Bài viết tri thức</b><p>Nội dung mới sẽ xuất hiện tại đây khi được biên tập và đăng tải.</p></div></div><div class="blog-reading-placeholder"><div class="blog-reading-symbol">02</div><div><b>Góc nhìn giáo dục</b><p>Những chia sẻ chuyên sâu về dạy học và hành trình học tập.</p></div></div><div class="blog-reading-placeholder"><div class="blog-reading-symbol">03</div><div><b>Không gian sáng tạo</b><p>Ý tưởng, trải nghiệm và câu chuyện truyền cảm hứng.</p></div></div></div>
 </section>
 <footer><div class="footer-brand"><div class="footer-credit" id="footerCredit">Dự án dạy học số được thiết kế bởi <strong>#thayHieuGenZ</strong> | 2025</div><div class="footer-version" id="footerVersion">Phiên bản 1.0.0</div></div></footer>
 </main></div>
