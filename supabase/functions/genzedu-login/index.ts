@@ -14,9 +14,18 @@ Deno.serve(async (req) => {
 
   try {
     const { genz_id, password } = await req.json();
-    if (typeof genz_id !== "string" || !/^(?:gz-[0-9]{6,}|[a-z0-9]{2,50})$/.test(genz_id.trim().toLowerCase()) ||
-        typeof password !== "string" || password.length < 1) {
-      return new Response(JSON.stringify({ error: "Vui lòng nhập GenZ ID và mật khẩu hợp lệ." }), {
+    const normalizedId = typeof genz_id === "string"
+      ? genz_id.trim().toLowerCase()
+      : "";
+
+    if (!normalizedId || normalizedId.length > 50) {
+      return new Response(JSON.stringify({ error: "GenZ ID đang trống hoặc quá dài." }), {
+        status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    if (typeof password !== "string" || password.length < 1) {
+      return new Response(JSON.stringify({ error: "Thầy chưa nhập mật khẩu." }), {
         status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
@@ -27,7 +36,7 @@ Deno.serve(async (req) => {
     const admin = createClient(url, serviceKey, { auth: { persistSession: false } });
 
     const { data: email, error: lookupError } = await admin
-      .rpc("resolve_genzedu_login_email", { p_genz_id: genz_id.trim().toLowerCase() });
+      .rpc("resolve_genzedu_login_email", { p_genz_id: normalizedId });
 
     if (lookupError || !email) {
       return new Response(JSON.stringify({ error: "GenZ ID hoặc mật khẩu không chính xác." }), {
