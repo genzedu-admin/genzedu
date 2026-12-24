@@ -327,8 +327,8 @@ footer{margin-top:auto;padding:17px 0 7px;border-top:1px solid var(--line);displ
 
 <style id="community-fullscreen-refresh">
 /* Cộng đồng: tràn toàn bộ vùng làm việc, không bó trong khung nội dung */
-.content:has(#communityPage:not([hidden])){width:100%;max-width:none;margin:0;padding:0;flex:1 0 auto;display:flex;min-width:0}
-.content:has(#communityPage:not([hidden])) #communityPage{width:100%;max-width:none;min-width:0;flex:1;margin:0;padding:30px clamp(18px,3.2vw,54px) 48px;min-height:calc(100vh - 72px);background:linear-gradient(180deg,#f1f7fd 0%,#f7faff 240px,#f5f9fd 100%)}
+.content.community-fullscreen{width:100%;max-width:none;margin:0;padding:0;flex:1 0 auto;display:flex;min-width:0}
+.content.community-fullscreen #communityPage{width:100%;max-width:none;min-width:0;flex:1;margin:0;padding:30px clamp(18px,3.2vw,54px) 48px;min-height:calc(100vh - 72px);background:linear-gradient(180deg,#f1f7fd 0%,#f7faff 240px,#f5f9fd 100%)}
 #communityPage .community-head{width:100%;margin:0 0 22px;padding:8px 0 20px;border-bottom:1px solid #d9e7f4}
 #communityPage .community-head h2{font-size:clamp(26px,2.2vw,34px);letter-spacing:-.5px}
 #communityPage .community-head p{font-size:14px}
@@ -344,8 +344,8 @@ footer{margin-top:auto;padding:17px 0 7px;border-top:1px solid var(--line);displ
 #communityPage .community-post-author strong{font-size:14px}
 #communityPage .community-post-actions{padding-top:14px}
 @media(max-width:700px){
- .content:has(#communityPage:not([hidden])){padding:0}
- .content:has(#communityPage:not([hidden])) #communityPage{padding:22px 15px 32px;min-height:calc(100vh - 60px)}
+ .content.community-fullscreen{padding:0}
+ .content.community-fullscreen #communityPage{padding:22px 15px 32px;min-height:calc(100vh - 60px)}
  #communityPage .community-head{padding-bottom:16px}
  #communityPage .community-head h2{font-size:24px}
  #communityPage .community-head p{font-size:13px}
@@ -664,6 +664,7 @@ function showAppPage(page){
  if(page==="students"&&!isOwner){page="overview";notify("Quản lý học sinh chỉ dành cho Thầy Hiếu GenZ.");}
  if(page==="kingdom"&&!isOwner){page="overview";notify("Vương quốc văn học trong khu vực này chỉ dành cho Thầy Hiếu GenZ.");}
  if(page==="library"&&!isOwner){page="overview";notify("Thư viện cá nhân chỉ dành cho Thầy Hiếu GenZ.");}
+ const contentArea=document.querySelector(".content");if(contentArea)contentArea.classList.toggle("community-fullscreen",page==="community");
  const pages={overview:"overviewPage",admin:"adminCenter",owner:"ownerPage",tools:"teachingToolsPage",results:"learningResultsPage",students:"studentManagementPage",kingdom:"literatureKingdomPage",library:"personalLibraryPage",classes:"myClassroomPage",community:"communityPage",blog:"blogPage"};
  Object.entries(pages).forEach(([key,id])=>{
   const el=document.getElementById(id);
