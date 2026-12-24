@@ -616,13 +616,69 @@ function showAccountStatus(profile){
   card.innerHTML='<h3>Tài khoản đang tạm khóa</h3><p>Vui lòng liên hệ quản trị viên GenZ Edu để được hỗ trợ.</p>';
  }else card.className='status-card';
 }
+let notificationUserId=null,notificationCache=[],notificationChannel=null;
+const noticeList=document.getElementById('notificationList'),noticePanel=document.getElementById('notificationPanel'),noticeCount=document.getElementById('notificationCount'),noticeStatus=document.getElementById('notificationStatus'),noticeCompose=document.getElementById('notificationCompose');
+function noticeMessage(t){noticeStatus.textContent=t||'';}
+function noticeDate(v){try{return new Date(v).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'});}catch(e){return '';}}
+function renderNotifications(readIds=[]){
+ const unread=notificationCache.filter(n=>!readIds.includes(n.id)).length;
+ noticeCount.textContent=unread>99?'99+':String(unread);noticeCount.hidden=unread===0;
+ if(!notificationCache.length){noticeList.innerHTML='<div class="notification-empty">Chưa có thông báo nào.</div>';return;}
+ noticeList.innerHTML='';
+ notificationCache.forEach(n=>{
+  const isRead=readIds.includes(n.id),item=document.createElement('article');item.className='notification-item'+(isRead?'':' unread');
+  const dot=document.createElement('span');dot.className='notification-dot';dot.style.visibility=isRead?'hidden':'visible';
+  const content=document.createElement('div');content.style.flex='1';
+  const h=document.createElement('h4');h.textContent=n.title;
+  const p=document.createElement('p');p.textContent=n.body;
+  const meta=document.createElement('div');meta.className='notification-meta';meta.textContent=(n.category==='learning'?'Học tập':n.category==='class'?'Lớp học':n.category==='achievement'?'Thành tích':'Hệ thống')+' · '+noticeDate(n.created_at);
+  content.append(h,p,meta);
+  if(!isRead){const b=document.createElement('button');b.type='button';b.textContent='Đã đọc';b.addEventListener('click',()=>markNotificationRead(n.id));content.append(b);}
+  if(window.genzeduCurrentIsAdmin){const del=document.createElement('button');del.type='button';del.className='delete-notice';del.textContent='Xóa';del.style.marginLeft='6px';del.addEventListener('click',()=>deleteNotification(n.id));content.append(del);}
+  item.append(dot,content);noticeList.append(item);
+ });
+}
+async function loadNotifications(){
+ if(!notificationUserId){noticeList.innerHTML='<div class="notification-empty">Đăng nhập để xem thông báo.</div>';noticeCount.hidden=true;return;}
+ noticeMessage('Đang tải thông báo…');
+ const {data:items,error}=await supabase.from('genzedu_notifications').select('id,title,body,category,created_at').or('target_user_id.is.null,target_user_id.eq.'+notificationUserId).order('created_at',{ascending:false}).limit(50);
+ if(error){noticeMessage('Chưa tải được thông báo. Thầy kiểm tra migration Supabase nhé.');return;}
+ const {data:reads,error:readError}=await supabase.from('genzedu_notification_reads').select('notification_id').eq('user_id',notificationUserId);
+ if(readError){noticeMessage('Không tải được trạng thái đã đọc.');return;}
+ notificationCache=items||[];renderNotifications((reads||[]).map(x=>x.notification_id));noticeMessage('');
+}
+async function markNotificationRead(id){
+ const {error}=await supabase.from('genzedu_notification_reads').upsert({notification_id:id,user_id:notificationUserId},{onConflict:'notification_id,user_id'});
+ if(error){noticeMessage('Không thể cập nhật trạng thái đã đọc: '+error.message);return;}await loadNotifications();
+}
+async function deleteNotification(id){
+ if(!window.genzeduCurrentIsAdmin)return;
+ const {error}=await supabase.from('genzedu_notifications').delete().eq('id',id);
+ if(error){noticeMessage('Không thể xóa: '+error.message);return;}await loadNotifications();
+}
+async function sendNotification(e){
+ e.preventDefault();if(!window.genzeduCurrentIsAdmin)return;
+ const title=document.getElementById('notificationTitle').value.trim(),body=document.getElementById('notificationBody').value.trim(),category=document.getElementById('notificationCategory').value;
+ if(!title||!body)return;
+ const btn=e.currentTarget.querySelector('button[type="submit"]');btn.disabled=true;btn.textContent='Đang gửi…';
+ const {error}=await supabase.from('genzedu_notifications').insert({title,body,category,created_by:notificationUserId,target_user_id:null});
+ btn.disabled=false;btn.textContent='Gửi thông báo';
+ if(error){noticeMessage('Gửi thất bại: '+error.message);return;}
+ e.currentTarget.reset();noticeMessage('Đã gửi thông báo đến toàn hệ thống.');await loadNotifications();
+}
+document.getElementById('notificationToggle').addEventListener('click',async()=>{const open=!noticePanel.classList.contains('open');noticePanel.classList.toggle('open',open);document.getElementById('notificationToggle').setAttribute('aria-expanded',String(open));if(open)await loadNotifications();});
+document.getElementById('notificationRefresh').addEventListener('click',loadNotifications);
+document.getElementById('notificationForm').addEventListener('submit',sendNotification);
+document.addEventListener('click',e=>{if(!e.target.closest('.notification-wrap')){noticePanel.classList.remove('open');document.getElementById('notificationToggle').setAttribute('aria-expanded','false');}});
+function startNotificationWatch(){if(notificationChannel||!notificationUserId)return;notificationChannel=supabase.channel('genzedu-notifications-'+notificationUserId).on('postgres_changes',{event:'*',schema:'public',table:'genzedu_notifications'},()=>loadNotifications()).subscribe();}
+function stopNotificationWatch(){if(notificationChannel){supabase.removeChannel(notificationChannel);notificationChannel=null;}}
 function setSignedOut(){
  document.getElementById('loginOpen').hidden=false;
  document.getElementById('registerOpen').hidden=false;
  document.getElementById('loginUser').hidden=true;
  document.getElementById('adminCenter').classList.remove('show');
  document.getElementById('accountStatus').classList.remove('show');
- window.genzeduCurrentIsOwner=false;window.genzeduCurrentIsAdmin=false;updateSidebarForUser(null);showAppPage('overview');
+ window.genzeduCurrentIsOwner=false;window.genzeduCurrentIsAdmin=false;notificationUserId=null;notificationCache=[];stopNotificationWatch();noticeCompose.hidden=true;renderNotifications([]);updateSidebarForUser(null);showAppPage('overview');
  const g=document.getElementById('userGreetingName');if(g)g.textContent='bạn';
  try{localStorage.removeItem('genzedu-user-profile');}catch(e){}
 }
@@ -726,7 +782,7 @@ async function applySession(session){
  document.getElementById('loginOpen').hidden=true;document.getElementById('registerOpen').hidden=true;
  document.getElementById('loginUser').hidden=false;document.getElementById('loginUserName').textContent=name;
  document.getElementById('userGreetingName').textContent=name;
- window.genzeduCurrentIsOwner=isOwner;window.genzeduCurrentIsAdmin=isAdmin;window.genzeduCurrentUserId=user.id;window.updateSidebarForUser({isOwner,isAdmin});if(isAdmin)watchPendingAccounts();else stopWatchingPendingAccounts();
+ window.genzeduCurrentIsOwner=isOwner;window.genzeduCurrentIsAdmin=isAdmin;window.genzeduCurrentUserId=user.id;notificationUserId=user.id;noticeCompose.hidden=!isAdmin;await loadNotifications();startNotificationWatch();window.updateSidebarForUser({isOwner,isAdmin});if(isAdmin)watchPendingAccounts();else stopWatchingPendingAccounts();
  showAccountStatus(profile);
  try{localStorage.setItem('genzedu-user-profile',JSON.stringify({displayName:name,genzId:profile.genz_id}));}catch(e){}
  if(isAdmin){await loadPendingAccounts();await loadGenZEduClasses();}else document.getElementById('adminCenter').classList.remove('show');
