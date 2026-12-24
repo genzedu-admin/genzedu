@@ -2421,7 +2421,7 @@ addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)
 S=load();norm();addEventListener('resize',fit);fit();render();loadVids();
 </script>
 <script>
-let __genzClasses=[];
+let __genzClasses=[];window.__requestedTeacherTool=new URLSearchParams(location.search).get('tool');window.__teacherToolStarted=false;
 function cmClasses(){return __genzClasses;}
 function cmYearStart(v){const m=String(v||'').match(/\d{4}/);return m?Number(m[0]):0;}
 function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -2430,6 +2430,7 @@ window.addEventListener('message',event=>{
  if(d?.type==='GENZEDU_ROSTER'){
   const p=d.payload||{};
   __genzClasses=[{id:'genzedu-selected',name:p.className||'Lớp đang chọn',schoolYear:p.academicYear||'',students:(p.students||[]).map(x=>({fullName:x.name||x.fullName||''}))}];
+  if(window.__requestedTeacherTool&&!window.__teacherToolStarted&&typeof tbOpen==='function'){window.__teacherToolStarted=true;tbOpen(window.__requestedTeacherTool);}
  }
 });
 </script>
@@ -3364,7 +3365,5 @@ const TB_TOOLS = [
        Trò chơi chạy trong iframe sandbox (không có allow-same-origin) nên không đọc được dữ liệu của web chính. */
     /* Trò chơi có sẵn (gắn trực tiếp trong file, mọi người đều dùng được; nội dung nằm trong các khối <script type="text/plain" id="gm_...">) */
     
-document.getElementById('teacher-tool-cards').innerHTML=tbCardsHTML();
-const requested=new URLSearchParams(location.search).get('tool');
-if(requested&&TB_TOOLS.some(x=>x.key===requested))tbOpen(requested);
+if(!window.__requestedTeacherTool)document.getElementById('teacher-tool-cards').innerHTML=tbCardsHTML();
 </script></body></html>
