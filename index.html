@@ -251,10 +251,10 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
  <button class="owner-module" type="button" id="openTeachingTools"><span class="owner-module-icon">▣</span><span><strong>Công cụ dạy học</strong><small>Tập hợp công cụ tương tác, trò chơi và hoạt động lớp học.</small><span class="module-state">Mở không gian công cụ dạy học</span></span></button>
  <button class="owner-module" type="button" id="openStudentManagement"><span class="owner-module-icon">♙</span><span><strong>Quản lý học sinh</strong><small>Hồ sơ, danh sách lớp, tạo tài khoản và xếp lớp học sinh.</small><span class="module-state">Mở khu vực quản lý học sinh</span></span></button>
  <button class="owner-module" type="button" id="openLearningResults"><span class="owner-module-icon">◇</span><span><strong>Kết quả học tập</strong><small>Bảng điểm, điểm trung bình học kỳ – năm học và nhận xét học sinh.</small><span class="module-state">Mở sổ kết quả học tập</span></span></button>
+ <button class="owner-module" type="button" id="openLiteratureKingdom"><span class="owner-module-icon">📖</span><span><strong>Vương quốc văn học</strong><small>Huy chương, chức vụ văn chương và hành trình ghi nhận nỗ lực học tập.</small><span class="module-state">Mở Vương quốc văn học</span></span></button>
  </div></details>
  <details class="owner-area" open><summary>Sáng tạo và phát triển nội dung</summary><p class="owner-area-desc">Không gian xây dựng học liệu, nội dung văn học và các sản phẩm sáng tạo.</p><div class="owner-module-grid">
- <button class="owner-module" type="button" data-owner-module="Vương quốc văn học"><span class="owner-module-icon">📖</span><span><strong>Vương quốc văn học</strong><small>Không gian phát triển và quản lý các nội dung văn học.</small><span class="module-state">Đang phát triển</span></span></button>
- <button class="owner-module" type="button" data-owner-module="Studio sáng tạo"><span class="owner-module-icon">✧</span><span><strong>Studio sáng tạo</strong><small>Phát triển ý tưởng, bài viết và sản phẩm số.</small><span class="module-state">Đang phát triển</span></span></button>
+  <button class="owner-module" type="button" data-owner-module="Studio sáng tạo"><span class="owner-module-icon">✧</span><span><strong>Studio sáng tạo</strong><small>Phát triển ý tưởng, bài viết và sản phẩm số.</small><span class="module-state">Đang phát triển</span></span></button>
  <button class="owner-module" type="button" data-owner-module="Thư viện cá nhân"><span class="owner-module-icon">▤</span><span><strong>Thư viện cá nhân</strong><small>Lưu trữ tài liệu, học liệu và tư liệu riêng.</small><span class="module-state">Đang phát triển</span></span></button>
  </div></details>
  
@@ -299,6 +299,43 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
    <div class="sm-actions"><button type="button" class="save-settings" id="smAssignExisting">Gắn vào lớp</button></div>
   </section>
  </div>
+</section>
+
+
+<section class="app-page teaching-tools-page" id="literatureKingdomPage" hidden>
+ <div class="teaching-tools-head">
+  <button type="button" class="tools-back" id="backFromLiteratureKingdom">← Thầy Hiếu GenZ</button>
+  <div><span class="tools-eyebrow">LITERATURE KINGDOM</span><h2>Vương quốc văn học</h2><p>Ghi nhận hành trình học tập bằng huy chương, chức vụ văn chương và lời nhắn của Thầy.</p></div>
+ </div>
+ <section class="tools-roster">
+  <div class="tools-section-title"><div><h3>Hành trình của lớp</h3><p>Chọn năm học và lớp để theo dõi, cập nhật thành tích học sinh.</p></div><button type="button" id="kgReload">↻ Làm mới</button></div>
+  <div class="teaching-select-grid">
+   <label class="teaching-class-label">Năm học<select id="kgYear"><option value="">Đang tải…</option></select></label>
+   <label class="teaching-class-label">Lớp học<select id="kgClass" disabled><option value="">Chọn năm học trước</option></select></label>
+  </div>
+  <div id="kgStatus" class="tools-note" aria-live="polite">Đang chuẩn bị Vương quốc văn học…</div>
+ </section>
+ <section class="tools-roster" id="kgWorkspace" hidden>
+  <div class="sm-stats">
+   <div class="sm-stat"><strong id="kgStudentCount">0</strong><span>Học sinh</span></div>
+   <div class="sm-stat"><strong id="kgMedalTotal">0</strong><span>Tổng huy chương</span></div>
+   <div class="sm-stat"><strong id="kgHolderCount">0</strong><span>Đang giữ chức vụ</span></div>
+  </div>
+  <div id="kgRoster" class="sm-table-wrap"></div>
+ </section>
+ <section class="tools-roster">
+  <div class="tools-section-title"><div><h3>Bảng chức vụ văn chương</h3><p>Chức vụ được tự động xét theo số huy chương đạt được.</p></div></div>
+  <div id="kgRanks" class="sm-table-wrap"></div>
+  <div id="kgRankEditor" class="sm-panel" style="margin-top:14px" hidden>
+   <h3>Điều chỉnh chức vụ</h3><p>Chỉ Founder được thay đổi tên chức vụ và số huy chương cần đạt.</p>
+   <div id="kgRankEditorRows"></div>
+   <div class="sm-actions"><button type="button" class="save-settings" id="kgAddRank">Thêm chức vụ</button><button type="button" class="save-settings" id="kgSaveRanks">Lưu bảng chức vụ</button><button type="button" class="save-settings" id="kgResetRanks">Khôi phục mặc định</button></div>
+  </div>
+ </section>
+ <section class="tools-roster">
+  <div class="tools-section-title"><div><h3>Bảng vinh danh</h3><p>Các học sinh đang giữ chức vụ trong năm học được chọn.</p></div></div>
+  <div id="kgLeaderboard" class="sm-table-wrap"></div>
+ </section>
 </section>
 
 <section class="app-page teaching-tools-page" id="teachingToolsPage" hidden>
@@ -380,12 +417,13 @@ function showAppPage(page){
  if(page==="tools"&&!isOwner){page="overview";notify("Công cụ dạy học trong khu vực này chỉ dành cho Thầy Hiếu GenZ.");}
  if(page==="results"&&!isOwner){page="overview";notify("Sổ kết quả học tập chỉ dành cho Thầy Hiếu GenZ.");}
  if(page==="students"&&!isOwner){page="overview";notify("Quản lý học sinh chỉ dành cho Thầy Hiếu GenZ.");}
- const pages={overview:"overviewPage",admin:"adminCenter",owner:"ownerPage",tools:"teachingToolsPage",results:"learningResultsPage",students:"studentManagementPage"};
+ if(page==="kingdom"&&!isOwner){page="overview";notify("Vương quốc văn học trong khu vực này chỉ dành cho Thầy Hiếu GenZ.");}
+ const pages={overview:"overviewPage",admin:"adminCenter",owner:"ownerPage",tools:"teachingToolsPage",results:"learningResultsPage",students:"studentManagementPage",kingdom:"literatureKingdomPage"};
  Object.entries(pages).forEach(([key,id])=>{
   const el=document.getElementById(id);
   if(el){el.hidden=key!==page;el.classList.toggle("active",key===page);}
  });
- const labels={overview:"Tổng quan",admin:"Trung tâm quản trị",owner:"Thầy Hiếu GenZ",tools:"Công cụ dạy học",results:"Kết quả học tập",students:"Quản lý học sinh"};
+ const labels={overview:"Tổng quan",admin:"Trung tâm quản trị",owner:"Thầy Hiếu GenZ",tools:"Công cụ dạy học",results:"Kết quả học tập",students:"Quản lý học sinh",kingdom:"Vương quốc văn học"};
  const crumb=document.querySelector(".crumb b");if(crumb)crumb.textContent=labels[page];
  document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("active",
   (page==="admin"&&a.getAttribute("href")==="#admin")||
@@ -406,6 +444,8 @@ document.getElementById('openStudentManagement').addEventListener('click',()=>{i
 document.getElementById('backFromStudentManagement').addEventListener('click',()=>{showAppPage('owner');history.replaceState(null,'','#owner-settings');});
 document.getElementById('openLearningResults').addEventListener('click',()=>{if(!window.genzeduCurrentIsOwner){notify('Chỉ Founder mới được nhập và chỉnh sửa điểm.');return;}showAppPage('results');history.replaceState(null,'','#learning-results');window.loadLearningResults?.();});
 document.getElementById('backFromLearningResults').addEventListener('click',()=>{showAppPage('owner');history.replaceState(null,'','#owner-settings');});
+document.getElementById('openLiteratureKingdom').addEventListener('click',()=>{if(!window.genzeduCurrentIsOwner){notify('Chỉ Founder mới được quản lý Vương quốc văn học.');return;}showAppPage('kingdom');history.replaceState(null,'','#literature-kingdom');window.loadLiteratureKingdom?.();});
+document.getElementById('backFromLiteratureKingdom').addEventListener('click',()=>{showAppPage('owner');history.replaceState(null,'','#owner-settings');});
 
 document.getElementById('backToOwner').addEventListener('click',()=>{showAppPage('owner');history.replaceState(null,'','#owner-settings');});
 // Không gian Thầy Hiếu GenZ mặc định được ẩn; chỉ hiển thị sau khi hệ thống đăng nhập xác thực đúng tài khoản chủ sở hữu.
@@ -945,6 +985,103 @@ document.querySelectorAll('[data-arena-game]').forEach(card=>card.addEventListen
 document.querySelectorAll('[data-teaching-activity]').forEach(card=>card.addEventListener('click',()=>launchTeachingActivity(card.dataset.teachingActivity)));
 document.getElementById('bulkAcademicYear').addEventListener('change',renderClassOptions);
 /* Đã bỏ chức năng tạo lớp tại Trung tâm điều hành. */
+
+
+/* ===== VƯƠNG QUỐC VĂN HỌC – GENZ EDU / SUPABASE ===== */
+const KG_DEFAULTS=[{name:'Học đồ',medals:3},{name:'Thi sĩ',medals:8},{name:'Văn sĩ',medals:15},{name:'Hiệp sĩ Văn chương',medals:25},{name:'Đại văn hào',medals:40}];
+let kgClasses=[],kgStudents=[],kgRecords=[],kgRanks=[],kgSelectedYear='',kgSelectedClass='',kgSaveTimers={};
+const kgEsc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function kgStatus(t,bad=false){const e=document.getElementById('kgStatus');if(e){e.textContent=t||'';e.style.color=bad?'#b42318':'';}}
+function kgMedalValue(r){const n=Number(r?.medals);return Number.isFinite(n)&&n>0?n:0;}
+function kgRankFor(n){let cur=null,next=null;kgRanks.forEach(r=>{if(n>=r.medals)cur=r;});next=kgRanks.find(r=>r.medals>n)||null;return {cur,next};}
+function kgRankName(n){return kgRankFor(n).cur?.name||'Chưa có chức vụ';}
+async function loadLiteratureKingdom(){
+ if(!window.genzeduCurrentIsOwner){showAppPage('owner');notify('Chỉ Founder mới được quản lý Vương quốc văn học.');return;}
+ kgStatus('Đang tải danh sách lớp…');
+ const {data,error}=await supabase.from('genzedu_classes').select('id,class_name,academic_year').order('academic_year',{ascending:false}).order('class_name',{ascending:true});
+ if(error){kgStatus('Không tải được lớp học: '+error.message,true);return;}
+ kgClasses=data||[];
+ const years=[...new Set(kgClasses.map(c=>c.academic_year).filter(Boolean))].sort().reverse();
+ const ys=document.getElementById('kgYear');ys.replaceChildren(new Option('— Chọn năm học —',''));years.forEach(y=>ys.add(new Option(y,y)));
+ kgSelectedYear=years.includes(kgSelectedYear)?kgSelectedYear:(years.includes(currentAcademicYear())?currentAcademicYear():(years[0]||''));ys.value=kgSelectedYear;
+ ys.onchange=()=>{kgSelectedYear=ys.value;kgSelectedClass='';kgRenderClassOptions();};
+ document.getElementById('kgClass').onchange=()=>{kgSelectedClass=document.getElementById('kgClass').value;kgLoadClass();};
+ document.getElementById('kgReload').onclick=loadLiteratureKingdom;
+ await kgLoadRanks();kgRenderClassOptions();
+}
+window.loadLiteratureKingdom=loadLiteratureKingdom;
+function kgRenderClassOptions(){
+ const sel=document.getElementById('kgClass');sel.replaceChildren(new Option('— Chọn lớp —',''));
+ kgClasses.filter(c=>c.academic_year===kgSelectedYear).forEach(c=>sel.add(new Option(c.class_name,c.id)));
+ sel.disabled=sel.options.length<=1;
+ if(!kgClasses.some(c=>c.id===kgSelectedClass&&c.academic_year===kgSelectedYear))kgSelectedClass='';
+ if(!kgSelectedClass&&sel.options.length>1)kgSelectedClass=sel.options[1].value;
+ sel.value=kgSelectedClass;if(kgSelectedClass)kgLoadClass();else{document.getElementById('kgWorkspace').hidden=true;kgStatus(kgSelectedYear?'Năm học này chưa có lớp.':'Chưa có lớp học.');}
+}
+async function kgLoadRanks(){
+ const {data,error}=await supabase.from('genzedu_kingdom_ranks').select('id,name,medals,sort_order').order('sort_order',{ascending:true});
+ if(error){kgStatus('Không tải được bảng chức vụ: '+error.message,true);return;}
+ kgRanks=(data||[]).map(x=>({id:x.id,name:x.name,medals:Number(x.medals)||1,sort_order:x.sort_order||0}));
+ if(!kgRanks.length)kgRanks=KG_DEFAULTS.map((x,i)=>({...x,id:null,sort_order:i}));
+ kgRenderRanks();
+}
+async function kgLoadClass(){
+ const c=kgClasses.find(x=>x.id===kgSelectedClass);if(!c)return;
+ kgStatus('Đang tải học sinh và huy chương…');
+ const [students,records]=await Promise.all([
+  supabase.from('profiles').select('id,display_name,full_name,genz_id,approval_status').eq('class_name',c.class_name).eq('academic_year',c.academic_year).eq('account_type','learner').order('full_name',{ascending:true}),
+  supabase.from('genzedu_kingdom_records').select('student_id,medals,teacher_note').eq('class_id',c.id)
+ ]);
+ if(students.error){kgStatus('Không tải được học sinh: '+students.error.message,true);return;}
+ if(records.error){kgStatus('Không tải được huy chương: '+records.error.message,true);return;}
+ kgStudents=students.data||[];kgRecords=records.data||[];document.getElementById('kgWorkspace').hidden=false;kgRenderClass();kgStatus('Đã tải '+kgStudents.length+' học sinh của lớp '+c.class_name+'.');
+}
+function kgRenderClass(){
+ const byId=Object.fromEntries(kgRecords.map(r=>[r.student_id,r]));let total=0,holders=0;
+ const rows=kgStudents.map((st,i)=>{const r=byId[st.id]||{medals:0,teacher_note:''},m=kgMedalValue(r),rank=kgRankName(m);total+=m;if(kgRankFor(m).cur)holders++;
+ return '<tr><td>'+(i+1)+'</td><td class="gr-left"><strong>'+kgEsc(st.display_name||st.full_name||'Chưa có tên')+'</strong><div style="font-size:11px;color:#8799ad">'+kgEsc(st.genz_id||'')+'</div></td><td><input class="form-input kg-in" type="number" min="0" max="9999" step="1" value="'+(r.medals??0)+'" data-kg-student="'+kgEsc(st.id)+'" data-kg-field="medals"></td><td><span class="sm-status">'+kgEsc(rank)+'</span></td><td class="gr-left"><textarea class="form-input gr-note" rows="2" data-kg-student="'+kgEsc(st.id)+'" data-kg-field="teacher_note" placeholder="Lời nhắn của Thầy">'+kgEsc(r.teacher_note||'')+'</textarea></td></tr>';}).join('');
+ document.getElementById('kgStudentCount').textContent=kgStudents.length;document.getElementById('kgMedalTotal').textContent=total;document.getElementById('kgHolderCount').textContent=holders;
+ document.getElementById('kgRoster').innerHTML=kgStudents.length?'<table class="sm-table"><thead><tr><th>#</th><th>Họ và tên</th><th>Huy chương</th><th>Chức vụ</th><th>Lời nhắn</th></tr></thead><tbody>'+rows+'</tbody></table>':'<div class="sm-note">Lớp này chưa có học sinh.</div>';
+ document.querySelectorAll('[data-kg-student]').forEach(el=>el.addEventListener('input',()=>kgQueueSave(el)));
+ kgRenderLeaderboard();
+}
+function kgQueueSave(el){
+ const id=el.dataset.kgStudent,field=el.dataset.kgField;clearTimeout(kgSaveTimers[id]);kgSaveTimers[id]=setTimeout(()=>kgSaveRecord(id,field),650);
+}
+async function kgSaveRecord(id,field){
+ const c=kgClasses.find(x=>x.id===kgSelectedClass);if(!c)return;
+ const current=kgRecords.find(x=>x.student_id===id)||{student_id:id,medals:0,teacher_note:''};
+ const input=document.querySelector('[data-kg-student="'+id+'"][data-kg-field="'+field+'"]');
+ if(!input)return;
+ if(field==='medals'){const n=parseInt(input.value,10);current.medals=Number.isFinite(n)?Math.max(0,Math.min(9999,n)):0;}
+ else current.teacher_note=input.value;
+ const {data:user}=await supabase.auth.getUser();
+ const {data,error}=await supabase.from('genzedu_kingdom_records').upsert({class_id:c.id,student_id:id,medals:current.medals,teacher_note:current.teacher_note,updated_by:user.user?.id},{onConflict:'class_id,student_id'}).select('student_id,medals,teacher_note').single();
+ if(error){kgStatus('Không lưu được thành tích: '+error.message,true);return;}
+ const i=kgRecords.findIndex(x=>x.student_id===id);if(i<0)kgRecords.push(data);else kgRecords[i]=data;
+ kgRenderClass();kgStatus('Đã lưu thành tích của học sinh.');
+}
+function kgRenderRanks(){
+ document.getElementById('kgRanks').innerHTML='<table class="sm-table"><thead><tr><th>Chức vụ</th><th>Huy chương cần đạt</th></tr></thead><tbody>'+kgRanks.map(r=>'<tr><td class="gr-left"><strong>'+kgEsc(r.name)+'</strong></td><td>'+r.medals+'</td></tr>').join('')+'</tbody></table>';
+ const editor=document.getElementById('kgRankEditor');editor.hidden=!window.genzeduCurrentIsOwner;
+ document.getElementById('kgRankEditorRows').innerHTML=kgRanks.map((r,i)=>'<div class="sm-toolbar" data-kg-rank-row="'+i+'"><input data-kg-rank-name value="'+kgEsc(r.name)+'" placeholder="Tên chức vụ"><input data-kg-rank-medals type="number" min="1" max="9999" value="'+r.medals+'" placeholder="Huy chương"></div>').join('');
+ kgRenderLeaderboard();
+}
+function kgRenderLeaderboard(){
+ const byId=Object.fromEntries(kgRecords.map(r=>[r.student_id,r]));const groups={};
+ kgStudents.forEach(st=>{const rec=byId[st.id]||{},rank=kgRankFor(kgMedalValue(rec)).cur;if(rank)(groups[rank.name]??=[]).push(st);});
+ const html=kgRanks.slice().reverse().map(r=>{const list=groups[r.name]||[];return list.length?'<div style="margin:8px 0 14px"><strong>'+kgEsc(r.name)+'</strong><div class="sm-note">'+list.map(st=>kgEsc(st.display_name||st.full_name)+' · '+kgEsc(kgClasses.find(c=>c.id===kgSelectedClass)?.class_name||'')).join('<br>')+'</div></div>':'';}).join('');
+ document.getElementById('kgLeaderboard').innerHTML=html||'<div class="sm-note">Chưa có học sinh nào đạt chức vụ trong lớp này.</div>';
+}
+document.getElementById('kgAddRank').addEventListener('click',()=>{kgRanks.push({id:null,name:'Chức vụ mới',medals:(kgRanks.at(-1)?.medals||0)+5,sort_order:kgRanks.length});kgRenderRanks();});
+document.getElementById('kgResetRanks').addEventListener('click',()=>{if(!confirm('Khôi phục bảng chức vụ mặc định?'))return;kgRanks=KG_DEFAULTS.map((x,i)=>({...x,id:null,sort_order:i}));kgRenderRanks();});
+document.getElementById('kgSaveRanks').addEventListener('click',async()=>{
+ const rows=[...document.querySelectorAll('[data-kg-rank-row]')].map((el,i)=>({name:el.querySelector('[data-kg-rank-name]').value.trim(),medals:Number(el.querySelector('[data-kg-rank-medals]').value),sort_order:i}));
+ if(rows.some(r=>!r.name||!Number.isInteger(r.medals)||r.medals<1||r.medals>9999)||new Set(rows.map(r=>r.medals)).size!==rows.length){kgStatus('Tên chức vụ phải có nội dung và mốc huy chương phải là số nguyên duy nhất từ 1 đến 9999.',true);return;}
+ const {error:delError}=await supabase.from('genzedu_kingdom_ranks').delete().neq('name','__never__');if(delError){kgStatus('Không thể cập nhật bảng chức vụ: '+delError.message,true);return;}
+ const {error}=await supabase.from('genzedu_kingdom_ranks').insert(rows);if(error){kgStatus('Không thể lưu bảng chức vụ: '+error.message,true);return;}
+ await kgLoadRanks();if(kgSelectedClass)kgRenderClass();kgStatus('Đã lưu bảng chức vụ.');
+});
 
 /* ===== QUẢN LÝ HỌC SINH – FOUNDER ===== */
 let smClasses=[],smStudents=[],smYear='',smClassId='';
