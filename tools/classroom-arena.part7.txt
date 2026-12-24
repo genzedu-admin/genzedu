@@ -3022,12 +3022,12 @@ v5Wyytuibp0T/IerHYULrUETStsVTZ+bf8HeRnGhe4xnDdK3e9Ad3+SPypDGnjGq77Rzd3cXwFdfu3dm
             </div>
         </div>
         <div id="toast" role="status" aria-live="polite"></div>
-    </body>
-<style>
+    <style>
 /* GenZ Edu mở từng trò chơi từ thẻ công cụ; không hiển thị sảnh chọn game lặp lại. */
 #lobby-screen{display:none!important}
 #tab-rules .setting-box:has(#seg-theme){display:none!important}
 #tab-rules #rng-shake,#tab-rules #seg-hud{display:none!important}
 #tab-rules .field-label:has(+ #rng-shake){display:none!important}
 </style>
+</body>
 </html>
