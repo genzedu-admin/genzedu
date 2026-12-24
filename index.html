@@ -570,7 +570,8 @@ document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{
  if(href==="#admin"){e.preventDefault();showAppPage("admin");history.replaceState(null,"","#admin");}
  else if(href==="#owner-settings"){e.preventDefault();showAppPage("owner");history.replaceState(null,"","#owner-settings");}
  else if(href==="#home"){e.preventDefault();showAppPage("overview");history.replaceState(null,"","#home");}
- else if(href==="#classes"){e.preventDefault();showAppPage("classes");history.replaceState(null,"","#classes");window.loadMyClassroom?.();}\n else if(href==="#community"){e.preventDefault();showAppPage("community");history.replaceState(null,"","#community");window.loadCommunity?.();}
+ else if(href==="#classes"){e.preventDefault();showAppPage("classes");history.replaceState(null,"","#classes");window.loadMyClassroom?.();}
+ else if(href==="#community"){e.preventDefault();showAppPage("community");history.replaceState(null,"","#community");window.loadCommunity?.();}
  else {showAppPage("overview");}
  closeMenu();
 }));
@@ -909,7 +910,9 @@ document.getElementById('communityPostForm').addEventListener('submit',async e=>
 });
 document.getElementById('communityReload').addEventListener('click',loadCommunity);
 document.getElementById('communityFeed').addEventListener('click',async e=>{
- const approvePost=e.target.closest('[data-community-approve-post]');if(approvePost){if(window.genzeduCurrentIsAdmin!==true)return;const {error}=await supabase.from('genzedu_community_posts').update({moderation_status:'approved',moderated_by:window.genzeduCurrentUserId,moderated_at:new Date().toISOString()}).eq('id',approvePost.dataset.communityApprovePost);if(error){notify('Không duyệt được bài viết: '+error.message);return;}await loadCommunity();return;}\n const approveComment=e.target.closest('[data-community-approve-comment]');if(approveComment){if(window.genzeduCurrentIsAdmin!==true)return;const {error}=await supabase.from('genzedu_community_comments').update({moderation_status:'approved',moderated_by:window.genzeduCurrentUserId,moderated_at:new Date().toISOString()}).eq('id',approveComment.dataset.communityApproveComment);if(error){notify('Không duyệt được bình luận: '+error.message);return;}await loadCommunity();return;}\n const like=e.target.closest('[data-community-like]');if(like){
+ const approvePost=e.target.closest('[data-community-approve-post]');if(approvePost){if(window.genzeduCurrentIsAdmin!==true)return;const {error}=await supabase.from('genzedu_community_posts').update({moderation_status:'approved',moderated_by:window.genzeduCurrentUserId,moderated_at:new Date().toISOString()}).eq('id',approvePost.dataset.communityApprovePost);if(error){notify('Không duyệt được bài viết: '+error.message);return;}await loadCommunity();return;}
+ const approveComment=e.target.closest('[data-community-approve-comment]');if(approveComment){if(window.genzeduCurrentIsAdmin!==true)return;const {error}=await supabase.from('genzedu_community_comments').update({moderation_status:'approved',moderated_by:window.genzeduCurrentUserId,moderated_at:new Date().toISOString()}).eq('id',approveComment.dataset.communityApproveComment);if(error){notify('Không duyệt được bình luận: '+error.message);return;}await loadCommunity();return;}
+ const like=e.target.closest('[data-community-like]');if(like){
   if(!window.genzeduCurrentUserId){notify('Đăng nhập để thích bài viết.');return;}
   const id=like.dataset.communityLike;
   const result=communityLikeIds.has(id)?await supabase.from('genzedu_community_likes').delete().eq('post_id',id).eq('user_id',window.genzeduCurrentUserId):await supabase.from('genzedu_community_likes').insert({post_id:id,user_id:window.genzeduCurrentUserId});
@@ -929,7 +932,8 @@ document.getElementById('communityFeed').addEventListener('submit',async e=>{
  const {error}=await supabase.from('genzedu_community_comments').insert({post_id:form.dataset.communityCommentForm,author_id:window.genzeduCurrentUserId,body,moderation_status:'pending'});
  if(error){notify('Không thể gửi bình luận: '+error.message);return;}notify('Bình luận đã gửi và đang chờ quản trị viên kiểm duyệt.');await loadCommunity();const el=document.getElementById('communityComments-'+form.dataset.communityCommentForm);if(el)el.hidden=false;
 });
-window.loadCommunity=loadCommunity;\nfunction watchCommunity(){if(communityChannel)return;communityChannel=supabase.channel('genzedu-community-feed').on('postgres_changes',{event:'*',schema:'public',table:'genzedu_community_posts'},()=>loadCommunity()).subscribe();}
+window.loadCommunity=loadCommunity;
+function watchCommunity(){if(communityChannel)return;communityChannel=supabase.channel('genzedu-community-feed').on('postgres_changes',{event:'*',schema:'public',table:'genzedu_community_posts'},()=>loadCommunity()).subscribe();}
 function unwatchCommunity(){if(communityChannel){supabase.removeChannel(communityChannel);communityChannel=null;}}
 \nasync function applySession(session){
  if(!session?.user){setSignedOut();return;}
