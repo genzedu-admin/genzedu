@@ -2783,7 +2783,7 @@ v5Wyytuibp0T/IerHYULrUETStsVTZ+bf8HeRnGhe4xnDdK3e9Ad3+SPypDGnjGq77Rzd3cXwFdfu3dm
                                     Xuất điểm
               
                                 </button>
-                                <button type="button" class="btn btn-xs" id="btn-load-sample">Mẫu 35</button>
+                                <button type="button" class="btn btn-xs" id="btn-load-sample" hidden>Mẫu 35</button>
                             </div>
                             <input type="file" id="csv-file-input" accept=".csv,.txt,.tsv" hidden>
                         </div>
@@ -2836,7 +2836,7 @@ v5Wyytuibp0T/IerHYULrUETStsVTZ+bf8HeRnGhe4xnDdK3e9Ad3+SPypDGnjGq77Rzd3cXwFdfu3dm
                     <div class="setting-box">
                         <div class="field-label">
                             <span>Thêm câu hỏi mới (Hỗ trợ Toán/Lý/Hóa)</span>
-                            <button type="button" class="btn btn-xs" id="btn-reset-questions">Nạp mẫu</button>
+                            <button type="button" class="btn btn-xs" id="btn-reset-questions" hidden>Nạp mẫu</button>
                         </div>
                         <p class="field-hint">
                             Dùng <code>$...$</code>
