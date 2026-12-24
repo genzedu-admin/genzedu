@@ -464,7 +464,8 @@ function showAppPage(page){
  if(page==="tools"&&!isOwner){page="overview";notify("Công cụ dạy học trong khu vực này chỉ dành cho Thầy Hiếu GenZ.");}
  if(page==="results"&&!isOwner){page="overview";notify("Sổ kết quả học tập chỉ dành cho Thầy Hiếu GenZ.");}
  if(page==="students"&&!isOwner){page="overview";notify("Quản lý học sinh chỉ dành cho Thầy Hiếu GenZ.");}
- if(page==="kingdom"&&!isOwner){page="overview";notify("Vương quốc văn học trong khu vực này chỉ dành cho Thầy Hiếu GenZ.");}\n if(page==="library"&&!isOwner){page="overview";notify("Thư viện cá nhân chỉ dành cho Thầy Hiếu GenZ.");}
+ if(page==="kingdom"&&!isOwner){page="overview";notify("Vương quốc văn học trong khu vực này chỉ dành cho Thầy Hiếu GenZ.");}
+ if(page==="library"&&!isOwner){page="overview";notify("Thư viện cá nhân chỉ dành cho Thầy Hiếu GenZ.");}
  const pages={overview:"overviewPage",admin:"adminCenter",owner:"ownerPage",tools:"teachingToolsPage",results:"learningResultsPage",students:"studentManagementPage",kingdom:"literatureKingdomPage",library:"personalLibraryPage"};
  Object.entries(pages).forEach(([key,id])=>{
   const el=document.getElementById(id);
