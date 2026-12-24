@@ -638,7 +638,7 @@ function launchTeachingActivity(activity){
 }
 function launchTeachingGame(game){
  if(!teachingClassReady())return;
- const frame=document.getElementById('classroomArenaFrame');
+ const frame=document.getElementById('classroomArenaFrame');frame.onload=null;
  if(!frame.src.endsWith('/tools/classroom-arena-loader.html')&&!frame.src.endsWith('tools/classroom-arena-loader.html')){
   teachingFrameReady=false;teachingRosterSynced=false;frame.src='tools/classroom-arena-loader.html';
  }
@@ -677,7 +677,7 @@ document.getElementById('backToTeachingGames').addEventListener('click',()=>{
  document.getElementById('teachingGameWorkspace').hidden=true;
  document.getElementById('teachingGamesSection').hidden=false;
  pendingTeachingGame=null;teachingFrameReady=false;teachingRosterSynced=false;
- document.getElementById('classroomArenaFrame').src='tools/classroom-arena-loader.html';
+ const frame=document.getElementById('classroomArenaFrame');frame.onload=null;frame.src='tools/classroom-arena-loader.html';
 });
 document.querySelectorAll('[data-arena-game]').forEach(card=>card.addEventListener('click',()=>launchTeachingGame(card.dataset.arenaGame)));
 document.querySelectorAll('[data-teaching-activity]').forEach(card=>card.addEventListener('click',()=>launchTeachingActivity(card.dataset.teachingActivity)));
