@@ -436,7 +436,7 @@ footer{margin-top:auto;padding:17px 0 7px;border-top:1px solid var(--line);displ
  </div></details>
  <details class="owner-area" open><summary>Sáng tạo và phát triển nội dung</summary><p class="owner-area-desc">Không gian phát triển ý tưởng, học liệu và các sản phẩm sáng tạo.</p><div class="owner-module-grid">
   <button class="owner-module" type="button" data-owner-module="Studio sáng tạo"><span class="owner-module-icon">✧</span><span><strong>Studio sáng tạo</strong><small>Phát triển ý tưởng, bài viết và sản phẩm số.</small><span class="module-state">Đang phát triển</span></span></button>
- <button class="owner-module" type="button" id="openPersonalLibrary"><span class="owner-module-icon">▤</span><span><strong>Thư viện cá nhân</strong><small>Lưu trữ, phân loại và mở tài liệu từ Google Drive.</small><span class="module-state">Mở thư viện cá nhân</span></span></button>
+ <button class="owner-module" type="button" id="openPersonalLibrary"><span class="owner-module-icon">▤</span><span><strong>Thư viện học liệu</strong><small>Kho học liệu dùng chung, chia sẻ theo phạm vi công khai, cộng đồng hoặc riêng tư.</small><span class="module-state">Mở thư viện học liệu</span></span></button>
  </div></details>
  
 </section></div>
@@ -721,7 +721,7 @@ function showAppPage(page){
   (page==="admin"&&a.getAttribute("href")==="#admin")||
   (page==="owner"&&a.getAttribute("href")==="#owner-settings")||
   (page==="overview"&&a.getAttribute("href")==="#home")||
-  (page==="classes"&&a.getAttribute("href")==="#classes")||(page==="community"&&a.getAttribute("href")==="#community")||(page==="blog"&&a.getAttribute("href")==="#blog")));
+  (page==="classes"&&a.getAttribute("href")==="#classes")||(page==="library"&&a.getAttribute("href")==="#library")||(page==="community"&&a.getAttribute("href")==="#community")||(page==="blog"&&a.getAttribute("href")==="#blog")));
  if(page==="admin")document.getElementById("adminCenter").classList.add("show");
 }
 document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{
@@ -744,7 +744,6 @@ document.getElementById('backFromLearningResults').addEventListener('click',()=>
 document.getElementById('openLiteratureKingdom').addEventListener('click',()=>{if(!window.genzeduCurrentIsOwner){notify('Chỉ Founder mới được quản lý Vương quốc văn học.');return;}showAppPage('kingdom');history.replaceState(null,'','#literature-kingdom');window.loadLiteratureKingdom?.();});
 document.getElementById('backFromLiteratureKingdom').addEventListener('click',()=>{showAppPage('owner');history.replaceState(null,'','#owner-settings');});
 document.getElementById('openPersonalLibrary').addEventListener('click',()=>{showAppPage('library');history.replaceState(null,'','#library');window.loadPersonalLibrary?.();});
-document.getElementById('backFromPersonalLibrary').addEventListener('click',()=>{showAppPage('owner');history.replaceState(null,'','#owner-settings');});
 
 document.getElementById('backToOwner').addEventListener('click',()=>{showAppPage('owner');history.replaceState(null,'','#owner-settings');});
 // Không gian Thầy Hiếu GenZ mặc định được ẩn; chỉ hiển thị sau khi hệ thống đăng nhập xác thực đúng tài khoản chủ sở hữu.
