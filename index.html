@@ -42,7 +42,7 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
 .text-link{border:0;background:none;padding:0;color:#2878bd;font:800 11px "Mali",sans-serif;cursor:pointer}
 .status-card{display:none;margin:18px 0 0;padding:17px 18px;border:1px solid #d7e7f5;background:#f4f9fe;border-radius:14px;color:#4e6883}
 .status-card.show{display:block}.status-card h3{margin:0 0 7px;color:#245b91;font-size:16px}.status-card p{margin:0;font-size:12px;line-height:1.8}
-.admin-review{display:none;margin-top:22px;padding:20px;background:#fff;border:1px solid #dce9f6;border-radius:16px}
+.app-page{display:none}.app-page.active{display:block}.admin-review{display:none;margin-top:22px;padding:20px;background:#fff;border:1px solid #dce9f6;border-radius:16px}
 .admin-review.show{display:block}.review-row{display:grid;grid-template-columns:1fr 150px auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid #edf2f7}
 .review-row strong{display:block;color:#245b91;font-size:13px}.review-row small{color:#8a9bad;font-size:11px}
 .review-row select{min-width:0;padding:9px;border:1px solid #dce7f2;border-radius:8px;background:white;font:11px "Mali",sans-serif;color:#405a76}
@@ -68,9 +68,9 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
 </aside>
 <main id="home">
 <header class="top"><div style="display:flex;align-items:center"><button class="mobile-menu" id="menuBtn" aria-label="Mở menu">☰</button><div class="crumb">GenZ Edu &nbsp;/&nbsp; <b>Tổng quan</b></div></div><div class="tools"><div class="login-user" id="loginUser" hidden><span class="login-user-name" id="loginUserName"></span><button class="logout-btn" id="logoutBtn" type="button">Đăng xuất</button></div><label class="search"><input id="search" placeholder="Tìm kiếm tri thức..."></label><button class="circle" onclick="notify('Bạn chưa có thông báo mới.')" aria-label="Thông báo">♧</button><button class="login-trigger" id="registerOpen" type="button" style="background:#fff;color:#286eae;border:1px solid #dce8f4;box-shadow:none">Đăng ký</button><button class="login-trigger" id="loginOpen" type="button">Đăng nhập</button></div></header>
-<div class="content">
+<div class="content"><div class="app-page active" id="overviewPage">
 <section class="section welcome-block" id="welcome"><div class="hero"><div class="hero-copy"><div class="greeting"><div class="greeting-head"><span class="greeting-line">Xin chào,</span><strong id="userGreetingName">bạn</strong><span class="greeting-mark">!</span></div><span class="greeting-message">Chào mừng bạn đến với GenZ Edu! Đây là không gian học tập và kết nối dành cho những tâm hồn ham khám phá. Hãy cùng bắt đầu hành trình mới, nuôi dưỡng đam mê, mở rộng tri thức và tạo nên những dấu ấn của riêng bạn nhé!</span></div></div></div></section>
-<section class="status-card" id="accountStatus" aria-live="polite"></section><section class="admin-review" id="adminCenter"><div id="admin"><h2 style="margin:0 0 6px;color:#174477;font-size:21px">Trung tâm quản trị</h2><p style="margin:0 0 20px;color:#8799ad;font-size:13px">Không gian quản lý hệ thống dành riêng cho Founder và Quản trị viên.</p><h3 style="margin:0 0 6px;color:#174477">Phê duyệt tài khoản</h3><p style="margin:0 0 12px;color:#8799ad;font-size:12px">Các đăng ký đang chờ quản trị viên xét duyệt.</p><div id="pendingAccounts"></div><div class="bulk-create"><h3>Quản lý tài khoản · Tạo tài khoản hàng loạt</h3><p>Dán dữ liệu từ Excel theo 3 cột: Họ tên · Lớp · Email. Mỗi dòng một tài khoản, tối đa 200 tài khoản/lần.</p><label>Loại tài khoản<select id="bulkAccountType"><option value="learner">Học sinh</option><option value="teacher">Giáo viên</option></select></label><label>Danh sách Excel<textarea id="bulkRows" rows="7" placeholder="Nguyễn Văn An&#9;6/10&#9;an@example.com&#10;Trần Thị Bình&#9;6/11&#9;binh@example.com"></textarea></label><button type="button" id="bulkCreateBtn">Tạo tài khoản</button><div id="bulkResult" aria-live="polite"></div></div></div></section><section class="section" id="genz-news"><div class="heading"><div><h3>Bảng tin GenZ</h3><p>Cập nhật thông báo, hoạt động và những tin tức mới từ hệ sinh thái.</p></div><a href="#genz-news">Xem tất cả</a></div><div class="empty-content">Chưa có bản tin nào được đăng tải.</div></section>
+<section class="status-card" id="accountStatus" aria-live="polite"></section><section class="section" id="genz-news"><div class="heading"><div><h3>Bảng tin GenZ</h3><p>Cập nhật thông báo, hoạt động và những tin tức mới từ hệ sinh thái.</p></div><a href="#genz-news">Xem tất cả</a></div><div class="empty-content">Chưa có bản tin nào được đăng tải.</div></section>
 <section class="section" id="featured-articles"><div class="heading"><div><h3>Bài viết nổi bật</h3><p>Những câu chuyện, góc nhìn và tri thức truyền cảm hứng học tập.</p></div><a href="#featured-articles">Khám phá bài viết</a></div><div class="empty-content">Chưa có bài viết nổi bật nào.</div></section>
 <section class="section"><div class="heading"><div><h3>GenZ Edu – Trong tầm nhìn</h3><p>Một hệ sinh thái, nhiều hành trình, không giới hạn lĩnh vực.</p></div></div><div class="values">
 <div class="value"><div class="emoji" style="background:#eaf3ff">▤</div><div><b>Đa lĩnh vực</b><small>Học tập toàn diện</small></div></div>
@@ -85,7 +85,10 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
 </section><section class="panel" id="library"><h3>Lối tắt khám phá</h3><div class="quick">
 <a href="#literature">▤<b>Thư viện học liệu</b></a><a href="#teacher">▣<b>Teacher Studio</b></a><a href="#community">◌<b>Cộng đồng</b></a><a href="#technology">✧<b>AI & sáng tạo</b></a>
 </div></section></div>
-<section class="owner-settings" id="owner-settings" hidden><h3>Cài đặt nhận diện chân trang</h3><p>Quản lý dòng ghi nhận tác giả và tên phiên bản hiển thị ở cuối website.</p><div class="settings-fields"><label for="footerCreditInput">Dòng ghi nhận tác giả<input id="footerCreditInput" maxlength="120" value="Dự án dạy học số được thiết kế bởi #thayHieuGenZ | 2025"></label><label for="footerVersionInput">Tên phiên bản<input id="footerVersionInput" maxlength="60" value="Phiên bản 1.0.0"></label></div><button class="save-settings" id="saveFooterSettings" type="button">Lưu cài đặt</button></section><footer><div class="footer-brand"><div class="footer-credit" id="footerCredit">Dự án dạy học số được thiết kế bởi <strong>#thayHieuGenZ</strong> | 2025</div><div class="footer-version" id="footerVersion">Phiên bản 1.0.0</div></div></footer>
+</div>
+<section class="admin-review app-page" id="adminCenter" hidden><div id="admin"><h2 style="margin:0 0 6px;color:#174477;font-size:21px">Trung tâm quản trị</h2><p style="margin:0 0 20px;color:#8799ad;font-size:13px">Không gian quản lý hệ thống dành riêng cho Founder và Quản trị viên.</p><h3 style="margin:0 0 6px;color:#174477">Phê duyệt tài khoản</h3><p style="margin:0 0 12px;color:#8799ad;font-size:12px">Các đăng ký đang chờ quản trị viên xét duyệt.</p><div id="pendingAccounts"></div><div class="bulk-create"><h3>Quản lý tài khoản · Tạo tài khoản hàng loạt</h3><p>Dán dữ liệu từ Excel theo 3 cột: Họ tên · Lớp · Email. Mỗi dòng một tài khoản, tối đa 200 tài khoản/lần.</p><label>Loại tài khoản<select id="bulkAccountType"><option value="learner">Học sinh</option><option value="teacher">Giáo viên</option></select></label><label>Danh sách Excel<textarea id="bulkRows" rows="7" placeholder="Nguyễn Văn An&#9;6/10&#9;an@example.com&#10;Trần Thị Bình&#9;6/11&#9;binh@example.com"></textarea></label><button type="button" id="bulkCreateBtn">Tạo tài khoản</button><div id="bulkResult" aria-live="polite"></div></div></div></section>
+<div class="app-page" id="ownerPage" hidden><section class="owner-settings" id="owner-settings" hidden><h3>Cài đặt nhận diện chân trang</h3><p>Quản lý dòng ghi nhận tác giả và tên phiên bản hiển thị ở cuối website.</p><div class="settings-fields"><label for="footerCreditInput">Dòng ghi nhận tác giả<input id="footerCreditInput" maxlength="120" value="Dự án dạy học số được thiết kế bởi #thayHieuGenZ | 2025"></label><label for="footerVersionInput">Tên phiên bản<input id="footerVersionInput" maxlength="60" value="Phiên bản 1.0.0"></label></div><button class="save-settings" id="saveFooterSettings" type="button">Lưu cài đặt</button></section></div>
+<footer><div class="footer-brand"><div class="footer-credit" id="footerCredit">Dự án dạy học số được thiết kế bởi <strong>#thayHieuGenZ</strong> | 2025</div><div class="footer-version" id="footerVersion">Phiên bản 1.0.0</div></div></footer>
 </div></main></div>
 <div class="login-modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><div class="login-card"><button class="login-close" id="loginClose" type="button" aria-label="Đóng">×</button><div class="login-brand" id="loginTitle">Gen<span>Z</span> Edu</div><p class="login-subtitle">Một tài khoản – một GenZ ID – mở ra hành trình tri thức của bạn.</p><div class="auth-tabs"><button type="button" class="active" id="tabLogin">Đăng nhập</button><button type="button" id="tabRegister">Tạo tài khoản</button></div><form class="login-form auth-pane" id="loginForm"><label>GenZ ID<input id="loginId" autocomplete="username" placeholder="Ví dụ: nvan610" required></label><label>Mật khẩu<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required></label><button class="login-submit" type="submit">Đăng nhập</button></form><form class="login-form auth-pane" id="registerForm" hidden><label>Họ và tên<input id="registerName" autocomplete="name" placeholder="Nhập họ và tên" required maxlength="100"></label><label>Lớp học<input id="registerClass" autocomplete="off" placeholder="Ví dụ: 6/10" required maxlength="20"></label><label>Email liên hệ<input id="registerEmail" type="email" autocomplete="email" placeholder="name@example.com" required></label><label>Số điện thoại <span style="font-weight:500;color:#91a2b5">(không bắt buộc)</span><input id="registerPhone" type="tel" autocomplete="tel" placeholder="Số điện thoại"></label><label>Mật khẩu<input id="registerPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Tối thiểu 8 ký tự" required></label><label>Nhập lại mật khẩu<input id="registerPassword2" type="password" autocomplete="new-password" minlength="8" placeholder="Nhập lại mật khẩu" required></label><button class="login-submit" type="submit">Gửi đăng ký</button></form><div class="login-note" id="authNote">Đăng nhập bằng GenZ ID và mật khẩu. Nếu chưa có tài khoản, hãy chọn Tạo tài khoản.</div></div></div><div class="side-overlay" id="sideOverlay"></div><div class="toast" id="toast" role="status"></div>
 <script>
@@ -95,11 +98,37 @@ function closeMenu(){side.classList.remove('open');overlay.classList.remove('sho
 function updateSidebarForUser(user){
  const ownerSpace=document.getElementById('ownerSpace');
  if(ownerSpace) ownerSpace.hidden=!(user && user.isOwner===true);
- const ownerSettings=document.getElementById("owner-settings");
- if(ownerSettings) ownerSettings.hidden=!(user && user.isOwner===true);
+ const ownerPage=document.getElementById("ownerPage");
+ if(ownerPage && !(user && user.isOwner===true)) ownerPage.hidden=true;
  const adminNav=document.getElementById("adminNav");
  if(adminNav) adminNav.hidden=!(user && user.isAdmin===true);
 }
+function showAppPage(page){
+ const isAdmin=window.genzeduCurrentIsAdmin===true;
+ const isOwner=window.genzeduCurrentIsOwner===true;
+ if(page==="admin"&&!isAdmin){page="overview";notify("Khu vực này chỉ dành cho quản trị viên.");}
+ if(page==="owner"&&!isOwner){page="overview";notify("Khu vực này chỉ dành cho Thầy Hiếu GenZ.");}
+ const pages={overview:"overviewPage",admin:"adminCenter",owner:"ownerPage"};
+ Object.entries(pages).forEach(([key,id])=>{
+  const el=document.getElementById(id);
+  if(el){el.hidden=key!==page;el.classList.toggle("active",key===page);}
+ });
+ const labels={overview:"Tổng quan",admin:"Trung tâm quản trị",owner:"Thầy Hiếu GenZ"};
+ const crumb=document.querySelector(".crumb b");if(crumb)crumb.textContent=labels[page];
+ document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("active",
+  (page==="admin"&&a.getAttribute("href")==="#admin")||
+  (page==="owner"&&a.getAttribute("href")==="#owner-settings")||
+  (page==="overview"&&a.getAttribute("href")==="#home")));
+ if(page==="admin")document.getElementById("adminCenter").classList.add("show");
+}
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{
+ const href=a.getAttribute('href')||"";
+ if(href==="#admin"){e.preventDefault();showAppPage("admin");history.replaceState(null,"","#admin");}
+ else if(href==="#owner-settings"){e.preventDefault();showAppPage("owner");history.replaceState(null,"","#owner-settings");}
+ else if(href==="#home"){e.preventDefault();showAppPage("overview");history.replaceState(null,"","#home");}
+ else {showAppPage("overview");}
+ closeMenu();
+}));
 // Không gian Thầy Hiếu GenZ mặc định được ẩn; chỉ hiển thị sau khi hệ thống đăng nhập xác thực đúng tài khoản chủ sở hữu.
 document.getElementById('menuBtn').addEventListener('click',()=>{side.classList.add('open');overlay.classList.add('show')});
 overlay.addEventListener('click',closeMenu);
@@ -224,7 +253,7 @@ function setSignedOut(){
  document.getElementById('loginUser').hidden=true;
  document.getElementById('adminCenter').classList.remove('show');
  document.getElementById('accountStatus').classList.remove('show');
- updateSidebarForUser(null);
+ window.genzeduCurrentIsOwner=false;window.genzeduCurrentIsAdmin=false;updateSidebarForUser(null);showAppPage('overview');
  const g=document.getElementById('userGreetingName');if(g)g.textContent='bạn';
  try{localStorage.removeItem('genzedu-user-profile');}catch(e){}
 }
@@ -259,7 +288,7 @@ async function applySession(session){
  document.getElementById('loginOpen').hidden=true;document.getElementById('registerOpen').hidden=true;
  document.getElementById('loginUser').hidden=false;document.getElementById('loginUserName').textContent=name;
  document.getElementById('userGreetingName').textContent=name;
- updateSidebarForUser({isOwner,isAdmin});
+ window.genzeduCurrentIsOwner=isOwner;window.genzeduCurrentIsAdmin=isAdmin;updateSidebarForUser({isOwner,isAdmin});
  showAccountStatus(profile);
  try{localStorage.setItem('genzedu-user-profile',JSON.stringify({displayName:name,genzId:profile.genz_id}));}catch(e){}
  if(isAdmin)await loadPendingAccounts();else document.getElementById('adminCenter').classList.remove('show');
