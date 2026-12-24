@@ -316,7 +316,7 @@ async function applySession(session){
  window.genzeduCurrentIsOwner=isOwner;window.genzeduCurrentIsAdmin=isAdmin;updateSidebarForUser({isOwner,isAdmin});if(isAdmin)watchPendingAccounts();else stopWatchingPendingAccounts();
  showAccountStatus(profile);
  try{localStorage.setItem('genzedu-user-profile',JSON.stringify({displayName:name,genzId:profile.genz_id}));}catch(e){}
- if(isAdmin)await loadPendingAccounts();else document.getElementById('adminCenter').classList.remove('show');
+ if(isAdmin){await loadPendingAccounts();await loadGenZEduClasses();}else document.getElementById('adminCenter').classList.remove('show');
  if(profile.approval_status==='pending')message('Đăng nhập thành công. Tài khoản '+(profile.genz_id||'')+' đang chờ quản trị viên phê duyệt.');
  else if(profile.approval_status==='approved')message('Xin chào '+name+'! Bạn đã đăng nhập thành công.');
  else message('Tài khoản hiện chưa được kích hoạt. Vui lòng xem trạng thái hồ sơ.',true);
