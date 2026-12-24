@@ -144,6 +144,9 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
 /* Cộng đồng: nút đăng bài và trình soạn thảo định dạng */
 .community-compose-trigger{display:flex;justify-content:flex-end;margin:0 0 16px}.community-compose-trigger button{border:0;border-radius:11px;background:linear-gradient(110deg,#246fc1,#438ed0);color:#fff;padding:12px 19px;font:800 13px 'Mali',sans-serif;cursor:pointer;box-shadow:0 6px 18px #246fc126}.community-composer[hidden]{display:none!important}.community-editor-toolbar{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:8px;border:1px solid #dce7f2;border-bottom:0;border-radius:11px 11px 0 0;background:#f5f9fd}.community-editor-toolbar button{min-width:34px;height:32px;border:1px solid #dce7f2;border-radius:7px;background:#fff;color:#315f8d;font:700 13px 'Nunito',sans-serif;cursor:pointer}.community-editor-toolbar button:hover{background:#eaf3fb;border-color:#9fc3e5}.community-editor-toolbar span{height:22px;border-left:1px solid #d5e2ef;margin:0 3px}.community-editor{min-height:190px;max-height:520px;overflow:auto;border:1px solid #dce7f2;border-radius:0 0 11px 11px;background:#fff;padding:14px 16px;color:#30445d;font:15px/1.8 'Nunito',sans-serif;outline:none;white-space:normal}.community-editor:focus{border-color:#7eadd8;box-shadow:0 0 0 3px #347fc81a}.community-editor:empty:before{content:attr(data-placeholder);color:#9aaabd;pointer-events:none}.community-editor img{max-width:100%;height:auto;border-radius:10px}.community-compose-bottom .community-cancel{background:#eef3f8;color:#617b96}.community-post-body{white-space:normal;overflow-wrap:anywhere}.community-post-body p{margin:0 0 10px}.community-post-body img{display:block;max-width:100%;height:auto;max-height:620px;object-fit:contain;border-radius:12px;margin:12px 0}.community-post-body a{color:#2675b9;text-decoration:underline}.community-post-body blockquote{margin:10px 0;padding:8px 14px;border-left:3px solid #78a9d5;background:#f4f8fc;color:#55718d}.community-page{padding-bottom:24px}
 @media(max-width:600px){.community-editor-toolbar{gap:4px}.community-editor-toolbar button{min-width:31px}.community-editor{min-height:160px}}
+
+/* Blog GenZ */
+.blog-page{padding-bottom:28px}.blog-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;overflow:hidden;padding:30px 34px;border:1px solid #d8e8f7;border-radius:20px;background:linear-gradient(115deg,#edf6ff 0%,#f7fbff 62%,#e8f3ff 100%);min-height:205px}.blog-hero-copy{max-width:680px;position:relative;z-index:1}.blog-hero h2{margin:8px 0 9px;color:#245b91;font:900 29px 'Mali',sans-serif}.blog-hero p{margin:0;color:#587795;font-size:14px;line-height:1.8}.blog-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.blog-tags span{padding:6px 11px;border:1px solid #d5e6f6;border-radius:20px;background:#fff;color:#4776a2;font-size:11px;font-weight:800}.blog-hero-mark{flex:none;display:grid;place-items:center;width:132px;height:132px;border-radius:38px;background:linear-gradient(145deg,#2c79bd,#5ca5db);color:#fff;font:900 62px 'Mali',sans-serif;box-shadow:0 15px 35px #347fc82b;transform:rotate(5deg)}.blog-hero-mark span{color:#ffc56c}.blog-section-heading{display:flex;align-items:center;justify-content:space-between;margin:27px 0 14px}.blog-section-heading h3{margin:0;color:#294f76;font-size:17px}.blog-section-heading p{margin:5px 0 0;color:#8197ad;font-size:12px}.blog-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:235px;padding:28px 20px;border:1px dashed #cbddec;border-radius:16px;background:#fbfdff;text-align:center}.blog-empty-icon{display:grid;place-items:center;width:52px;height:52px;margin-bottom:12px;border-radius:16px;background:#eaf4fd;color:#397fb8;font-size:25px}.blog-empty strong{color:#416586;font-size:15px}.blog-empty p{max-width:500px;margin:8px 0 0;color:#8a9eb2;font-size:12px;line-height:1.7}@media(max-width:600px){.blog-hero{padding:23px 20px}.blog-hero-mark{width:78px;height:78px;border-radius:23px;font-size:38px}.blog-hero h2{font-size:24px}}
 </style>
 <style>
 .teaching-tools-page{max-width:1500px}
@@ -267,7 +270,7 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
 <aside class="side">
 <div class="brand"><img class="brand-logo" src="./logo.png" alt="GenZ Edu" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="mark" style="display:none">G</div><div><b>Gen<span class="brand-z">Z</span> <span>Edu</span></b><small class="brand-tagline">HỌC SÁNG TẠO - CÙNG NHAU BỨT PHÁ</small></div></div>
 <div class="nav-group"><div class="label">KHÔNG GIAN CHUNG</div><nav class="nav" aria-label="Không gian chung">
-<a class="active" href="#home"><span class="nav-icon">▦</span>Tổng quan</a><a href="#welcome"><span class="nav-icon">▤</span>Thành phố tri thức</a><a href="#community"><span class="nav-icon">◉</span>Cộng đồng</a>
+<a class="active" href="#home"><span class="nav-icon">▦</span>Tổng quan</a><a href="#welcome"><span class="nav-icon">▤</span>Thành phố tri thức</a><a href="#community"><span class="nav-icon">◉</span>Cộng đồng</a><a href="#blog"><span class="nav-icon">✎</span>Blog GenZ</a>
 </nav></div>
 <div class="nav-group"><div class="label">KHÔNG GIAN HỌC TẬP</div><nav class="nav" aria-label="Không gian học tập">
 <a href="#learning"><span class="nav-icon">▣</span>Không gian học tập</a><a href="#library"><span class="nav-icon">▤</span>Thư viện học liệu</a><a href="#classes"><span class="nav-icon">▣</span>Lớp học của tôi</a><a href="#progress"><span class="nav-icon">◇</span>Tiến trình & thành tích</a>
@@ -537,6 +540,14 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
  <div class="community-feed-head"><div><h3>Bài viết cộng đồng</h3><p>Những chia sẻ mới nhất từ các thành viên.</p></div><button type="button" id="communityReload">↻ Làm mới</button></div>
  <div id="communityFeed" class="community-feed"><div class="community-empty">Đang tải bài viết…</div></div>
 </section>
+<section class="app-page blog-page" id="blogPage" hidden>
+ <div class="blog-hero">
+  <div class="blog-hero-copy"><span class="eyebrow">GENZ EDU · BLOG</span><h2>Blog GenZ</h2><p>Góc đọc và khám phá những câu chuyện, góc nhìn, tri thức và ý tưởng sáng tạo dành cho cộng đồng GenZ Edu.</p><div class="blog-tags"><span>Tri thức</span><span>Giáo dục</span><span>Sáng tạo</span><span>Cảm hứng</span></div></div>
+  <div class="blog-hero-mark" aria-hidden="true">G<span>Z</span></div>
+ </div>
+ <div class="blog-section-heading"><div><h3>Khám phá Blog GenZ</h3><p>Những bài viết chọn lọc sẽ được giới thiệu tại đây.</p></div></div>
+ <div class="blog-empty"><div class="blog-empty-icon">✎</div><strong>Blog GenZ đang chờ những bài viết đầu tiên</strong><p>Không gian này dành riêng cho các bài viết chuyên đề, chia sẻ kiến thức và câu chuyện truyền cảm hứng.</p></div>
+</section>
 <footer><div class="footer-brand"><div class="footer-credit" id="footerCredit">Dự án dạy học số được thiết kế bởi <strong>#thayHieuGenZ</strong> | 2025</div><div class="footer-version" id="footerVersion">Phiên bản 1.0.0</div></div></footer>
 </main></div>
 <div class="login-modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><div class="login-card"><button class="login-close" id="loginClose" type="button" aria-label="Đóng">×</button><div class="login-brand" id="loginTitle">Gen<span>Z</span> Edu</div><p class="login-subtitle">Một tài khoản – một GenZ ID – mở ra hành trình tri thức của bạn.</p><div class="auth-tabs"><button type="button" class="active" id="tabLogin">Đăng nhập</button><button type="button" id="tabRegister">Tạo tài khoản</button></div><form class="login-form auth-pane" id="loginForm"><label>GenZ ID<input id="loginId" autocomplete="username" placeholder="Ví dụ: nvan610" required></label><label>Mật khẩu<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required></label><button class="login-submit" type="submit">Đăng nhập</button></form><form class="login-form auth-pane" id="registerForm" hidden><label>Họ và tên<input id="registerName" autocomplete="name" placeholder="Nhập họ và tên" required maxlength="100"></label><label>Lớp học<input id="registerClass" autocomplete="off" placeholder="Ví dụ: 6/10" required maxlength="20"></label><label>Email liên hệ<input id="registerEmail" type="email" autocomplete="email" placeholder="name@example.com" required></label><label>Số điện thoại <span style="font-weight:500;color:#91a2b5">(không bắt buộc)</span><input id="registerPhone" type="tel" autocomplete="tel" placeholder="Số điện thoại"></label><label>Mật khẩu<input id="registerPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Tối thiểu 8 ký tự" required></label><label>Nhập lại mật khẩu<input id="registerPassword2" type="password" autocomplete="new-password" minlength="8" placeholder="Nhập lại mật khẩu" required></label><button class="login-submit" type="submit">Gửi đăng ký</button></form><div class="login-note" id="authNote">Đăng nhập bằng GenZ ID và mật khẩu. Nếu chưa có tài khoản, hãy chọn Tạo tài khoản.</div></div></div><div class="side-overlay" id="sideOverlay"></div><div class="toast" id="toast" role="status"></div>
@@ -563,18 +574,18 @@ function showAppPage(page){
  if(page==="students"&&!isOwner){page="overview";notify("Quản lý học sinh chỉ dành cho Thầy Hiếu GenZ.");}
  if(page==="kingdom"&&!isOwner){page="overview";notify("Vương quốc văn học trong khu vực này chỉ dành cho Thầy Hiếu GenZ.");}
  if(page==="library"&&!isOwner){page="overview";notify("Thư viện cá nhân chỉ dành cho Thầy Hiếu GenZ.");}
- const pages={overview:"overviewPage",admin:"adminCenter",owner:"ownerPage",tools:"teachingToolsPage",results:"learningResultsPage",students:"studentManagementPage",kingdom:"literatureKingdomPage",library:"personalLibraryPage",classes:"myClassroomPage",community:"communityPage"};
+ const pages={overview:"overviewPage",admin:"adminCenter",owner:"ownerPage",tools:"teachingToolsPage",results:"learningResultsPage",students:"studentManagementPage",kingdom:"literatureKingdomPage",library:"personalLibraryPage",classes:"myClassroomPage",community:"communityPage",blog:"blogPage"};
  Object.entries(pages).forEach(([key,id])=>{
   const el=document.getElementById(id);
   if(el){el.hidden=key!==page;el.classList.toggle("active",key===page);}
  });
- const labels={overview:"Tổng quan",admin:"Trung tâm quản trị",owner:"Thầy Hiếu GenZ",tools:"Công cụ dạy học",results:"Kết quả học tập",students:"Quản lý học sinh",kingdom:"Vương quốc văn học",library:"Thư viện cá nhân",classes:"Lớp học của tôi",community:"Cộng đồng"};
+ const labels={overview:"Tổng quan",admin:"Trung tâm quản trị",owner:"Thầy Hiếu GenZ",tools:"Công cụ dạy học",results:"Kết quả học tập",students:"Quản lý học sinh",kingdom:"Vương quốc văn học",library:"Thư viện cá nhân",classes:"Lớp học của tôi",community:"Cộng đồng",blog:"Blog GenZ"};
  const crumb=document.querySelector(".crumb b");if(crumb)crumb.textContent=labels[page];
  document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("active",
   (page==="admin"&&a.getAttribute("href")==="#admin")||
   (page==="owner"&&a.getAttribute("href")==="#owner-settings")||
   (page==="overview"&&a.getAttribute("href")==="#home")||
-  (page==="classes"&&a.getAttribute("href")==="#classes")||(page==="community"&&a.getAttribute("href")==="#community")));
+  (page==="classes"&&a.getAttribute("href")==="#classes")||(page==="community"&&a.getAttribute("href")==="#community")||(page==="blog"&&a.getAttribute("href")==="#blog")));
  if(page==="admin")document.getElementById("adminCenter").classList.add("show");
 }
 document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{
@@ -584,6 +595,7 @@ document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{
  else if(href==="#home"){e.preventDefault();showAppPage("overview");history.replaceState(null,"","#home");}
  else if(href==="#classes"){e.preventDefault();showAppPage("classes");history.replaceState(null,"","#classes");window.loadMyClassroom?.();}
  else if(href==="#community"){e.preventDefault();showAppPage("community");history.replaceState(null,"","#community");window.loadCommunity?.();}
+  else if(href==="#blog"){e.preventDefault();showAppPage("blog");history.replaceState(null,"","#blog");}
  else {showAppPage("overview");}
  closeMenu();
 }));
