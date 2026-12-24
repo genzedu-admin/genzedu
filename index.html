@@ -743,7 +743,23 @@ loginForm.addEventListener('submit',async e=>{
   if(sessionError)throw sessionError;
   await applySession({user:(await supabase.auth.getUser()).data.user});
   modal.classList.remove('show');loginForm.reset();
- }catch(err){message(err.message||'Không thể đăng nhập. Hãy kiểm tra GenZ ID và mật khẩu.',true);}
+ }catch(err){
+  let detail=err?.message||'Không thể đăng nhập. Hãy kiểm tra GenZ ID và mật khẩu.';
+  try{
+   if(err?.context){
+    const response=err.context;
+    let body='';
+    try{body=await response.clone().text();}catch(_){}
+    if(body){
+     try{const parsed=JSON.parse(body);detail=parsed.msg||parsed.message||parsed.error_description||parsed.error||body;}
+     catch(_){detail=body;}
+    }
+    detail='HTTP '+(response.status||'')+': '+detail;
+   }
+  }catch(_){}
+  console.error('GenZ login error:',err);
+  message(detail,true);
+ }
  finally{loginButton.disabled=false;loginButton.textContent='Đăng nhập';}
 });
 registerForm.addEventListener('submit',async e=>{
