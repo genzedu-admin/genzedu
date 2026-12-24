@@ -34,8 +34,10 @@ Deno.serve(async req => {
     const { data: userData, error: userError } = await caller.auth.getUser();
     if (userError || !userData.user) return json({ error: "Vui lòng đăng nhập." }, 401);
     const admin = createClient(url, service, { auth: { persistSession: false } });
+    if (!url || !anon || !service) return json({ error: "Thiếu cấu hình Supabase trong Edge Function. Hãy kiểm tra SUPABASE_URL, SUPABASE_ANON_KEY và SUPABASE_SERVICE_ROLE_KEY." }, 500);
     const { data: roles, error: roleError } = await admin.from("user_roles").select("role").eq("user_id", userData.user.id);
-    if (roleError || !roles?.some(x => ["founder", "admin"].includes(x.role))) return json({ error: "Bạn không có quyền tạo tài khoản hàng loạt." }, 403);
+    if (roleError) return json({ error: "Không đọc được vai trò tài khoản từ user_roles: " + roleError.message }, 500);
+    if (!roles?.some(x => ["founder", "admin"].includes(x.role))) return json({ error: "Tài khoản đăng nhập không có quyền Founder/Admin trong user_roles." , checked_user_id: userData.user.id, found_roles: (roles || []).map(x => x.role) }, 403);
 
     const body = await req.json();
     const accountType = String(body.account_type || "");
@@ -80,5 +82,5 @@ Deno.serve(async req => {
       } catch (e) { failed.push({ row: i + 1, full_name: String(row?.full_name || ""), error: e instanceof Error ? e.message : "Lỗi không xác định." }); }
     }
     return json({ created, failed });
-  } catch (_e) { return json({ error: "Không thể xử lý danh sách tài khoản." }, 500); }
+  } catch (e) { console.error("genzedu-bulk-create error:", e); return json({ error: e instanceof Error ? e.message : "Không thể xử lý danh sách tài khoản." }, 500); }
 });
