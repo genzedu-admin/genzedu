@@ -159,7 +159,8 @@ with check (auth.uid() = actor_id);
 grant select, update on public.profiles to authenticated;
 grant select, insert, delete on public.user_roles to authenticated;
 grant select, insert on public.audit_logs to authenticated;
-grant usage, select on all sequences in schema public to authenticated;
+grant usage, select on sequence public.user_roles_id_seq to authenticated;
+grant usage, select on sequence public.audit_logs_id_seq to authenticated;
 
 commit;
 
