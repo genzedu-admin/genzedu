@@ -63,6 +63,15 @@ Deno.serve(async req => {
           await admin.auth.admin.deleteUser(data.user.id);
           throw new Error("Tạo vai trò thất bại: " + roleInsertError.message);
         }
+        const { error: approvalError } = await admin.from("profiles").update({
+          approval_status: "approved",
+          approved_at: new Date().toISOString(),
+          approved_by: userData.user.id
+        }).eq("id", data.user.id);
+        if (approvalError) {
+          await admin.auth.admin.deleteUser(data.user.id);
+          throw new Error("Không thể kích hoạt tài khoản: " + approvalError.message);
+        }
         const { data: profile } = await admin.from("profiles").select("genz_id").eq("id", data.user.id).maybeSingle();
         created.push({ full_name: fullName, class_name: className, email, genz_id: profile?.genz_id || base, temporary_password: password });
       } catch (e) { failed.push({ row: i + 1, full_name: String(row?.full_name || ""), error: e instanceof Error ? e.message : "Lỗi không xác định." }); }
