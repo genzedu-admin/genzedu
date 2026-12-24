@@ -2566,7 +2566,31 @@ v5Wyytuibp0T/IerHYULrUETStsVTZ+bf8HeRnGhe4xnDdK3e9Ad3+SPypDGnjGq77Rzd3cXwFdfu3dm
             }
 
             /*$vite$:1*/
-        </style>
+                    /* GenZ Edu embedded integration: one ecosystem, one roster source */
+            html, body { width:100%; min-height:100%; margin:0; background:transparent!important; }
+            #lobby-screen { min-height:100vh; background:transparent!important; }
+            #lobby-screen .lobby-inner { width:100%; max-width:none; box-sizing:border-box; padding:18px 20px 24px; }
+            #lobby-screen .lobby-header { background:#fff; border:1px solid #dbeafe; border-radius:20px; padding:18px 22px; box-shadow:0 8px 28px rgba(30,64,175,.08); gap:14px; }
+            #lobby-screen .lobby-title { color:#173b70; letter-spacing:-.035em; }
+            #lobby-screen .title-accent { color:#e99a24; }
+            #lobby-screen .lobby-sub { color:#66809e; }
+            #lobby-screen .lobby-toolbar { gap:8px; }
+            #lobby-screen .class-select-wrap, #btn-auth-action, #auth-fallback-bar, .lobby-donate-bar { display:none!important; }
+            #lobby-screen #genzedu-context-label { display:block; color:#3975b8; font-weight:800; }
+            #lobby-screen .lobby-grid { gap:16px; margin-top:18px; }
+            #lobby-screen .lobby-grid > * { border-radius:18px; }
+            #lobby-screen .lobby-grid button, #lobby-screen .lobby-grid .btn { border-radius:12px; }
+            #lobby-screen #btn-lobby-roster { background:#eaf3ff; color:#24558b; border:1px solid #cfe2fa; }
+            #tab-roster .setting-box:first-child, #tab-roster textarea#roster-input { display:none!important; }
+            #tab-roster .class-mgmt-row { display:none!important; }
+            #btn-import-csv, #btn-export-csv, #btn-load-sample, #btn-save-roster { display:none!important; }
+            #stage-screen { background:transparent!important; }
+            @media(max-width:760px) {
+              #lobby-screen .lobby-inner { padding:10px; }
+              #lobby-screen .lobby-header { padding:14px; border-radius:16px; }
+              #lobby-screen .lobby-toolbar { flex-wrap:wrap; }
+            }
+</style>
     </head>
     <body class="theme-light">
         <!-- ===== LOBBY SCREEN ===== -->
@@ -2577,7 +2601,7 @@ v5Wyytuibp0T/IerHYULrUETStsVTZ+bf8HeRnGhe4xnDdK3e9Ad3+SPypDGnjGq77Rzd3cXwFdfu3dm
                         <h1 class="lobby-title">
                             CLASSROOM ARENA <span class="title-accent">10-IN-1</span>
                         </h1>
-                        <p class="lobby-sub">Đấu trường gọi tên tương tác cho giáo viên • Vật lý 2D thật • Hộp câu hỏi KaTeX &amp; Sổ điểm miệng</p>
+                        <p class="lobby-sub" id="genzedu-context-label">Đang kết nối với lớp học trong GenZ Edu…</p>
                     </div>
                     <div class="lobby-toolbar">
                         <div class="class-select-wrap" title="Chuyển nhanh lớp học">
