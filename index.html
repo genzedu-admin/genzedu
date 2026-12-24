@@ -324,6 +324,34 @@ footer{margin-top:auto;padding:17px 0 7px;border-top:1px solid var(--line);displ
 @media(max-width:950px){.blog-editorial-grid{grid-template-columns:1fr}.blog-side-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.blog-side-heading{grid-column:1/-1}.blog-reading-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){.blog-page{padding:17px 14px 25px}.blog-topline h2{font-size:23px}.blog-topline-mark{width:44px;height:44px}.blog-feature-placeholder{grid-template-columns:1fr}.blog-feature-art{min-height:180px}.blog-feature-art b{font-size:29px}.blog-feature-copy{padding:18px}.blog-side-panel{display:block}.blog-reading-grid{grid-template-columns:1fr}.blog-lower-heading{align-items:flex-start;flex-direction:column}}
 </style>
+
+<style id="community-fullscreen-refresh">
+/* Cộng đồng: tràn toàn bộ vùng làm việc, không bó trong khung nội dung */
+.content:has(#communityPage:not([hidden])){width:100%;max-width:none;margin:0;padding:0;flex:1 0 auto;display:flex;min-width:0}
+.content:has(#communityPage:not([hidden])) #communityPage{width:100%;max-width:none;min-width:0;flex:1;margin:0;padding:30px clamp(18px,3.2vw,54px) 48px;min-height:calc(100vh - 72px);background:linear-gradient(180deg,#f1f7fd 0%,#f7faff 240px,#f5f9fd 100%)}
+#communityPage .community-head{width:100%;margin:0 0 22px;padding:8px 0 20px;border-bottom:1px solid #d9e7f4}
+#communityPage .community-head h2{font-size:clamp(26px,2.2vw,34px);letter-spacing:-.5px}
+#communityPage .community-head p{font-size:14px}
+#communityPage .community-head-note{padding:12px 18px;font-size:12px;background:#fff;box-shadow:0 5px 18px #234c7608}
+#communityPage .community-compose-trigger{margin:0 0 18px}
+#communityPage .community-compose-trigger button{min-height:46px;padding:13px 23px;font-size:14px;border-radius:12px}
+#communityPage .community-composer,#communityPage .community-post{width:100%;padding:clamp(18px,2vw,28px);border-radius:17px!important;background:#fff;box-shadow:0 8px 26px #234c760b}
+#communityPage .community-editor{min-height:220px;font-size:15px}
+#communityPage .community-feed-head{margin:26px 0 14px;padding-bottom:14px}
+#communityPage .community-feed-head h3{font-size:20px}
+#communityPage .community-post h4{font-size:20px}
+#communityPage .community-post-body{font-size:15px;line-height:1.9}
+#communityPage .community-post-author strong{font-size:14px}
+#communityPage .community-post-actions{padding-top:14px}
+@media(max-width:700px){
+ .content:has(#communityPage:not([hidden])){padding:0}
+ .content:has(#communityPage:not([hidden])) #communityPage{padding:22px 15px 32px;min-height:calc(100vh - 60px)}
+ #communityPage .community-head{padding-bottom:16px}
+ #communityPage .community-head h2{font-size:24px}
+ #communityPage .community-head p{font-size:13px}
+ #communityPage .community-composer,#communityPage .community-post{padding:15px}
+}
+</style>
 </head>
 <body>
 <div class="app">
