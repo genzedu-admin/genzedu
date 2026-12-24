@@ -130,7 +130,38 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
 #classroomArenaFrame{display:block;width:100%;height:min(86vh,1000px);min-height:680px;border:1px solid #d9e8f8;border-radius:18px;background:#fff;box-shadow:0 10px 32px rgba(35,83,130,.08)}
 @media(max-width:850px){.teaching-game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.teaching-select-grid{grid-template-columns:1fr}.teaching-game-grid{grid-template-columns:1fr}.teaching-game-workspace-head{align-items:flex-start;flex-direction:column}#classroomArenaFrame{height:78vh;min-height:590px;border-radius:12px}}
-</style></head>
+</style><style>
+/* Bố cục nâng cấp cho sổ kết quả học tập */
+#learningResultsPage .tools-roster{padding:22px}
+#learningResultsPage .teaching-select-grid{display:grid;grid-template-columns:minmax(220px,1fr) minmax(220px,1fr);gap:16px;max-width:820px}
+#learningResultsPage .gr-semester-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+#learningResultsPage .gr-class-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;border:1px solid #dceaf7;border-radius:15px;background:linear-gradient(120deg,#f2f8ff,#fbfdff)}
+#learningResultsPage .gr-class-heading h3{margin:4px 0;color:#174477;font:900 22px "Mali",sans-serif}
+#learningResultsPage .gr-class-heading p{margin:0;color:#7189a3;font-size:12px}
+#learningResultsPage .gr-kicker{font:900 10px "Nunito",sans-serif;letter-spacing:1.3px;color:#4c91ca}
+#learningResultsPage .gr-save-hint{display:flex;align-items:center;gap:7px;color:#64809b;font-size:11px;font-weight:800}
+#learningResultsPage .gr-live-dot{width:8px;height:8px;border-radius:50%;background:#38a477;box-shadow:0 0 0 4px #38a4771c}
+#learningResultsPage .gr-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+#learningResultsPage .gr-stat{padding:14px 16px;background:#fff}
+#learningResultsPage .gr-stat strong{font-size:23px}
+#learningResultsPage .gr-stat em{display:block;margin-top:3px;color:#91a2b5;font-size:10px;font-style:normal}
+#learningResultsPage .gr-toolbar{padding:12px 0;border-bottom:1px solid #e8f0f8}
+#learningResultsPage .gr-toolbar>div:first-child>strong{color:#285b89;font-size:14px}
+#learningResultsPage .gr-toolbar-actions{display:flex;gap:8px;flex-wrap:wrap}
+#learningResultsPage .gr-toolbar-actions button{font-size:12px;padding:10px 14px}
+#learningResultsPage .gr-table-wrap{max-height:68vh;overscroll-behavior:contain}
+#learningResultsPage .gr-table{min-width:1080px;font-size:13px}
+#learningResultsPage .gr-table th{padding:12px 9px}
+#learningResultsPage .gr-table td{padding:9px 8px}
+#learningResultsPage .gr-table tbody tr:hover td{background:#f1f7fd}
+#learningResultsPage .gr-table tbody tr:hover td.gr-name{background:#f1f7fd}
+#learningResultsPage .gr-table input{width:64px;min-height:38px;font-size:13px}
+#learningResultsPage .gr-table textarea{width:190px;min-height:58px;font-size:12px}
+#learningResultsPage .gr-formula-note{padding:10px 12px;border-radius:9px;background:#f7faff}
+@media(max-width:760px){#learningResultsPage .tools-roster{padding:14px}#learningResultsPage .gr-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#learningResultsPage .gr-class-heading{align-items:flex-start;flex-direction:column}#learningResultsPage .teaching-select-grid{grid-template-columns:1fr}}
+@media print{body *{visibility:hidden!important}#learningResultsPage,#learningResultsPage *{visibility:visible!important}#learningResultsPage{position:absolute;inset:0;width:100%;max-width:none;padding:0!important}#learningResultsPage .teaching-tools-head,#learningResultsPage .tools-roster:first-of-type,#learningResultsPage .gr-toolbar,#learningResultsPage .gr-footnote{display:none!important}#learningResultsPage #grWorkspace{display:block!important;border:0!important;padding:0!important}#learningResultsPage .gr-table-wrap{max-height:none;overflow:visible;border:0}#learningResultsPage .gr-table{min-width:0;font-size:9px}#learningResultsPage .gr-table input,#learningResultsPage .gr-table textarea{border:0;width:100%;font-size:9px}}
+</style>
+</head>
 <body>
 <div class="app">
 <aside class="side">
@@ -696,7 +727,8 @@ function grRenderTable(){
  }).join('');
  const avgs=grStudents.map(s=>grAverage((grRecords[s.id]||{})[hk]||{tx_scores:[]})).filter(x=>x!==null),mean=avgs.length?Math.round(avgs.reduce((a,b)=>a+b,0)/avgs.length*10)/10:null;
  const full=grStudents.filter(s=>{const r=(grRecords[s.id]||{})[hk]||{tx_scores:[]};return [0,1,2,3].every(k=>grNumber(r.tx_scores?.[k])!==null)&&grNumber(r.gk_score)!==null&&grNumber(r.ck_score)!==null;}).length;
- root.innerHTML='<div class="tools-section-title"><div><h3>Lớp '+grClassName+' · Năm học '+grYear+'</h3><p>Điểm hệ số: thường xuyên ×1, giữa kỳ ×2, cuối kỳ ×3.</p></div></div><div class="gr-stats"><div class="gr-stat"><small>SĨ SỐ</small><strong>'+grStudents.length+'</strong></div><div class="gr-stat"><small>ĐỦ ĐIỂM '+(hk==='hk1'?'HK1':'HK2')+'</small><strong>'+full+'/'+grStudents.length+'</strong></div><div class="gr-stat"><small>ĐTB LỚP</small><strong>'+grFmt(mean)+'</strong></div></div><div class="gr-toolbar"><span class="gr-footnote">Thầy nhập điểm từ 0 đến 10; hệ thống tự tính điểm trung bình.</span><button type="button" id="grExportCsv">Xuất bảng điểm CSV</button><button type="button" id="grPrint">In bảng điểm</button></div><div class="gr-table-wrap"><table class="gr-table"><thead><tr><th rowspan="2">STT</th><th rowspan="2" class="gr-name">Họ và tên</th><th colspan="4">Thường xuyên · hệ số 1</th><th rowspan="2">Giữa kỳ · hệ số 2</th><th rowspan="2">Cuối kỳ · hệ số 3</th><th rowspan="2">ĐTB '+(hk==='hk1'?'HK1':'HK2')+'</th>'+(hk==='hk2'?'<th rowspan="2">ĐTB HK1</th><th rowspan="2">TB năm học</th>':'')+'<th rowspan="2">Nhận xét</th></tr><tr><th>TX1</th><th>TX2</th><th>TX3</th><th>TX4</th></tr></thead><tbody>'+(rows||'<tr><td colspan="12">Lớp chưa có học sinh được duyệt.</td></tr>')+'</tbody></table></div><p class="gr-footnote">ĐTB học kỳ = tổng (điểm × hệ số) ÷ tổng hệ số của các cột đã nhập. ĐTB năm học = (ĐTB HK1 + 2 × ĐTB HK2) ÷ 3. Làm tròn 1 chữ số thập phân. Điểm và nhận xét được lưu trên Supabase.</p>';
+ const started=grStudents.filter(s=>{const r=(grRecords[s.id]||{})[hk]||{tx_scores:[]};return [...(r.tx_scores||[]),r.gk_score,r.ck_score].some(v=>grNumber(v)!==null);}).length;
+ root.innerHTML='<div class="gr-class-heading"><div><span class="gr-kicker">SỔ ĐIỂM LỚP HỌC</span><h3>'+grClassName+'</h3><p>Năm học '+grYear+' · '+(hk==='hk1'?'Học kỳ 1':'Học kỳ 2 và tổng kết năm')+'</p></div><div class="gr-save-hint"><span class="gr-live-dot"></span> Tự động lưu khi Thầy chỉnh sửa</div></div><div class="gr-stats"><div class="gr-stat"><small>SĨ SỐ</small><strong>'+grStudents.length+'</strong><em>học sinh được duyệt</em></div><div class="gr-stat"><small>ĐÃ NHẬP ĐIỂM</small><strong>'+started+'/'+grStudents.length+'</strong><em>học sinh có điểm</em></div><div class="gr-stat"><small>HOÀN THÀNH</small><strong>'+full+'/'+grStudents.length+'</strong><em>đủ các cột điểm</em></div><div class="gr-stat"><small>ĐTB LỚP</small><strong>'+grFmt(mean)+'</strong><em>'+(hk==='hk1'?'học kỳ 1':'học kỳ 2')+'</em></div></div><div class="gr-toolbar"><div><strong>Bảng điểm chi tiết</strong><span class="gr-footnote"> · Thang điểm 10 · TX ×1 · Giữa kỳ ×2 · Cuối kỳ ×3</span></div><div class="gr-toolbar-actions"><button type="button" id="grExportCsv">↓ Xuất CSV</button><button type="button" id="grPrint">▤ In bảng điểm</button></div></div><div class="gr-table-wrap"><table class="gr-table"><thead><tr><th rowspan="2">STT</th><th rowspan="2" class="gr-name">Họ và tên</th><th colspan="4">Thường xuyên · hệ số 1</th><th rowspan="2">Giữa kỳ · hệ số 2</th><th rowspan="2">Cuối kỳ · hệ số 3</th><th rowspan="2">ĐTB '+(hk==='hk1'?'HK1':'HK2')+'</th>'+(hk==='hk2'?'<th rowspan="2">ĐTB HK1</th><th rowspan="2">TB năm học</th>':'')+'<th rowspan="2">Nhận xét</th></tr><tr><th>TX1</th><th>TX2</th><th>TX3</th><th>TX4</th></tr></thead><tbody>'+(rows||'<tr><td colspan="12">Lớp chưa có học sinh được duyệt.</td></tr>')+'</tbody></table></div><p class="gr-footnote gr-formula-note">ĐTB học kỳ = tổng (điểm × hệ số) ÷ tổng hệ số của các cột đã nhập. ĐTB năm học = (ĐTB HK1 + 2 × ĐTB HK2) ÷ 3. Làm tròn 1 chữ số thập phân.</p>';
  root.hidden=false;
  root.querySelectorAll('input[data-student],textarea[data-student]').forEach(el=>el.addEventListener('change',()=>grSaveRow(el.dataset.student)));
  root.querySelectorAll('input[data-student]').forEach(el=>el.addEventListener('input',()=>grUpdateRow(el.dataset.student)));
