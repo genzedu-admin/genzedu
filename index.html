@@ -388,7 +388,7 @@ async function loadGenZEduClasses(){
 }
 document.getElementById('addClassBtn').addEventListener('click',async()=>{
  const input=document.getElementById('newClassName'),note=document.getElementById('classManagerNote');
- const className=input.value.trim().replace(/\\s+/g,'');
+ const className=input.value.trim().replace(/\s+/g,'');
  if(!className){note.textContent='Thầy hãy nhập tên lớp.';return;}
  if(!window.genzeduCurrentIsOwner){note.textContent='Chỉ Founder mới được thêm lớp.';return;}
  const btn=document.getElementById('addClassBtn');btn.disabled=true;
