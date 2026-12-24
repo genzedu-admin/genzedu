@@ -89,10 +89,6 @@ using (student_id=auth.uid() or exists(select 1 from public.user_roles r where r
 drop policy if exists "genzedu_submissions_own_insert" on public.genzedu_assignment_submissions;
 create policy "genzedu_submissions_own_insert" on public.genzedu_assignment_submissions for insert to authenticated
 with check (student_id=auth.uid() and exists(select 1 from public.genzedu_assignments a join public.profiles p on p.id=auth.uid() where a.id=assignment_id and a.class_name=p.class_name and a.academic_year=p.academic_year));
-drop policy if exists "genzedu_submissions_own_update" on public.genzedu_assignment_submissions;
-create policy "genzedu_submissions_own_update" on public.genzedu_assignment_submissions for update to authenticated
-using (student_id=auth.uid() and status <> 'graded')
-with check (student_id=auth.uid() and status in ('not_started','submitted'));
 drop policy if exists "genzedu_submissions_staff_update" on public.genzedu_assignment_submissions;
 create policy "genzedu_submissions_staff_update" on public.genzedu_assignment_submissions for update to authenticated
 using (exists(select 1 from public.user_roles r where r.user_id=auth.uid() and r.role in ('founder','admin','teacher')))
@@ -115,10 +111,6 @@ using (student_id=auth.uid() or exists(select 1 from public.user_roles r where r
 drop policy if exists "genzedu_attempts_own_insert" on public.genzedu_test_attempts;
 create policy "genzedu_attempts_own_insert" on public.genzedu_test_attempts for insert to authenticated
 with check (student_id=auth.uid() and exists(select 1 from public.genzedu_tests t join public.profiles p on p.id=auth.uid() where t.id=test_id and t.class_name=p.class_name and t.academic_year=p.academic_year and t.published));
-drop policy if exists "genzedu_attempts_own_update" on public.genzedu_test_attempts;
-create policy "genzedu_attempts_own_update" on public.genzedu_test_attempts for update to authenticated
-using (student_id=auth.uid() and status in ('not_started','in_progress'))
-with check (student_id=auth.uid() and status in ('in_progress','submitted'));
 drop policy if exists "genzedu_attempts_staff_update" on public.genzedu_test_attempts;
 create policy "genzedu_attempts_staff_update" on public.genzedu_test_attempts for update to authenticated
 using (exists(select 1 from public.user_roles r where r.user_id=auth.uid() and r.role in ('founder','admin','teacher')))
@@ -129,4 +121,14 @@ create policy "genzedu_course_shortcuts_own" on public.genzedu_course_shortcuts 
 using (student_id=auth.uid())
 with check (student_id=auth.uid());
 
-grant select,insert,update,delete on public.genzedu_assignments,public.genzedu_assignment_submissions,public.genzedu_tests,public.genzedu_test_attempts,public.genzedu_course_shortcuts to authenticated;
+grant select,insert,update,delete on public.genzedu_assignments,public.genzedu_tests to authenticated;
+grant select on public.genzedu_assignment_submissions,public.genzedu_test_attempts to authenticated;
+grant insert(assignment_id,student_id,answer_text,attachment_url,submitted_at,status,updated_at)
+ on public.genzedu_assignment_submissions to authenticated;
+grant update(answer_text,attachment_url,submitted_at,status,grade,feedback,updated_at)
+ on public.genzedu_assignment_submissions to authenticated;
+grant insert(test_id,student_id,status,started_at,submitted_at)
+ on public.genzedu_test_attempts to authenticated;
+grant update(status,started_at,submitted_at,score,feedback)
+ on public.genzedu_test_attempts to authenticated;
+grant select,insert,update,delete on public.genzedu_course_shortcuts to authenticated;
