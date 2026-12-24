@@ -243,7 +243,7 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
  <details class="owner-module owner-control-module"><summary><span class="owner-module-icon">▦</span><span><strong>Trung tâm điều hành</strong><small>Tổng quan hoạt động, công việc và các lối tắt.</small><span class="module-state">Mở khu vực điều hành</span></span></summary><div class="owner-settings-list">
  <details class="settings-group"><summary>Quản trị và cài đặt hệ thống</summary><p class="owner-area-desc">Các thiết lập hiện có của Founder được quản lý tại đây.</p>
  <details class="settings-group"><summary>Cài đặt nhận diện chân trang</summary><p>Quản lý dòng ghi nhận tác giả và tên phiên bản hiển thị ở cuối website.</p><div class="settings-fields"><label for="footerCreditInput">Dòng ghi nhận tác giả<input id="footerCreditInput" maxlength="120" value="Dự án dạy học số được thiết kế bởi #thayHieuGenZ | 2025"></label><label for="footerVersionInput">Tên phiên bản<input id="footerVersionInput" maxlength="60" value="Phiên bản 1.0.0"></label></div><button class="save-settings" id="saveFooterSettings" type="button">Lưu cài đặt</button></details>
- <details class="settings-group"><summary>Danh sách lớp học</summary><p>Quản lý danh sách lớp dùng chung. Danh sách này sẽ tự đồng bộ sang giao diện tạo tài khoản hàng loạt.</p><div class="class-manager"><div class="class-add-row"><input id="newClassName" maxlength="30" placeholder="Ví dụ: 6/10"><input id="newClassYear" maxlength="9" placeholder="Năm học 2026-2027" value="2026-2027"><button class="save-settings" id="addClassBtn" type="button">Thêm lớp</button></div><div id="managedClassList" class="managed-class-list">Đang tải danh sách lớp…</div><p id="classManagerNote" class="class-manager-note" aria-live="polite"></p></div></details>
+ <details class="settings-group"><summary>Danh sách lớp học</summary><p>Danh sách lớp học dùng chung của GenZ Edu. Việc thêm lớp được quản lý tại khu vực quản lý tài khoản.</p><div class="class-manager"><div id="managedClassList" class="managed-class-list">Đang tải danh sách lớp…</div><p id="classManagerNote" class="class-manager-note" aria-live="polite"></p></div></details>
  </details></div></details>
  <button class="owner-module" type="button" data-owner-module="Hồ sơ và dấu ấn cá nhân"><span class="owner-module-icon">✦</span><span><strong>Hồ sơ và dấu ấn cá nhân</strong><small>Thông tin giới thiệu, thành tựu và dự án nổi bật.</small><span class="module-state">Đang phát triển</span></span></button>
  </div></details>
@@ -294,24 +294,9 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
  </section>
  <div class="sm-panel-grid">
   <section class="sm-panel">
-   <h3>Thêm học sinh / tạo tài khoản</h3><p>Tạo tài khoản học sinh trong GenZ Edu và tự động xếp vào lớp đang chọn. Mật khẩu mặc định theo quy tắc tạo tài khoản hiện hành.</p>
-   <input id="smNewName" maxlength="100" placeholder="Họ và tên học sinh">
-   <div class="sm-actions"><button type="button" class="save-settings" id="smCreateOne">Tạo tài khoản</button></div>
-  </section>
-  <section class="sm-panel">
-   <h3>Thêm danh sách hàng loạt</h3><p>Dán mỗi học sinh trên một dòng. Có thể dán trực tiếp từ Excel; tối đa 200 học sinh mỗi lần.</p>
-   <textarea id="smBulkNames" placeholder="Nguyễn Văn An&#10;Trần Thị Bình&#10;Lê Hoàng Cường"></textarea>
-   <div class="sm-actions"><button type="button" class="save-settings" id="smCreateBulk">Tạo tài khoản hàng loạt</button></div>
-  </section>
-  <section class="sm-panel">
    <h3>Gắn tài khoản đã có</h3><p>Nhập GenZ ID của học sinh đã đăng ký hoặc đã được tạo trước đó để xếp em vào lớp đang chọn.</p>
    <input id="smExistingId" placeholder="Nhập GenZ ID">
    <div class="sm-actions"><button type="button" class="save-settings" id="smAssignExisting">Gắn vào lớp</button></div>
-  </section>
-  <section class="sm-panel">
-   <h3>Tạo lớp mới</h3><p>Tạo lớp thuộc năm học đang chọn. Lớp mới sẽ xuất hiện trong bộ lọc và các công cụ dạy học.</p>
-   <input id="smNewClass" maxlength="30" placeholder="Tên lớp, ví dụ 6/10">
-   <div class="sm-actions"><button type="button" class="save-settings" id="smAddClass">Tạo lớp</button></div>
   </section>
  </div>
 </section>
@@ -959,17 +944,7 @@ document.querySelectorAll('.teaching-category-back').forEach(button=>button.addE
 document.querySelectorAll('[data-arena-game]').forEach(card=>card.addEventListener('click',()=>launchTeachingGame(card.dataset.arenaGame)));
 document.querySelectorAll('[data-teaching-activity]').forEach(card=>card.addEventListener('click',()=>launchTeachingActivity(card.dataset.teachingActivity)));
 document.getElementById('bulkAcademicYear').addEventListener('change',renderClassOptions);
-document.getElementById('addClassBtn').addEventListener('click',async()=>{
- const input=document.getElementById('newClassName'),yearInput=document.getElementById('newClassYear'),note=document.getElementById('classManagerNote');
- const className=input.value.trim().replace(/\s+/g,''),academicYear=yearInput.value.trim();
- if(!className||!/^\d{4}-\d{4}$/.test(academicYear)){note.textContent='Thầy hãy nhập tên lớp và năm học theo dạng 2026-2027.';return;}
- if(!window.genzeduCurrentIsOwner){note.textContent='Chỉ Founder mới được thêm lớp.';return;}
- const btn=document.getElementById('addClassBtn');btn.disabled=true;
- const {error}=await supabase.from('genzedu_classes').insert({class_name:className,academic_year:academicYear,created_by:(await supabase.auth.getUser()).data.user?.id});
- if(error)note.textContent='Không thể thêm lớp: '+error.message;
- else{input.value='';note.textContent='Đã thêm lớp '+className+' · '+academicYear+' và đồng bộ danh sách.';await loadGenZEduClasses();}
- btn.disabled=false;
-});
+/* Đã bỏ chức năng tạo lớp tại Trung tâm điều hành. */
 
 /* ===== QUẢN LÝ HỌC SINH – FOUNDER ===== */
 let smClasses=[],smStudents=[],smYear='',smClassId='';
@@ -1029,33 +1004,7 @@ async function smUnassign(id){
  await smLoadRoster();smStatus('Đã gỡ học sinh khỏi lớp. Tài khoản vẫn được giữ nguyên.');
 }
 function smSelectedClass(){return smClasses.find(c=>c.id===smClassId&&c.academic_year===smYear);}
-async function smCreateAccounts(names){
- const c=smSelectedClass();if(!c){smStatus('Thầy hãy chọn năm học và lớp trước.',true);return;}
- const clean=names.map(n=>n.replace(/^\s*\d+[.)-]?\s*/, '').trim()).filter(Boolean);
- if(!clean.length){smStatus('Chưa có tên học sinh để tạo.',true);return;}
- if(clean.length>200){smStatus('Mỗi lần chỉ tạo tối đa 200 tài khoản.',true);return;}
- const accounts=clean.map(full_name=>({full_name,class_name:c.class_name,academic_year:c.academic_year}));
- smStatus('Đang tạo '+accounts.length+' tài khoản…');
- const {data,error}=await supabase.functions.invoke('genzedu-bulk-create',{body:{account_type:'learner',academic_year:c.academic_year,accounts}});
- if(error){smStatus('Không thể tạo tài khoản: '+error.message,true);return;}
- if(data?.error){smStatus('Không thể tạo tài khoản: '+data.error,true);return;}
- const created=data.created||[],failed=data.failed||[];
- if(created.length){
-  const rows=[['Họ tên','Lớp','Năm học','GenZ ID','Mật khẩu'],...created.map(a=>[a.full_name,a.class_name,a.academic_year,a.genz_id,a.temporary_password])];
-  const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
-  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'})),a=document.createElement('a');a.href=url;a.download='GenZ-Edu-hoc-sinh-'+c.class_name+'-'+c.academic_year+'.csv';a.click();URL.revokeObjectURL(url);
- }
- await smLoadRoster();
- smStatus('Tạo thành công: '+created.length+' · Thất bại: '+failed.length+(failed.length?'\n'+failed.map(v=>'Dòng '+v.row+' ('+v.full_name+'): '+v.error).join('\n'):'')+(created.length?'\nĐã tải CSV chứa GenZ ID và mật khẩu tạm. Hãy lưu trữ an toàn.':''));
-}
-document.getElementById('smCreateOne').addEventListener('click',async()=>{
- const inp=document.getElementById('smNewName'),name=inp.value.trim();if(!name){smStatus('Hãy nhập họ tên học sinh.',true);return;}
- const b=document.getElementById('smCreateOne');b.disabled=true;try{await smCreateAccounts([name]);if(!document.getElementById('smStatus').textContent.startsWith('Không thể'))inp.value='';}finally{b.disabled=false;}
-});
-document.getElementById('smCreateBulk').addEventListener('click',async()=>{
- const area=document.getElementById('smBulkNames'),names=area.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
- const b=document.getElementById('smCreateBulk');b.disabled=true;try{await smCreateAccounts(names);if(!document.getElementById('smStatus').textContent.startsWith('Không thể'))area.value='';}finally{b.disabled=false;}
-});
+
 document.getElementById('smAssignExisting').addEventListener('click',async()=>{
  const c=smSelectedClass(),id=document.getElementById('smExistingId').value.trim();
  if(!c){smStatus('Thầy hãy chọn lớp trước.',true);return;}if(!id){smStatus('Hãy nhập GenZ ID.',true);return;}
@@ -1065,16 +1014,6 @@ document.getElementById('smAssignExisting').addEventListener('click',async()=>{
  if(upErr){smStatus('Không thể xếp lớp: '+upErr.message,true);return;}
  document.getElementById('smExistingId').value='';await smLoadRoster();smStatus('Đã gắn '+(data.display_name||data.full_name||id)+' vào lớp '+c.class_name+'.');
 });
-document.getElementById('smAddClass').addEventListener('click',async()=>{
- const name=document.getElementById('smNewClass').value.trim().replace(/\s+/g,''),year=smYear;
- if(!year){smStatus('Hãy chọn năm học trước khi tạo lớp.',true);return;}if(!name){smStatus('Hãy nhập tên lớp.',true);return;}
- if(smClasses.some(c=>c.class_name.toLowerCase()===name.toLowerCase()&&c.academic_year===year)){smStatus('Lớp này đã tồn tại trong năm học đã chọn.',true);return;}
- const {data:userData}=await supabase.auth.getUser();
- const {error}=await supabase.from('genzedu_classes').insert({class_name:name,academic_year:year,created_by:userData.user?.id});
- if(error){smStatus('Không thể tạo lớp: '+error.message,true);return;}
- document.getElementById('smNewClass').value='';await loadStudentManagement();smStatus('Đã tạo lớp '+name+' · '+year+'.');
-});
-
 document.getElementById('bulkCreateBtn').addEventListener('click',async()=>{
  const btn=document.getElementById('bulkCreateBtn'),out=document.getElementById('bulkResult');
  const raw=document.getElementById('bulkRows').value.trim();
