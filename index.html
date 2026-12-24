@@ -210,8 +210,9 @@ async function applySession(session) {
   else profile=profileResult.data;
   if (roleResult.error) console.warn('Không tải được vai trò GenZ Edu:',roleResult.error.message);
   else roles=(roleResult.data||[]).map(item=>item.role);
-  const displayName=(profile?.display_name||profile?.full_name||user.user_metadata?.display_name||user.email?.split('@')[0]||'Thành viên').trim();
   const isOwner=roles.includes('founder');
+  const profileName=profile?.display_name||profile?.full_name||user.user_metadata?.display_name;
+  const displayName=(profileName|| (isOwner ? 'Thầy Hiếu GenZ' : 'Thành viên')).trim();
   const loginUser=document.getElementById('loginUser');
   const loginUserName=document.getElementById('loginUserName');
   const trigger=document.getElementById('loginOpen');
