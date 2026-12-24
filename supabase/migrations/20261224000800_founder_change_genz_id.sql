@@ -1,6 +1,10 @@
 -- Founder-only GenZ ID editing.
 begin;
 
+create unique index if not exists profiles_genz_id_unique_idx
+  on public.profiles (genz_id)
+  where genz_id is not null;
+
 create or replace function public.founder_change_genz_id(
   p_user_id uuid,
   p_new_genz_id text
