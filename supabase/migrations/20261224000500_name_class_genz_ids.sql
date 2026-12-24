@@ -1,6 +1,9 @@
 -- GenZ Edu: name/class-based IDs and administrator bulk account provisioning.
 begin;
 
+create schema if not exists extensions;
+create extension if not exists unaccent with schema extensions;
+
 alter table public.profiles
   add column if not exists class_name text,
   add column if not exists account_type text not null default 'learner';
@@ -18,7 +21,7 @@ declare
   v_i integer;
   v_class text;
 begin
-  v_name := lower(unaccent(trim(coalesce(p_name, ''))));
+  v_name := lower(extensions.unaccent(trim(coalesce(p_name, ''))));
   v_name := regexp_replace(v_name, '[^a-z0-9 ]', '', 'g');
   v_parts := regexp_split_to_array(trim(regexp_replace(v_name, '\s+', ' ', 'g')), ' ');
   if coalesce(array_length(v_parts,1),0) = 0 or v_parts[1] = '' then
@@ -60,6 +63,7 @@ begin
   v_class := nullif(new.raw_user_meta_data ->> 'class_name','');
   v_type := coalesce(nullif(new.raw_user_meta_data ->> 'account_type',''),'learner');
   v_base := public.make_genzedu_base_id(v_name, v_class, v_type);
+  perform pg_advisory_xact_lock(hashtext(v_base));
   v_candidate := v_base;
   while exists(select 1 from public.profiles where genz_id = v_candidate) loop
     v_suffix := v_suffix + 1;
