@@ -2,6 +2,7 @@
 create table if not exists public.genzedu_community_posts (
  id uuid primary key default gen_random_uuid(),
  author_id uuid not null references auth.users(id) on delete cascade,
+ author_name text not null default 'Thành viên GenZ Edu',
  title text,
  body text not null check (char_length(body) between 1 and 10000),
  category text not null default 'Chia sẻ',
