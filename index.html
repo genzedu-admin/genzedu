@@ -410,6 +410,7 @@ document.getElementById('bulkCreateBtn').addEventListener('click',async()=>{
  const btn=document.getElementById('bulkCreateBtn'),out=document.getElementById('bulkResult');
  const raw=document.getElementById('bulkRows').value.trim();
  const academicYear=document.getElementById('bulkAcademicYear').value;const rows=raw.split(/\r?\n/).filter(Boolean).map(line=>{const c=line.split(/\t|,/).map(x=>x.trim());return {full_name:c[0]||'',class_name:c[1]||(document.getElementById('bulkAccountType').value==='learner'?document.getElementById('bulkDefaultClass').value:''),academic_year:academicYear};});
+ ;
  if(!rows.length){out.textContent='Thầy hãy dán danh sách trước.';return;} if(rows.length>200){out.textContent='Mỗi lần chỉ tạo tối đa 200 tài khoản.';return;}
  btn.disabled=true;btn.textContent='Đang tạo tài khoản…';out.textContent='Đang xử lý '+rows.length+' tài khoản…';
  try{const {data,error}=await supabase.functions.invoke('genzedu-bulk-create',{body:{account_type:document.getElementById('bulkAccountType').value,academic_year:academicYear,accounts:rows}});if(error)throw error;if(data&&data.error)throw new Error(data.error);
