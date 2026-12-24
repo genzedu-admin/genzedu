@@ -716,11 +716,20 @@ function updateSidebarForUser(user){
 }
 window.updateSidebarForUser=updateSidebarForUser;
 /* ===== ĐIỀU HƯỚNG BẢN ĐỒ HỌC TẬP ===== */
+const learningTextbookSeries=["Kết nối tri thức với cuộc sống","Chân trời sáng tạo","Cánh Diều"];
+function learningSubjectNodes(stage,grade){
+ const primary=["Tiếng Việt","Toán","Đạo đức","Tự nhiên và Xã hội","Giáo dục thể chất","Nghệ thuật"];
+ if(grade>=3)primary.push("Tiếng Anh","Tin học và Công nghệ");
+ const lower=["Ngữ văn","Toán","Tiếng Anh","Giáo dục công dân","Lịch sử và Địa lí","Khoa học tự nhiên","Tin học","Công nghệ","Giáo dục thể chất","Nghệ thuật","Hoạt động trải nghiệm, hướng nghiệp"];
+ const upper=["Ngữ văn","Toán","Tiếng Anh","Lịch sử","Địa lí","Giáo dục kinh tế và pháp luật","Vật lí","Hóa học","Sinh học","Tin học","Công nghệ","Giáo dục thể chất","Giáo dục quốc phòng và an ninh","Hoạt động trải nghiệm, hướng nghiệp"];
+ const names=stage==="Tiểu học"?primary:stage==="Trung học cơ sở"?lower:upper;
+ return names.map((name,i)=>({title:name,desc:"Môn học · "+(grade?("Lớp "+grade):stage),icon:["📘","🧮","🌍","🔬","💻","🎨"][i%6],children:[{title:"Chọn bộ sách / chương trình",desc:"Lựa chọn chương trình học phù hợp",icon:"📚",children:learningTextbookSeries.map(series=>({title:series,desc:"Nội dung theo "+series,icon:"📗",children:[{title:"Chương / chủ đề",desc:"Danh mục nội dung của môn học",icon:"🗂️",children:[{title:"Bài học",desc:"Danh sách bài học sẽ được cập nhật theo chương trình đã chọn",icon:"📖",children:[]}]}]}))}]}));
+}
 const learningWorlds=[
  {title:"Thế giới giáo dục phổ thông",desc:"Khám phá chương trình GDPT từ lớp 1 đến lớp 12.",icon:"🎓",kind:"gdpt",children:[
-  {title:"Tiểu học",desc:"Nền tảng tri thức · Lớp 1–5",icon:"🌱",children:Array.from({length:5},(_,i)=>({title:"Lớp "+(i+1),desc:"Chương trình giáo dục phổ thông",icon:"📘",children:[]}))},
-  {title:"Trung học cơ sở",desc:"Phát triển kiến thức · Lớp 6–9",icon:"🏫",children:Array.from({length:4},(_,i)=>({title:"Lớp "+(i+6),desc:"Chương trình giáo dục phổ thông",icon:"📘",children:[]}))},
-  {title:"Trung học phổ thông",desc:"Định hướng và chuyên sâu · Lớp 10–12",icon:"🎒",children:Array.from({length:3},(_,i)=>({title:"Lớp "+(i+10),desc:"Chương trình giáo dục phổ thông",icon:"📘",children:[]}))}
+  {title:"Tiểu học",desc:"Nền tảng tri thức · Lớp 1–5",icon:"🌱",children:Array.from({length:5},(_,i)=>({title:"Lớp "+(i+1),desc:"Chương trình giáo dục phổ thông",icon:"📘",children:learningSubjectNodes("Tiểu học",i+1)}))},
+  {title:"Trung học cơ sở",desc:"Phát triển kiến thức · Lớp 6–9",icon:"🏫",children:Array.from({length:4},(_,i)=>({title:"Lớp "+(i+6),desc:"Chương trình giáo dục phổ thông",icon:"📘",children:learningSubjectNodes("Trung học cơ sở",i+6)}))},
+  {title:"Trung học phổ thông",desc:"Định hướng và chuyên sâu · Lớp 10–12",icon:"🎒",children:Array.from({length:3},(_,i)=>({title:"Lớp "+(i+10),desc:"Chương trình giáo dục phổ thông",icon:"📘",children:learningSubjectNodes("Trung học phổ thông",i+10)}))}
  ]},
  {title:"Thế giới ngoại ngữ",desc:"Học ngôn ngữ, giao tiếp và khám phá văn hóa toàn cầu.",icon:"🌐",kind:"language",children:["Tiếng Anh","Tiếng Trung","Tiếng Nhật","Tiếng Hàn","Tiếng Pháp","Tiếng Đức","Tiếng Tây Ban Nha","Ngôn ngữ khác"].map((x,i)=>({title:x,desc:"Hành trình chinh phục "+x,icon:["🇬🇧","🇨🇳","🇯🇵","🇰🇷","🇫🇷","🇩🇪","🌎","🌍"][i],children:["Nhập môn","Sơ cấp","Trung cấp","Nâng cao"].map((level,j)=>({title:level,desc:"Lộ trình "+x,icon:"📚",children:["Nghe","Nói","Đọc","Viết","Từ vựng & ngữ pháp"].map(skill=>({title:skill,desc:"Rèn luyện "+skill.toLowerCase(),icon:"✦",children:[]}))}))}))},
  {title:"Thế giới năng khiếu",desc:"Nuôi dưỡng đam mê, tài năng và năng lực sáng tạo.",icon:"🎨",kind:"talent",children:[
