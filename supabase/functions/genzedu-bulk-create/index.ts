@@ -49,13 +49,14 @@ Deno.serve(async req => {
       try {
         const fullName = String(row.full_name || "").trim();
         const className = String(row.class_name || "").trim();
+        const academicYear = String(row.academic_year || body.academic_year || "").trim();
         const email = String(row.email || "").trim().toLowerCase();
         if (!fullName || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("Cần họ tên và email hợp lệ.");
         const base = makeBaseId(fullName, className, accountType);
         const password = randomPassword();
         const { data, error } = await admin.auth.admin.createUser({
           email, password, email_confirm: true,
-          user_metadata: { display_name: fullName, full_name: fullName, class_name: className || null, account_type: accountType, must_change_password: true }
+          user_metadata: { display_name: fullName, full_name: fullName, class_name: className || null, academic_year: academicYear || null, account_type: accountType, must_change_password: true }
         });
         if (error || !data.user) throw new Error(error?.message || "Không tạo được tài khoản.");
         const { error: roleInsertError } = await admin.from("user_roles").insert({
@@ -75,7 +76,7 @@ Deno.serve(async req => {
           throw new Error("Không thể kích hoạt tài khoản: " + approvalError.message);
         }
         const { data: profile } = await admin.from("profiles").select("genz_id").eq("id", data.user.id).maybeSingle();
-        created.push({ full_name: fullName, class_name: className, email, genz_id: profile?.genz_id || base, temporary_password: password });
+        created.push({ full_name: fullName, class_name: className, academic_year: academicYear, email, genz_id: profile?.genz_id || base, temporary_password: password });
       } catch (e) { failed.push({ row: i + 1, full_name: String(row?.full_name || ""), error: e instanceof Error ? e.message : "Lỗi không xác định." }); }
     }
     return json({ created, failed });
