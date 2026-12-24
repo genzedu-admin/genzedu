@@ -455,6 +455,7 @@ function updateSidebarForUser(user){
  const adminNav=document.getElementById("adminNav");
  if(adminNav) adminNav.hidden=!(user && user.isAdmin===true);
 }
+window.updateSidebarForUser=updateSidebarForUser;
 function showAppPage(page){
  const isAdmin=window.genzeduCurrentIsAdmin===true;
  const isOwner=window.genzeduCurrentIsOwner===true;
@@ -724,7 +725,7 @@ async function applySession(session){
  document.getElementById('loginOpen').hidden=true;document.getElementById('registerOpen').hidden=true;
  document.getElementById('loginUser').hidden=false;document.getElementById('loginUserName').textContent=name;
  document.getElementById('userGreetingName').textContent=name;
- window.genzeduCurrentIsOwner=isOwner;window.genzeduCurrentIsAdmin=isAdmin;window.genzeduCurrentUserId=user.id;updateSidebarForUser({isOwner,isAdmin});if(isAdmin)watchPendingAccounts();else stopWatchingPendingAccounts();
+ window.genzeduCurrentIsOwner=isOwner;window.genzeduCurrentIsAdmin=isAdmin;window.genzeduCurrentUserId=user.id;window.updateSidebarForUser({isOwner,isAdmin});if(isAdmin)watchPendingAccounts();else stopWatchingPendingAccounts();
  showAccountStatus(profile);
  try{localStorage.setItem('genzedu-user-profile',JSON.stringify({displayName:name,genzId:profile.genz_id}));}catch(e){}
  if(isAdmin){await loadPendingAccounts();await loadGenZEduClasses();}else document.getElementById('adminCenter').classList.remove('show');
