@@ -394,6 +394,7 @@ function showAppPage(page){
  if(page==="owner"&&!isOwner){page="overview";notify("Khu vực này chỉ dành cho Thầy Hiếu GenZ.");}
  if(page==="tools"&&!isOwner){page="overview";notify("Công cụ dạy học trong khu vực này chỉ dành cho Thầy Hiếu GenZ.");}
  if(page==="results"&&!isOwner){page="overview";notify("Sổ kết quả học tập chỉ dành cho Thầy Hiếu GenZ.");}
+ if(page==="students"&&!isOwner){page="overview";notify("Quản lý học sinh chỉ dành cho Thầy Hiếu GenZ.");}
  const pages={overview:"overviewPage",admin:"adminCenter",owner:"ownerPage",tools:"teachingToolsPage",results:"learningResultsPage",students:"studentManagementPage"};
  Object.entries(pages).forEach(([key,id])=>{
   const el=document.getElementById(id);
