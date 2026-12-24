@@ -161,4 +161,108 @@ search.addEventListener('input',()=>{
 document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.nav a').forEach(n=>n.classList.remove('active'));a.classList.add('active')}));
 document.querySelectorAll('.district').forEach(card=>card.addEventListener('click',e=>{e.preventDefault();notify('Không gian '+card.querySelector('h4').textContent+' sẽ được phát triển trong các giai đoạn tiếp theo.') }));
 </script>
+
+<!-- Supabase Auth: dùng publishable key ở frontend; tuyệt đối không đặt secret/service_role key tại đây. -->
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://kmchommwpiemdbzudiqk.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_cRRyEQB0QzDCjKS40lv8sQ_ilFm1Ani';
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+});
+window.genzeduSupabase = supabase;
+
+const form = document.getElementById('loginForm');
+const modal = document.getElementById('loginModal');
+const note = document.querySelector('.login-note');
+const submit = form?.querySelector('button[type="submit"]');
+const logout = document.getElementById('logoutBtn');
+
+function showMessage(message, isError=false) {
+  if (note) {
+    note.textContent = message;
+    note.style.background = isError ? '#fff1f0' : '#f2f7fc';
+    note.style.color = isError ? '#b42318' : '#526d89';
+  }
+  if (typeof window.notify === 'function') window.notify(message);
+}
+function setSignedOut() {
+  const trigger=document.getElementById('loginOpen');
+  const userBox=document.getElementById('loginUser');
+  if(trigger) trigger.hidden=false;
+  if(userBox) userBox.hidden=true;
+  updateSidebarForUser(null);
+  const greeting=document.getElementById('userGreetingName');
+  if(greeting) greeting.textContent='bạn';
+  try { localStorage.removeItem('genzedu-user-profile'); } catch(e) {}
+}
+async function applySession(session) {
+  if (!session?.user) { setSignedOut(); return; }
+  const user=session.user;
+  let profile=null;
+  let roles=[];
+  const [profileResult, roleResult] = await Promise.all([
+    supabase.from('profiles').select('display_name,full_name,avatar_url').eq('id',user.id).maybeSingle(),
+    supabase.from('user_roles').select('role').eq('user_id',user.id)
+  ]);
+  if (profileResult.error) console.warn('Không tải được hồ sơ GenZ Edu:',profileResult.error.message);
+  else profile=profileResult.data;
+  if (roleResult.error) console.warn('Không tải được vai trò GenZ Edu:',roleResult.error.message);
+  else roles=(roleResult.data||[]).map(item=>item.role);
+  const displayName=(profile?.display_name||profile?.full_name||user.user_metadata?.display_name||user.email?.split('@')[0]||'Thành viên').trim();
+  const isOwner=roles.includes('founder');
+  const loginUser=document.getElementById('loginUser');
+  const loginUserName=document.getElementById('loginUserName');
+  const trigger=document.getElementById('loginOpen');
+  if(trigger) trigger.hidden=true;
+  if(loginUser) loginUser.hidden=false;
+  if(loginUserName) loginUserName.textContent=displayName;
+  const greeting=document.getElementById('userGreetingName');
+  if(greeting) greeting.textContent=displayName;
+  updateSidebarForUser({isOwner});
+  try { localStorage.setItem('genzedu-user-profile',JSON.stringify({displayName,email:user.email})); } catch(e) {}
+  if (isOwner) showMessage('Đã đăng nhập bằng Supabase Auth. Quyền Founder đã được xác nhận từ cơ sở dữ liệu.');
+}
+async function refreshSession() {
+  const {data,error}=await supabase.auth.getSession();
+  if(error) { showMessage('Không thể kiểm tra phiên đăng nhập: '+error.message,true); return; }
+  await applySession(data.session);
+}
+form?.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  const email=document.getElementById('loginEmail').value.trim();
+  const password=document.getElementById('loginPassword').value;
+  if(!email || !password) return;
+  if(submit) { submit.disabled=true; submit.textContent='Đang xác thực…'; }
+  showMessage('Đang kết nối Supabase Auth…');
+  try {
+    const {data,error}=await supabase.auth.signInWithPassword({email,password});
+    if(error) throw error;
+    await applySession(data.session);
+    modal?.classList.remove('show');
+    form.reset();
+    showMessage('Đăng nhập thành công. Chào mừng bạn đến với GenZ Edu!');
+  } catch(error) {
+    showMessage('Đăng nhập chưa thành công: '+(error?.message||'Lỗi không xác định'),true);
+  } finally {
+    if(submit) { submit.disabled=false; submit.textContent='Đăng nhập'; }
+  }
+}, true);
+logout?.addEventListener('click', async (event) => {
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  const {error}=await supabase.auth.signOut();
+  if(error) { showMessage('Không thể đăng xuất: '+error.message,true); return; }
+  setSignedOut();
+  showMessage('Bạn đã đăng xuất khỏi GenZ Edu.');
+}, true);
+supabase.auth.onAuthStateChange((event, session) => {
+  if(event==='SIGNED_OUT') { setSignedOut(); return; }
+  if(session) Promise.resolve().then(()=>applySession(session));
+});
+refreshSession();
+</script>
+
 </body></html>
