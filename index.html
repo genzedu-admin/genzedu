@@ -276,12 +276,11 @@ footer{margin-top:auto;padding:17px 0 7px;border-top:1px solid var(--line);displ
 .community-feed-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:15px 0 11px;padding-bottom:10px;border-bottom:1px solid #e3edf6}
 .community-feed-head h3{margin:0;color:#245b91;font:800 17px 'Mali',sans-serif}
 .community-feed-head p{margin:3px 0 0;color:#899caf;font-size:11px}
-.community-feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:start}
-.community-feed>.community-empty{grid-column:1/-1}
-.community-post{min-width:0;margin:0!important;border:1px solid #e0eaf4!important;border-radius:14px!important;box-shadow:0 5px 18px #234c7608}
-.community-composer{margin:0 0 16px!important}
-.community-editor{min-height:170px}
-@media(max-width:850px){.community-feed{grid-template-columns:1fr}}
+.community-feed{display:flex;flex-direction:column;gap:14px;width:100%;align-items:stretch}
+.community-feed>.community-empty{width:100%}
+.community-post{display:block;width:100%;min-width:0;margin:0!important;border:1px solid #e0eaf4!important;border-radius:14px!important;box-shadow:0 5px 18px #234c7608}
+.community-composer{display:block;width:100%;margin:0 0 16px!important}
+.community-editor{min-height:190px}
 @media(max-width:600px){.community-page{padding:18px 14px 25px}.community-head{align-items:flex-start}.community-head-note{display:none}.community-head h2{font-size:22px}.community-compose-trigger{margin:10px 0 13px}}
 /* Blog GenZ: bố cục tạp chí rộng, nhiều lớp nội dung */
 .blog-page{max-width:1500px;padding:20px 30px 30px}
