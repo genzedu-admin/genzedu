@@ -675,7 +675,28 @@ function showAppPage(page){
  if(page==="students"&&!isOwner){page="overview";notify("Quản lý học sinh chỉ dành cho Thầy Hiếu GenZ.");}
  if(page==="kingdom"&&!isOwner){page="overview";notify("Vương quốc văn học trong khu vực này chỉ dành cho Thầy Hiếu GenZ.");}
  if(page==="library"&&!isOwner){page="overview";notify("Thư viện cá nhân chỉ dành cho Thầy Hiếu GenZ.");}
- const contentArea=document.querySelector(".content");if(contentArea)contentArea.classList.toggle("community-active",page==="community");
+ const contentArea=document.querySelector(".content");
+ if(contentArea){
+  contentArea.classList.toggle("community-active",page==="community");
+  if(page==="community"){
+   contentArea.style.setProperty("max-width","none","important");
+   contentArea.style.setProperty("width","100%","important");
+   contentArea.style.setProperty("margin","0","important");
+   contentArea.style.setProperty("padding","0 0 18px","important");
+  }else{
+   ["max-width","width","margin","padding"].forEach(k=>contentArea.style.removeProperty(k));
+  }
+ }
+ const communityPage=document.getElementById("communityPage");
+ if(communityPage&&page==="community"){
+  communityPage.style.setProperty("display","block","important");
+  communityPage.style.setProperty("width","100%","important");
+  communityPage.style.setProperty("max-width","none","important");
+  communityPage.style.setProperty("margin","0","important");
+  communityPage.style.setProperty("padding","0 26px 24px","important");
+ }else if(communityPage){
+  ["display","width","max-width","margin","padding"].forEach(k=>communityPage.style.removeProperty(k));
+ }
  const pages={overview:"overviewPage",admin:"adminCenter",owner:"ownerPage",tools:"teachingToolsPage",results:"learningResultsPage",students:"studentManagementPage",kingdom:"literatureKingdomPage",library:"personalLibraryPage",classes:"myClassroomPage",community:"communityPage",blog:"blogPage"};
  Object.entries(pages).forEach(([key,id])=>{
   const el=document.getElementById(id);
