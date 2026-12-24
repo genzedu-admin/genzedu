@@ -8698,25 +8698,31 @@ d(e, n);
             V.initAuthSync(),
             window.__GENZEDU_EMBEDDED = true,
             window.addEventListener("message", async event => {
-                if (event.source !== window.parent || event.data?.type !== "GENZEDU_ROSTER") return;
-                const payload = event.data.payload || {};
-                if (!Array.isArray(payload.students)) return;
-                const names = payload.students.map(student => String(student.name || "").trim()).filter(Boolean);
-                if (!names.length) return;
-                await V.setRosterFromText(names.join("\n"));
-                const rosterLabel = document.getElementById("roster-total-lbl");
-                if (rosterLabel) rosterLabel.textContent = String(names.length);
-                const input = document.getElementById("roster-input");
-                if (input) input.value = names.join("\n");
-                if (input?.parentElement) input.parentElement.style.display = "none";
-                const saveRow = document.getElementById("btn-save-roster")?.parentElement;
-                if (saveRow) saveRow.style.display = "none";
-                const contextLabel = document.getElementById("genzedu-context-label");
-                if (contextLabel) contextLabel.textContent = "Lớp " + (payload.className || "") + (payload.academicYear ? " · " + payload.academicYear : "");
-                const countLabel = document.getElementById("lobby-count-text");
-                if (countLabel) countLabel.textContent = names.length + "/" + names.length;
-                window.parent.postMessage({type:"GENZEDU_ROSTER_READY", payload:{count:names.length,className:payload.className || ""}}, "*");
-            }),
+                if (event.source !== window.parent) return;
+                if (event.data?.type === "GENZEDU_ROSTER") {
+                    const payload = event.data.payload || {};
+                    if (!Array.isArray(payload.students)) return;
+                    const names = payload.students.map(student => String(student.name || "").trim()).filter(Boolean);
+                    if (!names.length) return;
+                    await V.setRosterFromText(names.join("\n"));
+                    const rosterLabel = document.getElementById("roster-total-lbl");
+                    if (rosterLabel) rosterLabel.textContent = String(names.length);
+                    const input = document.getElementById("roster-input");
+                    if (input) input.value = names.join("\n");
+                    if (input?.parentElement) input.parentElement.style.display = "none";
+                    const saveRow = document.getElementById("btn-save-roster")?.parentElement;
+                    if (saveRow) saveRow.style.display = "none";
+                    const contextLabel = document.getElementById("genzedu-context-label");
+                    if (contextLabel) contextLabel.textContent = "Lớp " + (payload.className || "") + (payload.academicYear ? " · " + payload.academicYear : "");
+                    const countLabel = document.getElementById("lobby-count-text");
+                    if (countLabel) countLabel.textContent = names.length + "/" + names.length;
+                    window.parent.postMessage({type:"GENZEDU_ROSTER_READY", payload:{count:names.length,className:payload.className || ""}}, "*");
+                }
+                if (event.data?.type === "GENZEDU_OPEN_GAME") {
+                    const gameId = String(event.data.payload?.gameId || "");
+                    if (dB.some(game => game.id === gameId)) Rm(gameId);
+                }
+            }),,
             requestAnimationFrame(qm);
         </script>
         <style rel="stylesheet" crossorigin>
