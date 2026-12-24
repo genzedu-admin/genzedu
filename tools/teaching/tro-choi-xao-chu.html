@@ -42,3 +42,6 @@ $('tip').onclick=()=>{if(!cur)return;const a=Array.from(cur.normalize('NFC')).fi
  $('hint').textContent='Gợi ý: '+cur.split(' ').map(w=>Array.from(w).map((c,i)=>i<Math.ceil(tipN/Math.max(1,cur.split(' ').length))?c:'_').join(' ')).join('   ')+' ('+a.length+' chữ cái)'};
 $('show').onclick=()=>{if(!cur)return;draw(cur,true);$('ans').textContent=cur;$('hint').textContent=''};
 $('words').addEventListener('input',()=>{pool=[];nextWord.k=''});
+
+</script>
+</body></html>
