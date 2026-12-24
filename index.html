@@ -363,6 +363,10 @@ footer{margin-top:auto;padding:17px 0 7px;border-top:1px solid var(--line);displ
 .content.community-active #communityPage .community-composer{width:100%;max-width:none}
 @media(max-width:700px){.content.community-active{padding:8px 14px 16px}.content.community-active #communityPage .community-head{margin-bottom:10px}}
 </style>
+
+<style id="blog-publishing-styles">
+.blog-page{width:100%;max-width:none;padding:22px 30px 38px}.blog-topline{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:20px}.blog-topline h2{margin:4px 0 6px;color:#174477;font-size:30px}.blog-topline p{margin:0;color:#7188a1;font-size:13px}.blog-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;background:#f2f8ff;border:1px solid #dceafa;border-radius:15px;margin:18px 0}.blog-actions b{display:block;color:#245b91;font-size:15px}.blog-actions small{display:block;color:#8297ad;font-size:11px;margin-top:4px}.blog-actions button,#blogPublish{border:0;border-radius:10px;background:#347fc8;color:#fff;padding:12px 19px;font:800 13px 'Mali',sans-serif;cursor:pointer}.blog-compose-card{background:#fff;border:1px solid #dce8f4;border-radius:16px;padding:20px;margin:0 0 20px;box-shadow:0 8px 26px #234c7609}.blog-compose-card form{display:grid;gap:12px}.blog-compose-card input,.blog-compose-card select{width:100%;border:1px solid #dce8f4;border-radius:10px;padding:12px;font:13px 'Mali',sans-serif;color:#30445d;background:#fff}.blog-editor-toolbar{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border:1px solid #e2ebf5;border-radius:10px;background:#f8fbff}.blog-editor-toolbar button{border:1px solid #e0eaf4;background:#fff;color:#315f8c;border-radius:7px;padding:7px 11px;cursor:pointer;font:12px 'Mali',sans-serif}.blog-editor{min-height:230px;border:1px solid #dce8f4;border-radius:10px;padding:15px;outline:none;line-height:1.8;color:#334b65;font:14px 'Mali',sans-serif}.blog-editor:empty:before{content:attr(data-placeholder);color:#a0afbf}.blog-editor img,.blog-post-body img{max-width:100%;height:auto;border-radius:10px}.blog-compose-footer{display:flex;justify-content:space-between;align-items:center;gap:12px}.blog-compose-footer small{color:#8498ad;font-size:11px}.blog-compose-footer>div{display:flex;gap:8px}.blog-compose-footer button{border:0;border-radius:9px;padding:10px 15px;cursor:pointer;font:700 12px 'Mali',sans-serif}.blog-cancel{background:#edf3f9;color:#56718c}.blog-compose-status{font-size:12px;color:#347fc8;min-height:16px}.blog-category-nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}.blog-category-nav button{border:1px solid #dce8f4;background:#fff;color:#58728d;border-radius:30px;padding:8px 14px;font:700 11px 'Mali',sans-serif;cursor:pointer}.blog-category-nav button.blog-category-active{background:#eaf4ff;border-color:#b8d6f4;color:#2368a8}.blog-feed-heading{display:flex;align-items:center;justify-content:space-between;margin:14px 0}.blog-feed-heading h3{margin:4px 0;color:#234d78;font-size:20px}.blog-feed-heading button{border:0;background:#edf5fd;color:#347fc8;border-radius:8px;padding:9px 13px;cursor:pointer}.blog-feed{display:flex;flex-direction:column;gap:14px}.blog-post-card{background:#fff;border:1px solid #e0eaf4;border-radius:15px;padding:22px 24px;box-shadow:0 5px 18px #234c7607}.blog-post-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:#8a9caf;font-size:11px}.blog-post-category{background:#edf6ff;color:#347fc8;border-radius:20px;padding:5px 10px;font-weight:800}.blog-post-card h3{margin:12px 0 10px;color:#214d79;font-size:21px}.blog-post-body{color:#40566e;font-size:14px;line-height:1.9;overflow-wrap:anywhere}.blog-post-body blockquote{border-left:3px solid #83b7e8;margin:12px 0;padding:7px 14px;background:#f5f9fe;color:#59728d}.blog-post-pending{display:inline-block;margin-top:12px;padding:6px 10px;border-radius:8px;background:#fff5df;color:#94651b;font-size:11px;font-weight:800}.blog-post-actions{display:flex;gap:8px;margin-top:14px}.blog-post-actions button{border:0;border-radius:8px;padding:8px 12px;background:#edf5fd;color:#347fc8;font:700 11px 'Mali',sans-serif;cursor:pointer}.blog-post-actions button.approve{background:#e8f7ef;color:#238451}.blog-empty{padding:34px;text-align:center;border:1px dashed #d6e4f1;border-radius:14px;color:#8ba0b5;background:#fbfdff}.blog-post-card[hidden]{display:none!important}@media(max-width:700px){.blog-page{padding:16px}.blog-actions,.blog-compose-footer{align-items:flex-start;flex-direction:column}.blog-post-card{padding:17px}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -640,14 +644,25 @@ footer{margin-top:auto;padding:17px 0 7px;border-top:1px solid var(--line);displ
  <div id="communityFeed" class="community-feed"><div class="community-empty">Đang tải bài viết…</div></div>
 </section>
 <section class="app-page blog-page" id="blogPage" hidden>
- <div class="blog-topline"><div><span class="eyebrow">GENZ EDU · EDITORIAL</span><h2>Blog GenZ</h2><p>Không gian đọc, khám phá và lan tỏa những ý tưởng có giá trị.</p></div><div class="blog-topline-mark">G<span>Z</span></div></div>
- <nav class="blog-category-nav" aria-label="Chuyên mục Blog GenZ"><span class="blog-category-active">Tất cả</span><span>Tri thức</span><span>Giáo dục</span><span>Sáng tạo</span><span>Cảm hứng</span></nav>
- <div class="blog-editorial-grid">
-  <section class="blog-feature-placeholder"><div class="blog-feature-art"><span>GENZ EDU · BLOG</span><b>Ý TƯỞNG<br>KHƠI NGUỒN<br>TRI THỨC</b><small>READ · THINK · CREATE</small></div><div class="blog-feature-copy"><span class="blog-kicker">BÀI VIẾT NỔI BẬT</span><h3>Góc nội dung nổi bật đang được chuẩn bị</h3><p>Những bài viết chuyên đề, góc nhìn giáo dục và câu chuyện truyền cảm hứng sẽ được giới thiệu tại đây.</p><span class="blog-coming">Chờ bài viết đầu tiên</span></div></section>
-  <aside class="blog-side-panel"><div class="blog-side-heading"><span class="blog-kicker">KHÁM PHÁ</span><strong>Điều bạn quan tâm</strong></div><div class="blog-topic-row"><span class="blog-topic-icon">✦</span><div><b>Tri thức</b><small>Kiến thức và khám phá mới</small></div><span>→</span></div><div class="blog-topic-row"><span class="blog-topic-icon">⌂</span><div><b>Giáo dục</b><small>Học tập và phương pháp</small></div><span>→</span></div><div class="blog-topic-row"><span class="blog-topic-icon">✎</span><div><b>Sáng tạo</b><small>Ý tưởng và cách làm mới</small></div><span>→</span></div><div class="blog-topic-row"><span class="blog-topic-icon">♡</span><div><b>Cảm hứng</b><small>Câu chuyện tích cực</small></div><span>→</span></div></aside>
- </div>
- <div class="blog-lower-heading"><div><span class="blog-kicker">THE GENZ JOURNAL</span><h3>Những góc nhìn đáng đọc</h3><p>Khu vực dành cho các bài viết mới và chuyên đề chọn lọc.</p></div><span class="blog-count">ĐANG CẬP NHẬT</span></div>
- <div class="blog-reading-grid"><div class="blog-reading-placeholder"><div class="blog-reading-symbol">01</div><div><b>Bài viết tri thức</b><p>Nội dung mới sẽ xuất hiện tại đây khi được biên tập và đăng tải.</p></div></div><div class="blog-reading-placeholder"><div class="blog-reading-symbol">02</div><div><b>Góc nhìn giáo dục</b><p>Những chia sẻ chuyên sâu về dạy học và hành trình học tập.</p></div></div><div class="blog-reading-placeholder"><div class="blog-reading-symbol">03</div><div><b>Không gian sáng tạo</b><p>Ý tưởng, trải nghiệm và câu chuyện truyền cảm hứng.</p></div></div></div>
+ <div class="blog-topline"><div><span class="eyebrow">GENZ EDU · BLOG</span><h2>Blog GenZ</h2><p>Nơi mỗi người có thể kể câu chuyện, chia sẻ điều mình yêu và lan tỏa những ý tưởng đẹp.</p></div><div class="blog-topline-mark">G<span>Z</span></div></div>
+ <div class="blog-actions"><div><b>Góc viết của GenZ</b><small>Bài viết sẽ được quản trị viên kiểm duyệt trước khi xuất hiện công khai.</small></div><button type="button" id="blogOpenComposer">＋ Viết bài mới</button></div>
+ <section class="blog-compose-card" id="blogComposer" hidden>
+  <form id="blogPostForm">
+   <input id="blogPostTitle" maxlength="180" placeholder="Tiêu đề bài viết" required>
+   <select id="blogPostCategory" required><option value="Tản văn">Tản văn</option><option value="Chia sẻ">Chia sẻ</option><option value="Cuốn sách tôi yêu">Cuốn sách tôi yêu</option><option value="Tri thức">Tri thức</option><option value="Giáo dục">Giáo dục</option><option value="Sáng tạo">Sáng tạo</option><option value="Cảm hứng">Cảm hứng</option><option value="Khác">Khác</option></select>
+   <div class="blog-editor-toolbar" role="toolbar" aria-label="Định dạng bài viết">
+    <button type="button" data-blog-command="bold" title="In đậm"><b>B</b></button><button type="button" data-blog-command="italic" title="In nghiêng"><i>I</i></button><button type="button" data-blog-command="underline" title="Gạch chân"><u>U</u></button>
+    <button type="button" data-blog-command="insertUnorderedList" title="Danh sách">☷</button><button type="button" data-blog-command="formatBlock" data-blog-value="blockquote" title="Trích dẫn">❝</button>
+    <button type="button" id="blogInsertLink" title="Chèn liên kết">↗ Liên kết</button><button type="button" id="blogInsertImage" title="Chèn ảnh bằng đường dẫn">▧ Hình ảnh</button>
+   </div>
+   <div id="blogPostBody" class="blog-editor" contenteditable="true" data-placeholder="Hãy bắt đầu viết câu chuyện của bạn..." role="textbox" aria-multiline="true"></div>
+   <div class="blog-compose-footer"><small>Ảnh chèn bằng đường dẫn HTTPS trực tiếp. Nội dung cần được duyệt trước khi đăng.</small><div><button type="button" class="blog-cancel" id="blogCancelComposer">Hủy</button><button type="submit" id="blogPublish">Gửi kiểm duyệt</button></div></div>
+   <div id="blogComposeStatus" class="blog-compose-status" aria-live="polite"></div>
+  </form>
+ </section>
+ <nav class="blog-category-nav" id="blogCategoryNav" aria-label="Lọc thể loại bài viết"><button type="button" class="blog-category-active" data-blog-filter="Tất cả">Tất cả</button><button type="button" data-blog-filter="Tản văn">Tản văn</button><button type="button" data-blog-filter="Chia sẻ">Chia sẻ</button><button type="button" data-blog-filter="Cuốn sách tôi yêu">Cuốn sách tôi yêu</button><button type="button" data-blog-filter="Tri thức">Tri thức</button><button type="button" data-blog-filter="Giáo dục">Giáo dục</button><button type="button" data-blog-filter="Sáng tạo">Sáng tạo</button><button type="button" data-blog-filter="Cảm hứng">Cảm hứng</button></nav>
+ <div class="blog-feed-heading"><div><span class="blog-kicker">THE GENZ JOURNAL</span><h3>Bài viết từ cộng đồng GenZ Edu</h3></div><button type="button" id="blogReload">↻ Làm mới</button></div>
+ <div id="blogFeed" class="blog-feed"><div class="blog-empty">Đang tải bài viết…</div></div>
 </section>
 <footer><div class="footer-brand"><div class="footer-credit" id="footerCredit">Dự án dạy học số được thiết kế bởi <strong>#thayHieuGenZ</strong> | 2025</div><div class="footer-version" id="footerVersion">Phiên bản 1.0.0</div></div></footer>
 </main></div>
@@ -718,7 +733,7 @@ document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{
  else if(href==="#home"){e.preventDefault();showAppPage("overview");history.replaceState(null,"","#home");}
  else if(href==="#classes"){e.preventDefault();showAppPage("classes");history.replaceState(null,"","#classes");window.loadMyClassroom?.();}
  else if(href==="#community"){e.preventDefault();showAppPage("community");history.replaceState(null,"","#community");window.loadCommunity?.();}
-  else if(href==="#blog"){e.preventDefault();showAppPage("blog");history.replaceState(null,"","#blog");}
+  else if(href==="#blog"){e.preventDefault();showAppPage("blog");history.replaceState(null,"","#blog");window.loadBlog?.();}
  else {showAppPage("overview");}
  closeMenu();
 }));
@@ -1120,6 +1135,81 @@ document.getElementById('communityFeed').addEventListener('submit',async e=>{
 window.loadCommunity=loadCommunity;
 function watchCommunity(){if(communityChannel)return;communityChannel=supabase.channel('genzedu-community-feed').on('postgres_changes',{event:'*',schema:'public',table:'genzedu_community_posts'},()=>loadCommunity()).subscribe();}
 function unwatchCommunity(){if(communityChannel){supabase.removeChannel(communityChannel);communityChannel=null;}}
+
+let blogRows=[],blogFilter='Tất cả';
+function blogStatus(message,bad=false){const el=document.getElementById('blogComposeStatus');if(el){el.textContent=message||'';el.style.color=bad?'#b42318':'#347fc8';}}
+function renderBlog(){
+ const feed=document.getElementById('blogFeed');if(!feed)return;
+ const rows=blogRows.filter(p=>blogFilter==='Tất cả'||p.category===blogFilter);
+ if(!rows.length){feed.innerHTML='<div class="blog-empty">'+(blogFilter==='Tất cả'?'Chưa có bài viết nào được duyệt. Hãy là người đầu tiên chia sẻ nhé!':'Chưa có bài viết trong thể loại này.')+'</div>';return;}
+ feed.innerHTML=rows.map(p=>{
+  const pending=p.moderation_status==='pending';
+  const own=p.author_id===window.genzeduCurrentUserId;
+  return '<article class="blog-post-card"><div class="blog-post-meta"><span class="blog-post-category">'+communityEsc(p.category)+'</span><span>'+communityEsc(p.author_name||'Thành viên GenZ Edu')+'</span><span>'+communityDate(p.created_at)+'</span></div><h3>'+communityEsc(p.title)+'</h3><div class="blog-post-body">'+communitySafeHtml(p.body)+'</div>'+(pending?'<div class="blog-post-pending">Đang chờ quản trị viên kiểm duyệt</div>':'')+((window.genzeduCurrentIsAdmin===true&&pending)?'<div class="blog-post-actions"><button class="approve" type="button" data-blog-approve="'+communityEsc(p.id)+'">✓ Duyệt bài</button><button type="button" data-blog-reject="'+communityEsc(p.id)+'">Từ chối</button></div>':'')+((window.genzeduCurrentIsAdmin===true||own)?'<div class="blog-post-actions"><button type="button" data-blog-delete="'+communityEsc(p.id)+'">Xóa bài</button></div>':'')+'</article>';
+ }).join('');
+}
+async function loadBlog(){
+ const feed=document.getElementById('blogFeed');if(!feed)return;
+ feed.innerHTML='<div class="blog-empty">Đang tải bài viết…</div>';
+ let query=supabase.from('genzedu_blog_posts').select('id,author_id,author_name,title,body,category,created_at,moderation_status').order('created_at',{ascending:false}).limit(100);
+ const {data,error}=await query;
+ if(error){feed.innerHTML='<div class="blog-empty">Chưa thể tải Blog GenZ. Có thể cơ sở dữ liệu chưa được khởi tạo. '+communityEsc(error.message)+'</div>';return;}
+ blogRows=data||[];renderBlog();
+}
+document.getElementById('blogOpenComposer').addEventListener('click',()=>{
+ if(!window.genzeduCurrentUserId){notify('Đăng nhập để viết bài Blog GenZ.');return;}
+ document.getElementById('blogComposer').hidden=false;document.getElementById('blogPostTitle').focus();
+});
+document.getElementById('blogCancelComposer').addEventListener('click',()=>{
+ document.getElementById('blogPostForm').reset();document.getElementById('blogPostBody').innerHTML='';document.getElementById('blogComposer').hidden=true;blogStatus('');
+});
+document.querySelector('.blog-editor-toolbar').addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault();});
+document.querySelector('.blog-editor-toolbar').addEventListener('click',e=>{
+ const btn=e.target.closest('[data-blog-command]');if(!btn)return;
+ const editor=document.getElementById('blogPostBody');editor.focus();
+ if(btn.dataset.blogCommand==='formatBlock')document.execCommand('formatBlock',false,'blockquote');
+ else document.execCommand(btn.dataset.blogCommand,false,null);
+});
+document.getElementById('blogInsertLink').addEventListener('click',()=>{
+ const editor=document.getElementById('blogPostBody');editor.focus();const url=prompt('Nhập đường dẫn liên kết (https://…)');if(!url)return;
+ if(!/^https?:\/\//i.test(url)){notify('Liên kết phải bắt đầu bằng https:// hoặc http://');return;}
+ const sel=window.getSelection(),label=sel?.toString()||url;document.execCommand('insertHTML',false,'<a href="'+communityEsc(url)+'" target="_blank" rel="noopener noreferrer">'+communityEsc(label)+'</a>');
+});
+document.getElementById('blogInsertImage').addEventListener('click',()=>{
+ const editor=document.getElementById('blogPostBody');editor.focus();const url=prompt('Dán đường dẫn ảnh HTTPS trực tiếp.');if(!url)return;
+ if(!/^https:\/\//i.test(url)){notify('Đường dẫn hình ảnh phải bắt đầu bằng https://');return;}
+ document.execCommand('insertHTML',false,'<p><img src="'+communityEsc(url)+'" alt="Hình ảnh bài viết"></p>');
+});
+document.getElementById('blogPostForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!window.genzeduCurrentUserId){blogStatus('Hãy đăng nhập để gửi bài.',true);return;}
+ const title=document.getElementById('blogPostTitle').value.trim(),editor=document.getElementById('blogPostBody'),body=communitySafeHtml(editor.innerHTML);
+ if(!editor.innerText.trim()&&!/<img\b/i.test(body)){blogStatus('Hãy nhập nội dung bài viết.',true);return;}
+ const btn=document.getElementById('blogPublish');btn.disabled=true;
+ const {error}=await supabase.from('genzedu_blog_posts').insert({author_id:window.genzeduCurrentUserId,author_name:window.genzeduCurrentDisplayName||'Thành viên GenZ Edu',title,body,category:document.getElementById('blogPostCategory').value,moderation_status:'pending'});
+ btn.disabled=false;if(error){blogStatus('Không gửi được bài: '+error.message,true);return;}
+ e.target.reset();editor.innerHTML='';document.getElementById('blogComposer').hidden=true;blogStatus('Bài viết đã gửi và đang chờ quản trị viên kiểm duyệt.');await loadBlog();
+});
+document.getElementById('blogCategoryNav').addEventListener('click',e=>{
+ const btn=e.target.closest('[data-blog-filter]');if(!btn)return;blogFilter=btn.dataset.blogFilter;
+ document.querySelectorAll('#blogCategoryNav button').forEach(x=>x.classList.toggle('blog-category-active',x===btn));renderBlog();
+});
+document.getElementById('blogReload').addEventListener('click',loadBlog);
+document.getElementById('blogFeed').addEventListener('click',async e=>{
+ const approve=e.target.closest('[data-blog-approve]'),reject=e.target.closest('[data-blog-reject]'),del=e.target.closest('[data-blog-delete]');
+ if(approve||reject){
+  if(window.genzeduCurrentIsAdmin!==true)return;
+  const id=(approve||reject).dataset.blogApprove||(reject&&reject.dataset.blogReject);
+  const status=approve?'approved':'rejected';
+  const {error}=await supabase.from('genzedu_blog_posts').update({moderation_status:status,moderated_by:window.genzeduCurrentUserId,moderated_at:new Date().toISOString()}).eq('id',id);
+  if(error){notify('Không cập nhật được bài viết: '+error.message);return;}await loadBlog();return;
+ }
+ if(del){
+  if(!confirm('Bạn có chắc muốn xóa bài viết này?'))return;
+  const {error}=await supabase.from('genzedu_blog_posts').delete().eq('id',del.dataset.blogDelete);
+  if(error){notify('Không xóa được bài viết: '+error.message);return;}await loadBlog();
+ }
+});
+window.loadBlog=loadBlog;
 
 async function applySession(session){
  if(!session?.user){setSignedOut();return;}
