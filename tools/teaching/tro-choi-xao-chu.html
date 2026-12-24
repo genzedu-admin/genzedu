@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trò chơi xáo chữ | GenZ Edu</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Times New Roman',Tinos,'Noto Serif',serif;background:linear-gradient(180deg,#f2f9ff,#dfeffb);color:#183654;min-height:100vh;padding:18px}
+.w{max-width:900px;margin:0 auto}h1{margin:0 0 4px;font-size:1.6rem;color:#194a7a}.sub{color:#5b7a99;margin:0 0 16px}
+.card{background:#fff;border:1px solid #c9dff2;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 4px 16px rgba(46,116,181,.08)}
+textarea{width:100%;min-height:90px;border:1px solid #c9dff2;border-radius:10px;padding:10px;font:inherit;font-size:1rem;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+button{font:inherit;font-weight:700;border:1px solid #9cc3e6;background:#fff;color:#194a7a;border-radius:10px;padding:9px 16px;cursor:pointer}
+button.p{background:#2e74b5;border-color:#194a7a;color:#fff}button:active{transform:scale(.97)}
+.stage{min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+.tiles{display:flex;flex-wrap:wrap;gap:8px 8px;justify-content:center}.gap{width:22px}
+.t{min-width:clamp(34px,7vw,56px);height:clamp(42px,9vw,64px);display:grid;place-items:center;font-size:clamp(1.3rem,4.4vw,2.2rem);font-weight:800;text-transform:uppercase;background:linear-gradient(145deg,#fff,#e6f3fd);border:2px solid #2e74b5;border-radius:10px;color:#194a7a;box-shadow:0 4px 0 #9cc3e6;padding:0 6px}
+.t.ok{background:linear-gradient(145deg,#e8f7ee,#c6ecd5);border-color:#2e9e5b;color:#1b6b3d;box-shadow:0 4px 0 #8fd0aa}
+.hint{color:#9c6b14;font-weight:700;min-height:1.4em}.ans{font-size:1.6rem;font-weight:800;color:#1b6b3d;min-height:1.6em}
+.mu{color:#5b7a99;font-size:.9rem}
+</style></head><body><div class="w">
+<h1>🔤 Trò chơi xáo chữ</h1><p class="sub">Các chữ cái bị xáo trộn. Hãy sắp xếp lại thành từ hoặc cụm từ đúng!</p>
+<div class="card"><b>Danh sách từ / cụm từ</b> <span class="mu">(mỗi từ cách nhau dấu phẩy hoặc xuống dòng)</span>
+<textarea id="words">Thạch Sanh, Sọ Dừa, Sơn Tinh Thủy Tinh, Thánh Gióng, Cây tre trăm đốt, Con Rồng cháu Tiên</textarea></div>
+<div class="card stage"><div id="tiles" class="tiles"><span class="mu">Bấm “Từ mới” để bắt đầu</span></div><div id="hint" class="hint"></div><div id="ans" class="ans"></div>
+<div class="row" style="justify-content:center"><button class="p" id="next">Từ mới</button><button id="again">Xáo lại</button><button id="tip">Gợi ý</button><button id="show">Đáp án</button></div>
+<div class="mu" id="left"></div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let pool=[],cur=null,tipN=0;
+const list=()=>$('words').value.split(/[,\n;]+/).map(s=>s.trim().replace(/\s+/g,' ')).filter(Boolean);
+function shuffleText(w){const ch=Array.from(w.normalize('NFC')),idx=[];ch.forEach((c,i)=>{if(c!==' ')idx.push(i)});
+ const letters=idx.map(i=>ch[i]);if(new Set(letters).size<2)return ch.join('');
+ let out,tries=0;do{const a=letters.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}out=ch.slice();idx.forEach((p,k)=>out[p]=a[k]);tries++}while(out.join('')===ch.join('')&&tries<30);return out.join('')}
+function draw(s,ok){$('tiles').innerHTML=Array.from(s).map(c=>c===' '?'<span class="gap"></span>':'<span class="t'+(ok?' ok':'')+'">'+c.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>').join('')}
+function upd(){$('left').textContent=cur?('Còn '+pool.length+' từ chưa ra'):''}
+function nextWord(){const l=list();if(!l.length){$('tiles').innerHTML='<span class="mu">Hãy nhập ít nhất một từ</span>';return}
+ const key=l.join('|');if(nextWord.k!==key){nextWord.k=key;pool=[]}
+ if(!pool.length)pool=l.slice();const i=Math.floor(Math.random()*pool.length);cur=pool.splice(i,1)[0];tipN=0;
+ $('ans').textContent='';$('hint').textContent='';draw(shuffleText(cur),false);upd()}
+$('next').onclick=nextWord;
+$('again').onclick=()=>{if(!cur)return nextWord();$('ans').textContent='';draw(shuffleText(cur),false)};
+$('tip').onclick=()=>{if(!cur)return;const a=Array.from(cur.normalize('NFC')).filter(c=>c!==' ');tipN=Math.min(a.length,tipN+1);
+ $('hint').textContent='Gợi ý: '+cur.split(' ').map(w=>Array.from(w).map((c,i)=>i<Math.ceil(tipN/Math.max(1,cur.split(' ').length))?c:'_').join(' ')).join('   ')+' ('+a.length+' chữ cái)'};
+$('show').onclick=()=>{if(!cur)return;draw(cur,true);$('ans').textContent=cur;$('hint').textContent=''};
+$('words').addEventListener('input',()=>{pool=[];nextWord.k=''});
