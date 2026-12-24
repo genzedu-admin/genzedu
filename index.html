@@ -74,11 +74,24 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
 @media(max-width:600px){.teaching-tools-head{display:block}.tools-back{margin-bottom:14px}.tools-select-grid,.teaching-game-grid,.teaching-student-list{grid-template-columns:1fr}.tools-roster,.teaching-games{padding:14px}.tools-roster-foot{flex-direction:column}.tools-section-title{align-items:flex-start}}
 </style>
 <style>
-.teaching-games>.tools-catalog-label,.teaching-games>.teaching-game-grid,.teaching-games>.tools-section-title{display:none!important}
-.teaching-games{margin-top:18px}
-#teachingGameWorkspace{padding:0!important;border:0!important;background:transparent!important;overflow:hidden}
-#classroomArenaFrame{display:block;width:100%;height:min(88vh,1050px);min-height:760px;border:1px solid #d9e8f8;border-radius:20px;background:transparent;box-shadow:0 10px 32px rgba(35,83,130,.08)}
-@media(max-width:700px){#classroomArenaFrame{height:82vh;min-height:650px;border-radius:12px}}
+.teaching-tools-page{max-width:1500px}
+.teaching-class-picker{margin-top:18px}
+.teaching-class-label{display:grid;gap:8px;max-width:520px;color:#526d89;font-size:13px;font-weight:900}
+.teaching-class-label select{width:100%;border:1px solid #dce7f2;border-radius:11px;padding:13px 14px;background:#fff;color:#245b91;font:700 14px "Mali",sans-serif;outline:none}
+.teaching-class-label select:focus{border-color:#6da5d8;box-shadow:0 0 0 3px #347fc81a}
+.teaching-game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.teaching-game-card{min-height:145px;display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:17px;border:1px solid #dce9f6;border-radius:15px;background:linear-gradient(145deg,#fff,#f5faff);text-align:left;cursor:pointer;transition:.18s}
+.teaching-game-card:hover{transform:translateY(-3px);border-color:#8dbce5;box-shadow:0 10px 24px #245b9012;background:#eff7ff}
+.teaching-game-card>span{font-size:27px}
+.teaching-game-card strong{color:#245b91;font-size:14px}
+.teaching-game-card small{color:#8799ad;font-size:11px;line-height:1.6}
+.teaching-game-workspace{margin-top:18px}
+.teaching-game-workspace[hidden],.teaching-games[hidden]{display:none!important}
+.teaching-game-workspace-head{display:flex;align-items:center;gap:15px;margin-bottom:12px}
+.teaching-game-workspace-head strong{color:#245b91;font-size:16px}
+#classroomArenaFrame{display:block;width:100%;height:min(86vh,1000px);min-height:680px;border:1px solid #d9e8f8;border-radius:18px;background:#fff;box-shadow:0 10px 32px rgba(35,83,130,.08)}
+@media(max-width:850px){.teaching-game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.teaching-game-grid{grid-template-columns:1fr}.teaching-game-workspace-head{align-items:flex-start;flex-direction:column}#classroomArenaFrame{height:78vh;min-height:590px;border-radius:12px}}
 </style></head>
 <body>
 <div class="app">
@@ -155,52 +168,31 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
 <section class="app-page teaching-tools-page" id="teachingToolsPage" hidden>
  <div class="teaching-tools-head">
   <button type="button" class="tools-back" id="backToOwner">← Thầy Hiếu GenZ</button>
-  <div><span class="tools-eyebrow">TEACHING STUDIO</span><h2>Công cụ dạy học</h2><p>Một không gian để tổ chức hoạt động, trò chơi và tương tác cùng học sinh.</p></div>
+  <div><span class="tools-eyebrow">TEACHING STUDIO</span><h2>Công cụ dạy học</h2><p>Mỗi trò chơi là một công cụ độc lập, dùng trực tiếp danh sách lớp trong GenZ Edu.</p></div>
  </div>
- <section class="tools-roster">
-  <div class="tools-section-title"><div><h3>1. Chọn lớp và học sinh</h3><p>Chọn lớp trước để tải đúng danh sách học sinh đã có trong GenZ Edu.</p></div><button type="button" id="reloadTeachingClasses">↻ Làm mới</button></div>
-  <div class="tools-select-grid">
-   <label>Năm học<select id="teachingYearSelect"><option value="">Đang tải năm học…</option></select></label>
-   <label>Lớp học<select id="teachingClassSelect" disabled><option value="">Chọn năm học trước</option></select></label>
-  </div>
-  <div class="tools-student-area">
-   <div class="tools-student-head"><strong>Danh sách học sinh</strong><div><button type="button" id="selectAllTeachingStudents" disabled>Chọn tất cả</button><button type="button" id="clearTeachingStudents" disabled>Bỏ chọn</button></div></div>
-   <div id="teachingStudentNote" class="tools-note">Vui lòng chọn năm học và lớp để xem danh sách học sinh.</div>
-   <div id="teachingStudentList" class="teaching-student-list"></div>
-  </div>
-  <div class="tools-roster-foot"><span id="teachingSelectedCount">Đã chọn 0 học sinh</span><small>Nếu không chọn riêng, trò chơi sẽ sử dụng toàn bộ học sinh trong lớp.</small></div>
+ <section class="tools-roster teaching-class-picker">
+  <div class="tools-section-title"><div><h3>Lớp học</h3><p>Chọn một lớp; hệ thống tự tải toàn bộ học sinh đã được duyệt.</p></div><button type="button" id="reloadTeachingClasses">↻ Làm mới</button></div>
+  <label class="teaching-class-label">Chọn lớp<select id="teachingClassSelect" disabled><option value="">Đang tải danh sách lớp…</option></select></label>
+  <div id="teachingStudentNote" class="tools-note">Đang tải danh sách lớp…</div>
  </section>
- <section class="teaching-games">
-  <div class="tools-section-title"><div><h3>2. Kho công cụ và trò chơi</h3><p>Chọn một hoạt động để bắt đầu tổ chức ngay trên lớp.</p></div></div>
-  <div class="tools-catalog-label">14 trò chơi gọi tên</div>
+ <section class="teaching-games" id="teachingGamesSection">
+  <div class="tools-section-title"><div><h3>Các công cụ dạy học</h3><p>Chọn trò chơi để mở màn hình sử dụng riêng.</p></div></div>
   <div class="teaching-game-grid">
-   <button class="teaching-game-card" type="button" data-game="ufo"><span>🛸</span><strong>UFO bắt bạn</strong><small>Đĩa bay xuất hiện và chọn người may mắn.</small></button>
-   <button class="teaching-game-card" type="button" data-game="wheel"><span>🎡</span><strong>Vòng quay</strong><small>Vòng quay hồi hộp tìm ra người được gọi.</small></button>
-   <button class="teaching-game-card" type="button" data-game="eggs"><span>🥚</span><strong>Đập trứng</strong><small>Chọn quả trứng bí ẩn để mở tên.</small></button>
-   <button class="teaching-game-card" type="button" data-game="balloon"><span>🎈</span><strong>Khí cầu</strong><small>Các khinh khí cầu đua lên bầu trời.</small></button>
-   <button class="teaching-game-card" type="button" data-game="snail"><span>🐌</span><strong>Ốc sên</strong><small>Cuộc đua chậm mà đầy bất ngờ.</small></button>
-   <button class="teaching-game-card" type="button" data-game="marbles"><span>🔮</span><strong>Đua bi</strong><small>Những viên bi tranh tài về đích.</small></button>
-   <button class="teaching-game-card" type="button" data-game="claw"><span>🕹️</span><strong>Gắp thú</strong><small>Máy gắp thú chọn ra người chơi.</small></button>
-   <button class="teaching-game-card" type="button" data-game="bottle"><span>🍾</span><strong>Xoay chai</strong><small>Chiếc chai xoay và dừng ở một bạn.</small></button>
-   <button class="teaching-game-card" type="button" data-game="cards"><span>🃏</span><strong>Lật thẻ bài</strong><small>Xáo bài và lật một lá bí mật.</small></button>
-   <button class="teaching-game-card" type="button" data-game="motorbike"><span>🏍️</span><strong>Đua xe máy</strong><small>Đường đua tốc độ của cả lớp.</small></button>
-   <button class="teaching-game-card" type="button" data-game="flyingcar"><span>🚗</span><strong>Đua xe bay</strong><small>Những chiếc xe bay tranh tài trên không.</small></button>
-   <button class="teaching-game-card" type="button" data-game="dragon"><span>🐉</span><strong>Rồng rắn lên mây</strong><small>Cả đội kết thành rồng rắn vui nhộn.</small></button>
-   <button class="teaching-game-card" type="button" data-game="fishing"><span>🎣</span><strong>Câu cá</strong><small>Thả câu và xem ai cắn câu.</small></button>
-   <button class="teaching-game-card" type="button" data-game="witch"><span>🧙</span><strong>Phù thủy</strong><small>Phép thuật chọn ra nhân vật may mắn.</small></button>
+   <button class="teaching-game-card" type="button" data-arena-game="marble"><span>🔮</span><strong>Đường đua bi</strong><small>Cuộc đua vật lý 2D đầy bất ngờ.</small></button>
+   <button class="teaching-game-card" type="button" data-arena-game="royale"><span>🎯</span><strong>Bo cuối định mệnh</strong><small>Thử thách sinh tồn và chiến thuật.</small></button>
+   <button class="teaching-game-card" type="button" data-arena-game="gacha"><span>✨</span><strong>Mở gói thẻ huyền thoại</strong><small>Mở thẻ và khám phá các manh mối.</small></button>
+   <button class="teaching-game-card" type="button" data-arena-game="squid"><span>🚦</span><strong>Đèn xanh đèn đỏ</strong><small>Trò chơi phản xạ và quan sát.</small></button>
+   <button class="teaching-game-card" type="button" data-arena-game="among"><span>🚀</span><strong>Họp khẩn phi hành đoàn</strong><small>Thảo luận, suy luận và bỏ phiếu.</small></button>
+   <button class="teaching-game-card" type="button" data-arena-game="cyber"><span>📡</span><strong>Vệ tinh truy lùng</strong><small>Truy tìm mục tiêu qua màn hình radar.</small></button>
+   <button class="teaching-game-card" type="button" data-arena-game="bomb"><span>💣</span><strong>Chuyền bom phút 89</strong><small>Thử thách tốc độ và sự tập trung.</small></button>
+   <button class="teaching-game-card" type="button" data-arena-game="claw"><span>🎁</span><strong>Máy gắp túi mù</strong><small>Gắp vật phẩm bằng cơ chế vật lý.</small></button>
+   <button class="teaching-game-card" type="button" data-arena-game="wheel"><span>🎡</span><strong>Vòng quay chiếc nón kỳ diệu</strong><small>Quay và chọn người tham gia.</small></button>
+   <button class="teaching-game-card" type="button" data-arena-game="duck"><span>🦆</span><strong>Đại chiến đua vịt</strong><small>Cuộc đua vượt chướng ngại vật.</small></button>
   </div>
-  <div class="tools-catalog-label">6 công cụ cho lớp học</div>
-  <div class="teaching-game-grid teaching-tool-grid">
-   <button class="teaching-game-card" type="button" data-tool="teams"><span>👥</span><strong>Chia nhóm</strong><small>Chia đều thành các nhóm ngẫu nhiên.</small></button>
-   <button class="teaching-game-card" type="button" data-tool="seating"><span>🪑</span><strong>Sơ đồ chỗ ngồi</strong><small>Xếp chỗ ngồi và đổi vị trí nhanh.</small></button>
-   <button class="teaching-game-card" type="button" data-tool="multi"><span>🙋</span><strong>Gọi nhiều bạn</strong><small>Bốc 2–6 bạn cùng lúc.</small></button>
-   <button class="teaching-game-card" type="button" data-tool="question"><span>❓</span><strong>Bốc câu hỏi</strong><small>Chọn câu hỏi và một học sinh trả lời.</small></button>
-   <button class="teaching-game-card" type="button" data-tool="quiz"><span>📝</span><strong>Trắc nghiệm A–D</strong><small>Tạo câu hỏi nhanh có đáp án.</small></button>
-   <button class="teaching-game-card" type="button" data-tool="timer"><span>⏱️</span><strong>Đồng hồ</strong><small>Đếm ngược thời gian hoạt động.</small></button>
-  </div>
-  <div class="game-workspace" id="teachingGameWorkspace">
-   <iframe id="classroomArenaFrame" title="Classroom Arena – Bộ trò chơi dạy học nguyên bản" src="tools/classroom-arena-loader.html" allow="fullscreen; autoplay"></iframe>
-  </div>
+ </section>
+ <section class="teaching-game-workspace" id="teachingGameWorkspace" hidden>
+  <div class="teaching-game-workspace-head"><button type="button" class="tools-back" id="backToTeachingGames">← Danh sách công cụ</button><strong id="activeTeachingGameTitle">Trò chơi</strong></div>
+  <iframe id="classroomArenaFrame" title="Trò chơi dạy học GenZ Edu" src="tools/classroom-arena-loader.html" allow="fullscreen; autoplay"></iframe>
  </section>
 </section>
 <footer><div class="footer-brand"><div class="footer-credit" id="footerCredit">Dự án dạy học số được thiết kế bởi <strong>#thayHieuGenZ</strong> | 2025</div><div class="footer-version" id="footerVersion">Phiên bản 1.0.0</div></div></footer>
@@ -556,157 +548,78 @@ async function loadGenZEduClasses(){
  if(error){if(list)list.textContent='Không tải được danh sách lớp: '+error.message;return;}
  genzEduClasses=data||[];renderAcademicYears();renderManagedClasses();renderClassOptions();
 }
-let teachingRoster=[],teachingClassChoice=null,teachingAvailableClasses=[];
+let teachingRoster=[],teachingClassChoice=null,teachingFrameReady=false,teachingRosterSynced=false,pendingTeachingGame=null;
+const teachingGameNames={marble:'Đường đua bi',royale:'Bo cuối định mệnh',gacha:'Mở gói thẻ huyền thoại',squid:'Đèn xanh đèn đỏ',among:'Họp khẩn phi hành đoàn',cyber:'Vệ tinh truy lùng',bomb:'Chuyền bom phút 89',claw:'Máy gắp túi mù',wheel:'Vòng quay chiếc nón kỳ diệu',duck:'Đại chiến đua vịt'};
 window.loadTeachingTools=async function(){
- const year=document.getElementById('teachingYearSelect'),cls=document.getElementById('teachingClassSelect');
- year.disabled=true;year.replaceChildren(new Option('Đang tải…',''));
- cls.disabled=true;cls.replaceChildren(new Option('Chọn năm học trước',''));
- document.getElementById('teachingStudentList').replaceChildren();
- document.getElementById('teachingStudentNote').textContent='Đang tải danh sách lớp…';
+ const select=document.getElementById('teachingClassSelect'),note=document.getElementById('teachingStudentNote');
+ select.disabled=true;select.replaceChildren(new Option('Đang tải danh sách lớp…',''));
+ note.textContent='Đang tải danh sách lớp…';
  const {data,error}=await supabase.from('genzedu_classes').select('class_name,academic_year').order('academic_year',{ascending:false}).order('class_name',{ascending:true});
- if(error){document.getElementById('teachingStudentNote').textContent='Không tải được danh sách lớp: '+error.message;return;}
- teachingAvailableClasses=data||[];const years=[...new Set(teachingAvailableClasses.map(x=>x.academic_year).filter(Boolean))].sort().reverse();
- year.replaceChildren(new Option('— Chọn năm học —',''));years.forEach(y=>year.add(new Option(y,y)));year.disabled=false;
- cls.replaceChildren(new Option('— Chọn lớp —',''));cls.disabled=true;
- document.getElementById('teachingStudentNote').textContent='Hãy chọn năm học, sau đó chọn lớp để tải danh sách học sinh.';
- teachingRoster=[];teachingClassChoice=null;updateTeachingSelection();
+ if(error){select.replaceChildren(new Option('Không tải được danh sách lớp',''));note.textContent='Không thể tải danh sách lớp: '+error.message;return;}
+ const classes=data||[];select.replaceChildren(new Option('— Chọn lớp học —',''));
+ classes.forEach(item=>select.add(new Option(item.class_name+' · '+item.academic_year,JSON.stringify([item.academic_year,item.class_name]))));
+ select.disabled=!classes.length;
+ note.textContent=classes.length?'Chọn lớp để bắt đầu. Danh sách học sinh sẽ được lấy tự động.':'Chưa có lớp học trong hệ thống.';
+ teachingRoster=[];teachingClassChoice=null;teachingRosterSynced=false;
 };
-function updateTeachingSelection(){
- const checked=[...document.querySelectorAll('#teachingStudentList input[type="checkbox"]:checked')];
- document.getElementById('teachingSelectedCount').textContent='Đã chọn '+checked.length+' học sinh';
- const enabled=teachingRoster.length>0;
- document.getElementById('selectAllTeachingStudents').disabled=!enabled;
- document.getElementById('clearTeachingStudents').disabled=!enabled||checked.length===0;
- syncClassroomArenaRoster();
-}
 async function loadTeachingStudents(){
- const year=document.getElementById('teachingYearSelect').value,cls=document.getElementById('teachingClassSelect').value;
- if(!year||!cls)return;
- teachingClassChoice={year,className:cls};const note=document.getElementById('teachingStudentNote'),list=document.getElementById('teachingStudentList');
- note.textContent='Đang tải học sinh lớp '+cls+'…';list.replaceChildren();teachingRoster=[];
- updateTeachingSelection();
+ const select=document.getElementById('teachingClassSelect'),note=document.getElementById('teachingStudentNote');
+ if(!select.value){teachingClassChoice=null;teachingRoster=[];note.textContent='Chọn lớp để bắt đầu.';return;}
+ let choice;try{choice=JSON.parse(select.value);}catch(_){return;}
+ const [year,cls]=choice;teachingClassChoice={year,className:cls};teachingRoster=[];teachingRosterSynced=false;
+ note.textContent='Đang tải danh sách học sinh lớp '+cls+'…';
  const {data,error}=await supabase.from('profiles').select('id,display_name,full_name,genz_id,class_name,academic_year').eq('account_type','learner').eq('approval_status','approved').eq('class_name',cls).eq('academic_year',year).order('display_name',{ascending:true}).limit(500);
- if(error){note.textContent='Không thể tải danh sách học sinh: '+error.message;return;}
+ if(error){note.textContent='Không thể tải học sinh: '+error.message;return;}
  teachingRoster=(data||[]).map(x=>({id:x.id,name:(x.display_name||x.full_name||'Chưa có tên').trim(),genzId:x.genz_id||''}));
  if(!teachingRoster.length){note.textContent='Lớp '+cls+' chưa có học sinh được phê duyệt trong năm học '+year+'.';return;}
- note.textContent='Đã tải '+teachingRoster.length+' học sinh từ danh sách lớp.';
- teachingRoster.forEach(student=>{
-  const label=document.createElement('label');label.className='teaching-student-option';
-  const input=document.createElement('input');input.type='checkbox';input.value=student.id;input.addEventListener('change',updateTeachingSelection);
-  const name=document.createElement('span');name.textContent=student.name;
-  label.append(input,name);list.append(label);
- });
- updateTeachingSelection();
-}
-function activeTeachingStudents(){
- const ids=[...document.querySelectorAll('#teachingStudentList input[type="checkbox"]:checked')].map(x=>x.value);
- return ids.length?teachingRoster.filter(x=>ids.includes(x.id)):teachingRoster.slice();
+ note.textContent='Đã sẵn sàng '+teachingRoster.length+' học sinh của lớp '+cls+'.';
+ syncClassroomArenaRoster();
 }
 function syncClassroomArenaRoster(){
  const frame=document.getElementById('classroomArenaFrame');
- if(!frame||!teachingClassChoice||!teachingRoster.length)return;
- frame.contentWindow?.postMessage({type:'GENZEDU_ROSTER',payload:{
-  className:teachingClassChoice.className,academicYear:teachingClassChoice.year,
-  students:activeTeachingStudents().map(x=>({id:x.id,name:x.name,genzId:x.genzId}))
- }},'*');
+ if(!frame||!teachingFrameReady||!teachingClassChoice||!teachingRoster.length)return;
+ teachingRosterSynced=false;
+ frame.contentWindow?.postMessage({type:'GENZEDU_ROSTER',payload:{className:teachingClassChoice.className,academicYear:teachingClassChoice.year,students:teachingRoster.map(x=>({id:x.id,name:x.name,genzId:x.genzId}))}},'*');
+}
+function launchTeachingGame(game){
+ if(!teachingClassChoice||!teachingRoster.length){notify('Thầy hãy chọn lớp có học sinh trước.');return;}
+ pendingTeachingGame=game;
+ document.getElementById('teachingGamesSection').hidden=true;
+ document.getElementById('teachingGameWorkspace').hidden=false;
+ document.getElementById('activeTeachingGameTitle').textContent=teachingGameNames[game]||'Trò chơi';
+ if(teachingRosterSynced)sendTeachingGame();
+ else syncClassroomArenaRoster();
+}
+function sendTeachingGame(){
+ const frame=document.getElementById('classroomArenaFrame');
+ if(!frame||!pendingTeachingGame||!teachingRosterSynced)return;
+ frame.contentWindow?.postMessage({type:'GENZEDU_OPEN_GAME',payload:{gameId:pendingTeachingGame}},'*');
+ pendingTeachingGame=null;
 }
 window.addEventListener('message',event=>{
- if(event.source!==document.getElementById('classroomArenaFrame')?.contentWindow)return;
- if(event.data?.type==='GENZEDU_ARENA_READY')syncClassroomArenaRoster();
+ const frame=document.getElementById('classroomArenaFrame');
+ if(event.source!==frame?.contentWindow)return;
+ if(event.data?.type==='GENZEDU_ARENA_READY'){teachingFrameReady=true;syncClassroomArenaRoster();}
  if(event.data?.type==='GENZEDU_ROSTER_READY'){
+  teachingRosterSynced=true;
   const note=document.getElementById('teachingStudentNote');
-  if(note)note.textContent='Đã đồng bộ '+event.data.payload.count+' học sinh vào bộ trò chơi nguyên bản.';
+  if(note)note.textContent='Đã kết nối '+event.data.payload.count+' học sinh của lớp '+(teachingClassChoice?.className||'')+'.';
+  sendTeachingGame();
  }
 });
-function shuffleTeaching(items){
- const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;
-}
-function showGameMessage(messageText){
- const result=document.createElement('div');result.className='game-result';result.textContent=messageText;return result;
-}
-function openTeachingGame(game){
- document.querySelectorAll('.teaching-game-card').forEach(x=>x.classList.toggle('active',x.dataset.game===game));
- const area=document.getElementById('teachingGameWorkspace');area.replaceChildren();
- const names=activeTeachingStudents();
- const titles={picker:'🎯 Bốc thăm học sinh',teams:'👥 Chia nhóm ngẫu nhiên',wheel:'🎡 Vòng quay may mắn',pairs:'🤝 Ghép cặp học tập',hotseat:'⚡ Ghế nóng',order:'🔀 Thứ tự trình bày',ufo:'🛸 UFO bắt bạn',eggs:'🥚 Đập trứng',balloon:'🎈 Đua khí cầu',snail:'🐌 Đua ốc sên',marbles:'🔮 Đua bi',claw:'🕹️ Máy gắp thú',bottle:'🍾 Xoay chai',cards:'🃏 Lật thẻ bài',motorbike:'🏍️ Đua xe máy',flyingcar:'🚗 Đua xe bay',dragon:'🐉 Rồng rắn lên mây',fishing:'🎣 Câu cá',witch:'🧙 Phù thủy'};
- const title=document.createElement('h3');title.className='game-title';title.textContent=titles[game];area.append(title);
- if(!teachingClassChoice){area.append(showGameMessage('Thầy hãy chọn năm học và lớp trước khi bắt đầu trò chơi.'));return;}
- if(!names.length){area.append(showGameMessage('Lớp này chưa có học sinh phù hợp. Hãy kiểm tra danh sách học sinh hoặc chọn lớp khác.'));return;}
- const controls=document.createElement('div');controls.className='game-actions';area.append(controls);
- const result=document.createElement('div');result.className='game-result';result.hidden=true;area.append(result);
- const button=document.createElement('button');button.type='button';button.className='game-primary';controls.append(button);
- const countLabel=document.createElement('label'),countInput=document.createElement('input');countInput.type='number';countInput.min='1';countInput.max=String(names.length);countInput.value='1';countLabel.append('Số lượng: ',countInput);
- if(game==='picker'){
-  controls.append(countLabel);button.textContent='Bốc thăm ngay';
-  button.addEventListener('click',()=>{const n=Math.max(1,Math.min(names.length,Number(countInput.value)||1));const chosen=shuffleTeaching(names).slice(0,n);result.hidden=false;result.replaceChildren();const strong=document.createElement('strong');strong.textContent=n===1?'🎉 '+chosen[0].name:'🎉 Kết quả bốc thăm';result.append(strong);if(n>1){const ul=document.createElement('ol');chosen.forEach(x=>{const li=document.createElement('li');li.textContent=x.name;ul.append(li);});result.append(ul);}});
- }else if(game==='wheel'){
-  button.textContent='Quay vòng quay';result.classList.add('game-wheel-result');
-  button.addEventListener('click',()=>{const winner=names[Math.floor(Math.random()*names.length)];result.hidden=false;result.replaceChildren();const small=document.createElement('div');small.textContent='✨ Người được chọn là';const strong=document.createElement('div');strong.className='winner';strong.textContent=winner.name;result.append(small,strong);});
- }else if(game==='teams'){
-  countInput.max=String(names.length);countInput.value=String(Math.min(4,names.length));countLabel.firstChild.textContent='Số nhóm: ';controls.append(countLabel);button.textContent='Chia nhóm';
-  button.addEventListener('click',()=>{const n=Math.max(1,Math.min(names.length,Number(countInput.value)||1)),shuffled=shuffleTeaching(names),groups=Array.from({length:n},()=>[]);shuffled.forEach((x,i)=>groups[i%n].push(x));result.hidden=false;result.replaceChildren();groups.forEach((g,i)=>{const strong=document.createElement('strong');strong.textContent='Nhóm '+(i+1);const ul=document.createElement('ul');g.forEach(x=>{const li=document.createElement('li');li.textContent=x.name;ul.append(li);});result.append(strong,ul);});});
- }else if(game==='pairs'){
-  button.textContent='Ghép cặp';button.addEventListener('click',()=>{const shuffled=shuffleTeaching(names);result.hidden=false;result.replaceChildren();for(let i=0;i<shuffled.length;i+=2){const p=document.createElement('p');p.textContent=shuffled[i].name+(shuffled[i+1]?'  ↔  '+shuffled[i+1].name:'  ·  Chờ ghép cặp');result.append(p);}});
- }else if(game==='hotseat'){
-  button.textContent='Chọn người vào ghế nóng';button.addEventListener('click',()=>{const winner=names[Math.floor(Math.random()*names.length)],prompts=['Hãy nêu một ý kiến của em về bài học hôm nay.','Hãy đặt một câu hỏi thú vị cho cả lớp.','Hãy tóm tắt kiến thức vừa học trong 30 giây.','Hãy chia sẻ một điều em còn băn khoăn.','Hãy liên hệ bài học với một tình huống trong cuộc sống.'];result.hidden=false;result.replaceChildren();const strong=document.createElement('strong');strong.textContent='⚡ '+winner.name;const p=document.createElement('p');p.textContent=prompts[Math.floor(Math.random()*prompts.length)];result.append(strong,p);});
- }else if(game==='order'){
-  button.textContent='Tạo thứ tự';button.addEventListener('click',()=>{const shuffled=shuffleTeaching(names);result.hidden=false;result.replaceChildren();const ol=document.createElement('ol');shuffled.forEach(x=>{const li=document.createElement('li');li.textContent=x.name;ol.append(li);});result.append(ol);});
- }else{
-  const labels={ufo:'BẮT ĐẦU UFO',eggs:'CHỌN QUẢ TRỨNG',balloon:'THẢ KHÍ CẦU',snail:'BẮT ĐẦU CUỘC ĐUA',marbles:'THẢ BI',claw:'GẮP THÚ',bottle:'XOAY CHAI',cards:'LẬT THẺ',motorbike:'XUẤT PHÁT',flyingcar:'CẤT CÁNH',dragon:'RỒNG RẮN LÊN MÂY',fishing:'THẢ CÂU',witch:'NIỆM PHÉP'};
-  const icons={ufo:'🛸',eggs:'🥚',balloon:'🎈',snail:'🐌',marbles:'🔮',claw:'🕹️',bottle:'🍾',cards:'🃏',motorbike:'🏍️',flyingcar:'🚗',dragon:'🐉',fishing:'🎣',witch:'✨'};
-  button.textContent=labels[game]||'BẮT ĐẦU';
-  button.addEventListener('click',()=>{
-   button.disabled=true;button.textContent='ĐANG DIỄN RA…';
-   const card=document.querySelector('.teaching-game-card[data-game="'+game+'"]');card?.classList.add('game-running');
-   result.hidden=false;result.className='game-result game-wheel-result';result.replaceChildren();
-   const suspense=document.createElement('div');suspense.style.cssText='font-size:42px;min-height:60px';suspense.textContent=icons[game]||'✨';
-   const caption=document.createElement('p');caption.textContent='Cả lớp cùng chờ xem ai sẽ được chọn…';result.append(suspense,caption);
-   const winner=names[Math.floor(Math.random()*names.length)];
-   setTimeout(()=>{
-    card?.classList.remove('game-running');button.disabled=false;button.textContent=labels[game]||'BẮT ĐẦU';
-    result.replaceChildren();const small=document.createElement('div');small.textContent='🎉 Người may mắn được gọi tên là';
-    const strong=document.createElement('div');strong.className='winner';strong.textContent=winner.name;result.append(small,strong);
-   },1700);
-  });
- }
-}
-document.getElementById('teachingYearSelect').addEventListener('change',e=>{
- const cls=document.getElementById('teachingClassSelect');cls.replaceChildren(new Option('— Chọn lớp —',''));
- const {value:year}=e.target;
- const options=teachingAvailableClasses.filter(x=>x.academic_year===year);
- options.forEach(x=>cls.add(new Option(x.class_name,x.class_name)));
- cls.disabled=!year||!options.length;
- teachingClassChoice=null;teachingRoster=[];document.getElementById('teachingStudentList').replaceChildren();
- document.getElementById('teachingStudentNote').textContent=year?(options.length?'Chọn lớp để tải danh sách học sinh.':'Năm học này chưa có lớp.'):'Vui lòng chọn năm học.';
- updateTeachingSelection();
+document.getElementById('teachingClassSelect').addEventListener('change',async()=>{
+ document.getElementById('teachingGamesSection').hidden=false;
+ document.getElementById('teachingGameWorkspace').hidden=true;
+ pendingTeachingGame=null;
+ await loadTeachingStudents();
 });
-document.getElementById('teachingClassSelect').addEventListener('change',loadTeachingStudents);
 document.getElementById('reloadTeachingClasses').addEventListener('click',window.loadTeachingTools);
-document.getElementById('selectAllTeachingStudents').addEventListener('click',()=>{document.querySelectorAll('#teachingStudentList input[type="checkbox"]').forEach(x=>x.checked=true);updateTeachingSelection();});
-document.getElementById('clearTeachingStudents').addEventListener('click',()=>{document.querySelectorAll('#teachingStudentList input[type="checkbox"]').forEach(x=>x.checked=false);updateTeachingSelection();});
-document.querySelectorAll('.teaching-game-card').forEach(x=>x.addEventListener('click',()=>openTeachingGame(x.dataset.game)));
-
-function openTeachingTool(tool){
- document.querySelectorAll('.teaching-game-card').forEach(x=>x.classList.toggle('active',x.dataset.tool===tool));
- const area=document.getElementById('teachingGameWorkspace');area.replaceChildren();
- const titles={teams:'Chia nhóm',seating:'Sơ đồ chỗ ngồi',multi:'Gọi nhiều bạn',question:'Bốc câu hỏi',quiz:'Trắc nghiệm A–D',timer:'Đồng hồ đếm ngược'};
- const h=document.createElement('h3');h.className='game-title';h.textContent=titles[tool];area.append(h);
- if(!teachingClassChoice){area.append(showGameMessage('Thầy hãy chọn năm học và lớp trước khi sử dụng công cụ.'));return;}
- const names=activeTeachingStudents();if(!names.length){area.append(showGameMessage('Lớp chưa có học sinh.'));return;}
- const controls=document.createElement('div');controls.className='game-actions';area.append(controls);
- const result=document.createElement('div');result.className='game-result';result.hidden=true;area.append(result);
- const btn=document.createElement('button');btn.className='game-primary';btn.type='button';controls.append(btn);
- const number=document.createElement('input');number.type='number';number.min='1';number.max=String(names.length);number.value=tool==='multi'?'3':'4';
- if(tool==='teams'){const label=document.createElement('label');label.append('Số nhóm: ',number);controls.append(label);btn.textContent='Chia nhóm';btn.onclick=()=>{const n=Math.max(1,Math.min(names.length,+number.value||1)),groups=Array.from({length:n},()=>[]);shuffleTeaching(names).forEach((x,i)=>groups[i%n].push(x));result.hidden=false;result.replaceChildren();groups.forEach((g,i)=>{const p=document.createElement('p');p.textContent='Nhóm '+(i+1)+': '+g.map(x=>x.name).join(', ');result.append(p);});};}
- if(tool==='multi'){const label=document.createElement('label');label.append('Số học sinh (2–6): ',number);number.min='2';number.max=String(Math.min(6,names.length));controls.append(label);btn.textContent='Gọi nhiều bạn';btn.onclick=()=>{const n=Math.max(2,Math.min(6,names.length,+number.value||2));result.hidden=false;result.textContent=shuffleTeaching(names).slice(0,n).map(x=>x.name).join(' · ');};}
- if(tool==='seating'){const label=document.createElement('label');label.append('Số dãy bàn: ',number);controls.append(label);btn.textContent='Xếp sơ đồ';btn.onclick=()=>{const n=Math.max(1,Math.min(8,+number.value||4)),shuffled=shuffleTeaching(names);result.hidden=false;result.replaceChildren();for(let i=0;i<n;i++){const p=document.createElement('p');p.textContent='Dãy '+(i+1)+': '+shuffled.filter((x,j)=>j%n===i).map(x=>x.name).join('  |  ');result.append(p);}};}
- if(tool==='question'){const input=document.createElement('textarea');input.placeholder='Nhập mỗi câu hỏi trên một dòng…';input.value='Em hãy nêu nội dung chính của bài học hôm nay.\nHãy chia sẻ một điều em tâm đắc.\nEm có thể liên hệ bài học với thực tế như thế nào?';area.insertBefore(input,controls);btn.textContent='Bốc câu hỏi và gọi tên';btn.onclick=()=>{const qs=input.value.split('\n').map(x=>x.trim()).filter(Boolean);const student=names[Math.floor(Math.random()*names.length)];result.hidden=false;result.textContent=student.name+' — '+(qs[Math.floor(Math.random()*qs.length)]||'Hãy chia sẻ suy nghĩ của em.');};}
- if(tool==='quiz'){const q=document.createElement('input');q.className='game-input';q.placeholder='Nhập câu hỏi trắc nghiệm';q.style.width='100%';const answers=document.createElement('input');answers.className='game-input';answers.placeholder='4 phương án, ngăn cách bằng dấu |';answers.style.width='100%';const correct=document.createElement('select');['A','B','C','D'].forEach(x=>correct.add(new Option('Đáp án đúng: '+x,x)));area.insertBefore(q,controls);area.insertBefore(answers,controls);area.insertBefore(correct,controls);btn.textContent='Chọn học sinh trả lời';btn.onclick=()=>{const student=names[Math.floor(Math.random()*names.length)];result.hidden=false;result.textContent=student.name+' trả lời: '+(q.value||'Câu hỏi chưa nhập')+' | '+(answers.value||'A | B | C | D')+' | Đáp án: '+correct.value;};}
- if(tool==='timer'){number.max='3600';number.value='60';const label=document.createElement('label');label.append('Thời gian (giây): ',number);controls.append(label);btn.textContent='Bắt đầu đếm ngược';btn.onclick=()=>{let left=Math.max(1,Math.min(3600,+number.value||60));result.hidden=false;result.style.fontSize='32px';result.style.textAlign='center';result.textContent=left+' giây';clearInterval(window.genzTeachingTimer);window.genzTeachingTimer=setInterval(()=>{left--;result.textContent=left+' giây';if(left<=0){clearInterval(window.genzTeachingTimer);result.textContent='⏰ HẾT GIỜ!';}},1000);};}
-}
-document.querySelectorAll('.teaching-tool-grid .teaching-game-card').forEach(x=>x.addEventListener('click',()=>openTeachingTool(x.dataset.tool)));
-
-
+document.getElementById('backToTeachingGames').addEventListener('click',()=>{
+ document.getElementById('teachingGameWorkspace').hidden=true;
+ document.getElementById('teachingGamesSection').hidden=false;
+ pendingTeachingGame=null;
+});
+document.querySelectorAll('[data-arena-game]').forEach(card=>card.addEventListener('click',()=>launchTeachingGame(card.dataset.arenaGame)));
 document.getElementById('bulkAcademicYear').addEventListener('change',renderClassOptions);
 document.getElementById('addClassBtn').addEventListener('click',async()=>{
  const input=document.getElementById('newClassName'),yearInput=document.getElementById('newClassYear'),note=document.getElementById('classManagerNote');
