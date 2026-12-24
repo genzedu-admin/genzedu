@@ -319,7 +319,7 @@ document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{
  closeMenu();
 }));
 document.getElementById('openTeachingTools').addEventListener('click',()=>{showAppPage('tools');history.replaceState(null,'','#teaching-tools');window.loadTeachingTools?.();});
-document.getElementById('openLearningResults').addEventListener('click',()=>{if(!window.genzeduCurrentIsOwner){notify('Chỉ Founder mới được nhập và chỉnh sửa điểm.');return;}showAppPage('results');history.replaceState(null,'','#learning-results');loadLearningResults();});
+document.getElementById('openLearningResults').addEventListener('click',()=>{if(!window.genzeduCurrentIsOwner){notify('Chỉ Founder mới được nhập và chỉnh sửa điểm.');return;}showAppPage('results');history.replaceState(null,'','#learning-results');window.loadLearningResults?.();});
 document.getElementById('backFromLearningResults').addEventListener('click',()=>{showAppPage('owner');history.replaceState(null,'','#owner-settings');});
 
 document.getElementById('backToOwner').addEventListener('click',()=>{showAppPage('owner');history.replaceState(null,'','#owner-settings');});
@@ -660,6 +660,7 @@ async function loadLearningResults(){
  document.querySelectorAll('#grSemesterTabs button').forEach(b=>b.onclick=()=>{grSemester=b.dataset.semester;document.querySelectorAll('#grSemesterTabs button').forEach(x=>x.classList.toggle('active',x===b));grRenderTable();});
 
 }
+window.loadLearningResults=loadLearningResults;
 function grRenderClassChoices(classes){
  const cls=document.getElementById('grClassSelect');cls.replaceChildren(new Option('— Chọn lớp —',''));
  classes.filter(x=>x.academic_year===grYear).forEach(x=>cls.add(new Option(x.class_name,x.id)));
