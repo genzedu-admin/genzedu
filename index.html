@@ -765,7 +765,7 @@ function setSignedOut(){
  document.getElementById('loginUser').hidden=true;
  document.getElementById('adminCenter').classList.remove('show');
  document.getElementById('accountStatus').classList.remove('show');
- window.genzeduCurrentIsOwner=false;window.genzeduCurrentIsAdmin=false;notificationUserId=null;notificationCache=[];stopNotificationWatch();noticeCompose.hidden=true;renderNotifications([]);updateSidebarForUser(null);showAppPage('overview');
+ window.genzeduCurrentIsOwner=false;window.genzeduCurrentIsAdmin=false;window.genzeduCurrentUserId=null;window.genzeduCurrentDisplayName='';unwatchCommunity();notificationUserId=null;notificationCache=[];stopNotificationWatch();noticeCompose.hidden=true;renderNotifications([]);updateSidebarForUser(null);showAppPage('overview');
  const g=document.getElementById('userGreetingName');if(g)g.textContent='bạn';
  try{localStorage.removeItem('genzedu-user-profile');}catch(e){}
 }
@@ -864,7 +864,7 @@ function communityDate(v){try{return new Date(v).toLocaleString('vi-VN',{dateSty
 async function loadCommunity(){
  const feed=document.getElementById('communityFeed');if(!feed)return;
  feed.innerHTML='<div class="community-empty">Đang tải bài viết…</div>';
- const {data,error}=await supabase.from('genzedu_community_posts').select('id,author_id,title,body,category,image_url,created_at').order('created_at',{ascending:false}).limit(60);
+ const {data,error}=await supabase.from('genzedu_community_posts').select('id,author_id,author_name,title,body,category,image_url,created_at').order('created_at',{ascending:false}).limit(60);
  if(error){feed.innerHTML='<div class="community-empty">Không tải được bài viết: '+communityEsc(error.message)+'</div>';return;}
  communityRows=data||[];
  const ids=[...new Set(communityRows.map(x=>x.author_id))];
@@ -884,7 +884,7 @@ async function loadCommunity(){
  }
  if(!communityRows.length){feed.innerHTML='<div class="community-empty">Chưa có bài viết nào. Hãy là người đầu tiên chia sẻ điều thú vị nhé!</div>';return;}
  feed.innerHTML=communityRows.map(post=>{
-  const author=communityProfiles[post.author_id],name=author?.display_name||author?.full_name||'Thành viên GenZ Edu';
+  const author=communityProfiles[post.author_id],name=post.author_name||author?.display_name||author?.full_name||'Thành viên GenZ Edu';
   const likes=likesByPost[post.id]||[],comments=commentsByPost[post.id]||[];
   const isMine=post.author_id===window.genzeduCurrentUserId,isAdmin=window.genzeduCurrentIsAdmin===true;
   return '<article class="community-post" data-community-post="'+communityEsc(post.id)+'"><div class="community-post-head"><span class="community-avatar">G</span><div class="community-post-author"><strong>'+communityEsc(name)+'</strong><small>'+communityDate(post.created_at)+'</small></div><span class="community-post-category">'+communityEsc(post.category||'Chia sẻ')+'</span></div>'+
@@ -902,7 +902,7 @@ document.getElementById('communityPostForm').addEventListener('submit',async e=>
  const title=document.getElementById('communityPostTitle').value.trim(),body=document.getElementById('communityPostBody').value.trim(),category=document.getElementById('communityPostCategory').value,imageUrl=document.getElementById('communityPostImage').value.trim();
  if(!body){communityStatus('Nội dung bài viết không được để trống.',true);btn.disabled=false;return;}
  if(imageUrl&&!/^https:\/\//i.test(imageUrl)){communityStatus('Đường dẫn ảnh phải bắt đầu bằng https://',true);btn.disabled=false;return;}
- const {error}=await supabase.from('genzedu_community_posts').insert({author_id:window.genzeduCurrentUserId,title:title||null,body,category,image_url:imageUrl||null});
+ const {error}=await supabase.from('genzedu_community_posts').insert({author_id:window.genzeduCurrentUserId,author_name:window.genzeduCurrentDisplayName||'Thành viên GenZ Edu',title:title||null,body,category,image_url:imageUrl||null});
  btn.disabled=false;if(error){communityStatus('Không đăng được bài: '+error.message,true);return;}
  e.target.reset();communityStatus('Bài viết đã được đăng.');await loadCommunity();
 });
@@ -944,7 +944,7 @@ function unwatchCommunity(){if(communityChannel){supabase.removeChannel(communit
  document.getElementById('loginOpen').hidden=true;document.getElementById('registerOpen').hidden=true;
  document.getElementById('loginUser').hidden=false;document.getElementById('loginUserName').textContent=name;
  document.getElementById('userGreetingName').textContent=name;
- window.genzeduCurrentIsOwner=isOwner;window.genzeduCurrentIsAdmin=isAdmin;window.genzeduCurrentUserId=user.id;notificationUserId=user.id;noticeCompose.hidden=!isAdmin;await loadNotifications();startNotificationWatch();window.updateSidebarForUser({isOwner,isAdmin});if(isAdmin)watchPendingAccounts();else stopWatchingPendingAccounts();
+ window.genzeduCurrentIsOwner=isOwner;window.genzeduCurrentIsAdmin=isAdmin;window.genzeduCurrentUserId=user.id;window.genzeduCurrentDisplayName=name;notificationUserId=user.id;noticeCompose.hidden=!isAdmin;await loadNotifications();startNotificationWatch();window.updateSidebarForUser({isOwner,isAdmin});if(isAdmin)watchPendingAccounts();else stopWatchingPendingAccounts();
  showAccountStatus(profile);
  try{localStorage.setItem('genzedu-user-profile',JSON.stringify({displayName:name,genzId:profile.genz_id}));}catch(e){}
  if(isAdmin){await loadPendingAccounts();await loadGenZEduClasses();}else document.getElementById('adminCenter').classList.remove('show');
