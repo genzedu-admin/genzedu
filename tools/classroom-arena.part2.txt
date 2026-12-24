@@ -6271,8 +6271,9 @@ $$\\text{Fe} + \\text{HCl} \\rightarrow \\text{FeCl}_2 + \\text{H}_2\\uparrow$$`
                                 i = e.uid;
                                 let t = _B(`cls_genzedu_current`, `Lớp đang chọn`);
                                 a.classes = [t],
-                                a.activeClassId = t.id;
-                                )
+                                a.activeClassId = t.id,
+                                B.emit(`classes_changed`, m.getClassesMeta()),
+                                B.emit(`students_changed`, m.getSummary())
                             }
                             return
                         }
