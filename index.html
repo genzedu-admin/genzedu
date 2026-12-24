@@ -411,7 +411,6 @@ document.getElementById('bulkCreateBtn').addEventListener('click',async()=>{
 document.getElementById('logoutBtn').addEventListener('click',async()=>{const {error}=await supabase.auth.signOut();if(error){message(error.message,true);return;}setSignedOut();message('Bạn đã đăng xuất khỏi GenZ Edu.');});
 supabase.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){setSignedOut();return;}if(session)Promise.resolve().then(()=>applySession(session));});
 const {data,error}=await supabase.auth.getSession();if(error)message(error.message,true);else await applySession(data.session);
-if(data.session)await loadGenZEduClasses();
 </script>
 
 </body></html>
