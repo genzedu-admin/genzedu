@@ -73,7 +73,12 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
 @media(max-width:850px){.teaching-game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.teaching-student-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.teaching-tools-head{display:block}.tools-back{margin-bottom:14px}.tools-select-grid,.teaching-game-grid,.teaching-student-list{grid-template-columns:1fr}.tools-roster,.teaching-games{padding:14px}.tools-roster-foot{flex-direction:column}.tools-section-title{align-items:flex-start}}
 </style>
-</head>
+<style>
+.teaching-games>.tools-catalog-label,.teaching-games>.teaching-game-grid{display:none!important}
+#teachingGameWorkspace{padding:0!important;border:0!important;background:transparent!important;overflow:hidden}
+#classroomArenaFrame{display:block;width:100%;height:min(84vh,980px);min-height:700px;border:0;border-radius:18px;background:#0b1220;box-shadow:0 12px 36px rgba(20,40,70,.14)}
+@media(max-width:700px){#classroomArenaFrame{height:82vh;min-height:650px;border-radius:12px}}
+</style></head>
 <body>
 <div class="app">
 <aside class="side">
@@ -193,7 +198,7 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
    <button class="teaching-game-card" type="button" data-tool="timer"><span>⏱️</span><strong>Đồng hồ</strong><small>Đếm ngược thời gian hoạt động.</small></button>
   </div>
   <div class="game-workspace" id="teachingGameWorkspace">
-   <div class="game-empty"><span>✨</span><strong>Chọn một trò chơi để bắt đầu</strong><p>Các trò chơi sẽ sử dụng danh sách học sinh của lớp mà Thầy đã chọn ở phía trên.</p></div>
+   <iframe id="classroomArenaFrame" title="Classroom Arena – Bộ trò chơi dạy học nguyên bản" src="tools/classroom-arena-loader.html" allow="fullscreen; autoplay"></iframe>
   </div>
  </section>
 </section>
@@ -571,6 +576,7 @@ function updateTeachingSelection(){
  const enabled=teachingRoster.length>0;
  document.getElementById('selectAllTeachingStudents').disabled=!enabled;
  document.getElementById('clearTeachingStudents').disabled=!enabled||checked.length===0;
+ syncClassroomArenaRoster();
 }
 async function loadTeachingStudents(){
  const year=document.getElementById('teachingYearSelect').value,cls=document.getElementById('teachingClassSelect').value;
@@ -595,6 +601,22 @@ function activeTeachingStudents(){
  const ids=[...document.querySelectorAll('#teachingStudentList input[type="checkbox"]:checked')].map(x=>x.value);
  return ids.length?teachingRoster.filter(x=>ids.includes(x.id)):teachingRoster.slice();
 }
+function syncClassroomArenaRoster(){
+ const frame=document.getElementById('classroomArenaFrame');
+ if(!frame||!teachingClassChoice||!teachingRoster.length)return;
+ frame.contentWindow?.postMessage({type:'GENZEDU_ROSTER',payload:{
+  className:teachingClassChoice.className,academicYear:teachingClassChoice.year,
+  students:activeTeachingStudents().map(x=>({id:x.id,name:x.name,genzId:x.genzId}))
+ }},'*');
+}
+window.addEventListener('message',event=>{
+ if(event.source!==document.getElementById('classroomArenaFrame')?.contentWindow)return;
+ if(event.data?.type==='GENZEDU_ARENA_READY')syncClassroomArenaRoster();
+ if(event.data?.type==='GENZEDU_ROSTER_READY'){
+  const note=document.getElementById('teachingStudentNote');
+  if(note)note.textContent='Đã đồng bộ '+event.data.payload.count+' học sinh vào bộ trò chơi nguyên bản.';
+ }
+});
 function shuffleTeaching(items){
  const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;
 }
