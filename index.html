@@ -257,12 +257,18 @@ function setSignedOut(){
  const g=document.getElementById('userGreetingName');if(g)g.textContent='bạn';
  try{localStorage.removeItem('genzedu-user-profile');}catch(e){}
 }
+let adminPendingChannel=null,lastPendingCount=null;
+function watchPendingAccounts(){
+ if(adminPendingChannel)return;
+ adminPendingChannel=supabase.channel('genzedu-pending-account-watch').on('postgres_changes',{event:'*',schema:'public',table:'profiles'},()=>{loadPendingAccounts();}).subscribe();
+}
+function stopWatchingPendingAccounts(){if(adminPendingChannel){supabase.removeChannel(adminPendingChannel);adminPendingChannel=null;}lastPendingCount=null;}
 async function loadPendingAccounts(){
  const panel=document.getElementById('adminCenter'), list=document.getElementById('pendingAccounts');
  panel.classList.add('show');list.textContent='Đang tải danh sách…';
  const {data,error,count}=await supabase.from('profiles').select('id,genz_id,display_name,full_name,created_at',{count:'exact'}).eq('approval_status','pending').order('created_at',{ascending:true}).limit(100);
  if(error){list.textContent='Không tải được danh sách: '+error.message;return;}
- const badge=document.getElementById('pendingCountBadge');if(badge){const n=Number(count||0);badge.textContent=n>99?'99+':String(n);badge.hidden=n===0;}
+ const badge=document.getElementById('pendingCountBadge');const n=Number(count||0);if(badge){badge.textContent=n>99?'99+':String(n);badge.hidden=n===0;}if(lastPendingCount!==null&&n!==lastPendingCount){window.notify?.(n?('Có thay đổi: '+n+' tài khoản đang chờ duyệt.'):'Đã cập nhật: không còn tài khoản chờ duyệt.');}lastPendingCount=n;
  list.replaceChildren();
  if(!data?.length){list.textContent='Hiện không có tài khoản nào chờ duyệt.';return;}
  for(const item of data){
@@ -289,7 +295,7 @@ async function applySession(session){
  document.getElementById('loginOpen').hidden=true;document.getElementById('registerOpen').hidden=true;
  document.getElementById('loginUser').hidden=false;document.getElementById('loginUserName').textContent=name;
  document.getElementById('userGreetingName').textContent=name;
- window.genzeduCurrentIsOwner=isOwner;window.genzeduCurrentIsAdmin=isAdmin;updateSidebarForUser({isOwner,isAdmin});
+ window.genzeduCurrentIsOwner=isOwner;window.genzeduCurrentIsAdmin=isAdmin;updateSidebarForUser({isOwner,isAdmin});if(isAdmin)watchPendingAccounts();else stopWatchingPendingAccounts();
  showAccountStatus(profile);
  try{localStorage.setItem('genzedu-user-profile',JSON.stringify({displayName:name,genzId:profile.genz_id}));}catch(e){}
  if(isAdmin)await loadPendingAccounts();else document.getElementById('adminCenter').classList.remove('show');
