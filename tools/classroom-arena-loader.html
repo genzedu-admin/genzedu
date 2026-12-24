@@ -1,0 +1,17 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Classroom Arena – GenZ Edu</title><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b1220}iframe{border:0;width:100%;height:100%;display:block}#status{color:#fff;font:16px system-ui;padding:24px}</style></head><body><div id="status">Đang tải đấu trường trò chơi…</div><script>
+const PARTS=8;
+(async()=>{
+ try{
+  const parts=await Promise.all(Array.from({length:PARTS},(_,i)=>fetch('./classroom-arena.part'+i+'.txt').then(r=>{if(!r.ok)throw Error('Không tải được phần mã nguồn '+(i+1));return r.text()})));
+  const source=parts.join('');
+  const blob=new Blob([source],{type:'text/html;charset=utf-8'});
+  const frame=document.createElement('iframe');frame.allow='fullscreen; autoplay';frame.src=URL.createObjectURL(blob);
+  document.body.replaceChildren(frame);
+  window.addEventListener('message',e=>{
+   if(e.source===window.parent){frame.contentWindow.postMessage(e.data,'*');}
+   else if(e.source===frame.contentWindow){window.parent.postMessage(e.data,'*');}
+  });
+  frame.addEventListener('load',()=>window.parent.postMessage({type:'GENZEDU_ARENA_READY'},'*'));
+ }catch(e){document.getElementById('status').textContent='Không thể tải trò chơi: '+e.message;}
+})();
+</script></body></html>
