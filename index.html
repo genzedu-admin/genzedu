@@ -459,6 +459,8 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
   <div class="my-class-tile"><div class="my-class-icon">☆</div><b>Khóa học đã lựa chọn</b><small id="myClassCourseSummary">Lối tắt đến khóa học yêu thích</small></div>
  </div>
  <section class="my-class-section" id="myClassResultsSection"><h3>Kết quả học tập cá nhân</h3><div id="myClassResults" class="my-class-empty">Đang tải kết quả…</div></section>
+ <section class="my-class-section"><div class="my-class-toolbar"><h3 style="margin:0">Tiến trình học tập</h3><span class="my-class-tag" id="myClassProgressLabel">Đang cập nhật</span></div><div id="myClassProgress" class="my-class-progress"><div class="my-class-empty">Đang tổng hợp tiến trình…</div></div></section>
+ <section class="my-class-section"><div class="my-class-toolbar"><h3 style="margin:0">Thành tích của tôi</h3><span class="my-class-tag" id="myClassAchievementCount">0 huy hiệu</span></div><div id="myClassAchievements" class="my-class-achievements"><div class="my-class-empty">Thành tích sẽ xuất hiện khi bạn có hoạt động học tập.</div></div></section>
  <section class="my-class-section"><div class="my-class-toolbar"><h3 style="margin:0">Bài tập được giao</h3><span class="my-class-tag" id="myClassAssignmentCount">0 bài</span></div><div id="myClassAssignments" class="my-class-list"><div class="my-class-empty">Đang tải bài tập…</div></div></section>
  <section class="my-class-section"><div class="my-class-toolbar"><h3 style="margin:0">Bài kiểm tra</h3><span class="my-class-tag" id="myClassTestCount">0 bài</span></div><div id="myClassTests" class="my-class-list"><div class="my-class-empty">Đang tải bài kiểm tra…</div></div></section>
  <section class="my-class-section"><div class="my-class-toolbar"><h3 style="margin:0">Khóa học đã lựa chọn</h3><span class="my-class-tag" id="myClassCourseCount">0 khóa học</span></div>
@@ -1213,7 +1215,8 @@ async function loadMyClassroom(){
  if(profileError||!profile){myClassStatus('Không tải được hồ sơ: '+(profileError?.message||'Không tìm thấy hồ sơ.'),true);return;}
  document.getElementById('myClassProfile').innerHTML='<strong>'+myClassEsc(profile.class_name||'Chưa xếp lớp')+'</strong><br>Năm học: '+myClassEsc(profile.academic_year||'—')+'<br>'+myClassEsc(profile.display_name||profile.full_name||'Học sinh');
  if(!profile.class_name||!profile.academic_year){
-  ['myClassResults','myClassAssignments','myClassTests'].forEach(id=>document.getElementById(id).innerHTML=myClassEmpty('Hồ sơ của bạn chưa được xếp lớp.'));
+  ['myClassResults','myClassAssignments','myClassTests','myClassProgress','myClassAchievements'].forEach(id=>document.getElementById(id).innerHTML=myClassEmpty('Hồ sơ của bạn chưa được xếp lớp.'));
+  document.getElementById('myClassProgressLabel').textContent='Chưa có dữ liệu';
   await myClassLoadCourses(userId);myClassStatus('Tài khoản chưa có lớp học và năm học.');return;
  }
  const {data:cls,error:classError}=await supabase.from('genzedu_classes').select('id').eq('class_name',profile.class_name).eq('academic_year',profile.academic_year).maybeSingle();
@@ -1229,6 +1232,12 @@ async function loadMyClassroom(){
  else await myClassRenderAssignments(assignments.data||[],userId);
  if(tests.error)document.getElementById('myClassTests').innerHTML=myClassEmpty('Chưa thể tải bài kiểm tra: '+tests.error.message);
  else await myClassRenderTests(tests.data||[],userId);
+ const assignmentIds=(assignments.data||[]).map(x=>x.id),testIds=(tests.data||[]).map(x=>x.id);
+ const [progressSubs,progressAttempts]=await Promise.all([
+  assignmentIds.length?supabase.from('genzedu_assignment_submissions').select('assignment_id,status,grade').eq('student_id',userId).in('assignment_id',assignmentIds):Promise.resolve({data:[],error:null}),
+  testIds.length?supabase.from('genzedu_test_attempts').select('test_id,status,score').eq('student_id',userId).in('test_id',testIds):Promise.resolve({data:[],error:null})
+ ]);
+ myClassRenderProgress(grades.data||[],assignments.data||[],tests.data||[],progressSubs.data||[],progressAttempts.data||[]);
  document.getElementById('myClassAssignmentCount').textContent=(assignments.data||[]).length+' bài';
  document.getElementById('myClassTestCount').textContent=(tests.data||[]).length+' bài';
  document.getElementById('myClassAssignmentSummary').textContent=(assignments.data||[]).length+' bài tập được giao';
