@@ -862,6 +862,7 @@ const communityEsc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt
 function communityStatus(t,bad=false){const e=document.getElementById('communityComposeStatus');if(e){e.textContent=t||'';e.style.color=bad?'#b42318':'';}}
 function communityDate(v){try{return new Date(v).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'});}catch(_){return '';}}
 async function loadCommunity(){
+ watchCommunity();
  const feed=document.getElementById('communityFeed');if(!feed)return;
  feed.innerHTML='<div class="community-empty">Đang tải bài viết…</div>';
  const {data,error}=await supabase.from('genzedu_community_posts').select('id,author_id,author_name,title,body,category,image_url,created_at').order('created_at',{ascending:false}).limit(60);
