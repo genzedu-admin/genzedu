@@ -52,10 +52,10 @@ Deno.serve(async req => {
         const fullName = String(row.full_name || "").trim();
         const className = String(row.class_name || "").trim();
         const academicYear = String(row.academic_year || body.academic_year || "").trim();
-        const email = String(row.email || "").trim().toLowerCase();
-        if (!fullName || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("Cần họ tên và email hợp lệ.");
+        const email = `genz-${crypto.randomUUID()}@accounts.genzedu.vn`;
+        if (!fullName) throw new Error("Cần nhập họ tên.");
         const base = makeBaseId(fullName, className, accountType);
-        const password = randomPassword();
+        const password = "123456";
         const { data, error } = await admin.auth.admin.createUser({
           email, password, email_confirm: true,
           user_metadata: { display_name: fullName, full_name: fullName, class_name: className || null, academic_year: academicYear || null, account_type: accountType, must_change_password: true }
