@@ -38,7 +38,9 @@ Deno.serve(async req => {
     if (roleError || !roles?.some(x => ["founder", "admin"].includes(x.role))) return json({ error: "Bạn không có quyền tạo tài khoản hàng loạt." }, 403);
 
     const body = await req.json();
-    const accountType = body.account_type === "teacher" ? "teacher" : "learner";
+    const accountType = String(body.account_type || "");
+    if (!["learner", "teacher", "admin"].includes(accountType)) return json({ error: "Loại tài khoản không hợp lệ." }, 400);
+    if (accountType === "admin" && !roles.some(x => x.role === "founder")) return json({ error: "Chỉ Founder mới được tạo tài khoản Quản trị viên." }, 403);
     const rows = Array.isArray(body.accounts) ? body.accounts : [];
     if (!rows.length || rows.length > 200) return json({ error: "Mỗi lần nhập từ 1 đến 200 tài khoản." }, 400);
     const created = [], failed = [];
