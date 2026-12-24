@@ -441,12 +441,9 @@ footer{margin-top:auto;padding:17px 0 7px;border-top:1px solid var(--line);displ
  
 </section></div>
 <section class="app-page teaching-tools-page" id="personalLibraryPage" hidden>
- <div class="teaching-tools-head">
-  <button type="button" class="tools-back" id="backFromPersonalLibrary">← Thầy Hiếu GenZ</button>
-  <div><span class="tools-eyebrow">PERSONAL LIBRARY</span><h2>Thư viện cá nhân</h2><p>Quản lý kho tài liệu của Thầy bằng liên kết Google Drive. Tệp vẫn được lưu trên Drive.</p></div>
- </div>
- <section class="tools-roster">
-  <div class="tools-section-title"><div><h3>Đăng tài liệu mới</h3><p>Thêm đường dẫn Drive để lưu tài liệu vào thư viện GenZ Edu.</p></div><span class="sm-status">Chỉ Founder quản lý</span></div>
+ <div class="teaching-tools-head"><div><span class="tools-eyebrow">GENZ EDU · LEARNING LIBRARY</span><h2>Thư viện học liệu</h2><p>Kho tài liệu học tập được chia sẻ bằng liên kết Google Drive. Khách chưa đăng nhập vẫn xem được tài liệu công khai.</p></div></div>
+ <section class="tools-roster" id="libraryUploadSection" hidden>
+  <div class="tools-section-title"><div><h3>Đăng tải học liệu</h3><p>Dành cho giáo viên, quản trị viên và Founder. Tài liệu sẽ hiển thị theo phạm vi chia sẻ đã chọn.</p></div><span class="sm-status">Khu vực đăng tải</span></div>
   <form id="libraryForm" class="library-form">
    <input type="hidden" id="libraryEditId">
    <label>Tên tài liệu *<input class="form-input" id="libraryTitle" maxlength="180" required placeholder="Ví dụ: Phiếu ôn tập cuối học kỳ I"></label>
@@ -456,11 +453,12 @@ footer{margin-top:auto;padding:17px 0 7px;border-top:1px solid var(--line);displ
    <label class="library-wide">Mô tả<textarea class="form-input" id="libraryDescription" rows="3" maxlength="1200" placeholder="Giới thiệu ngắn về nội dung tài liệu"></textarea></label>
    <label class="library-wide">Liên kết Google Drive *<input class="form-input" id="libraryDriveUrl" type="url" required placeholder="https://drive.google.com/..."></label>
    <label class="library-wide">Link ảnh bìa (không bắt buộc)<input class="form-input" id="libraryCoverUrl" type="url" placeholder="https://..."></label>
+   <label>Phạm vi chia sẻ<select class="form-input" id="libraryVisibility"><option value="public">Công khai – ai cũng xem được</option><option value="community">Cộng đồng – thành viên đã đăng nhập</option><option value="private">Riêng tư – chỉ người đăng và quản trị viên</option></select></label>
    <div class="library-actions library-wide"><button class="btn btn-primary" type="submit" id="librarySaveBtn">Đăng lên thư viện</button><button class="btn btn-outline" type="button" id="libraryCancelEdit" hidden>Hủy chỉnh sửa</button><span id="libraryStatus" role="status"></span></div>
   </form>
  </section>
  <section class="tools-roster library-list-section">
-  <div class="tools-section-title"><div><h3>Kho tài liệu</h3><p id="libraryCount">Đang tải thư viện…</p></div><button type="button" class="btn btn-outline" id="libraryReload">↻ Làm mới</button></div>
+  <div class="tools-section-title"><div><h3>Kho học liệu</h3><p id="libraryCount">Đang tải thư viện…</p></div><button type="button" class="btn btn-outline" id="libraryReload">↻ Làm mới</button></div>
   <div class="library-filters"><input class="form-input" id="librarySearch" placeholder="Tìm tên tài liệu, mô tả, môn học…"><select class="form-input" id="libraryCategoryFilter"><option value="">Tất cả danh mục</option></select></div>
   <div id="libraryGrid" class="library-grid"><div class="sm-note">Đang tải tài liệu…</div></div>
  </section>
@@ -717,7 +715,7 @@ function showAppPage(page){
   const el=document.getElementById(id);
   if(el){el.hidden=key!==page;el.classList.toggle("active",key===page);}
  });
- const labels={overview:"Tổng quan",admin:"Trung tâm quản trị",owner:"Thầy Hiếu GenZ",tools:"Công cụ dạy học",results:"Kết quả học tập",students:"Quản lý học sinh",kingdom:"Vương quốc văn học",library:"Thư viện cá nhân",classes:"Lớp học của tôi",community:"Cộng đồng",blog:"Blog GenZ"};
+ const labels={overview:"Tổng quan",admin:"Trung tâm quản trị",owner:"Thầy Hiếu GenZ",tools:"Công cụ dạy học",results:"Kết quả học tập",students:"Quản lý học sinh",kingdom:"Vương quốc văn học",library:"Thư viện học liệu",classes:"Lớp học của tôi",community:"Cộng đồng",blog:"Blog GenZ"};
  const crumb=document.querySelector(".crumb b");if(crumb)crumb.textContent=labels[page];
  document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("active",
   (page==="admin"&&a.getAttribute("href")==="#admin")||
@@ -733,6 +731,7 @@ document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{
  else if(href==="#home"){e.preventDefault();showAppPage("overview");history.replaceState(null,"","#home");}
  else if(href==="#classes"){e.preventDefault();showAppPage("classes");history.replaceState(null,"","#classes");window.loadMyClassroom?.();}
  else if(href==="#community"){e.preventDefault();showAppPage("community");history.replaceState(null,"","#community");window.loadCommunity?.();}
+ else if(href==="#library"){e.preventDefault();showAppPage("library");history.replaceState(null,"","#library");window.loadPersonalLibrary?.();}
   else if(href==="#blog"){e.preventDefault();showAppPage("blog");history.replaceState(null,"","#blog");window.loadBlog?.();}
  else {showAppPage("overview");}
  closeMenu();
@@ -744,7 +743,7 @@ document.getElementById('openLearningResults').addEventListener('click',()=>{if(
 document.getElementById('backFromLearningResults').addEventListener('click',()=>{showAppPage('owner');history.replaceState(null,'','#owner-settings');});
 document.getElementById('openLiteratureKingdom').addEventListener('click',()=>{if(!window.genzeduCurrentIsOwner){notify('Chỉ Founder mới được quản lý Vương quốc văn học.');return;}showAppPage('kingdom');history.replaceState(null,'','#literature-kingdom');window.loadLiteratureKingdom?.();});
 document.getElementById('backFromLiteratureKingdom').addEventListener('click',()=>{showAppPage('owner');history.replaceState(null,'','#owner-settings');});
-document.getElementById('openPersonalLibrary').addEventListener('click',()=>{if(!window.genzeduCurrentIsOwner){notify('Thư viện cá nhân chỉ dành cho Founder.');return;}showAppPage('library');history.replaceState(null,'','#personal-library');window.loadPersonalLibrary?.();});
+document.getElementById('openPersonalLibrary').addEventListener('click',()=>{showAppPage('library');history.replaceState(null,'','#library');window.loadPersonalLibrary?.();});
 document.getElementById('backFromPersonalLibrary').addEventListener('click',()=>{showAppPage('owner');history.replaceState(null,'','#owner-settings');});
 
 document.getElementById('backToOwner').addEventListener('click',()=>{showAppPage('owner');history.replaceState(null,'','#owner-settings');});
@@ -1221,6 +1220,8 @@ async function applySession(session){
  if(pr.error||!pr.data){message('Không tải được hồ sơ tài khoản: '+(pr.error?.message||'Không tìm thấy hồ sơ.'),true);return;}
  const profile=pr.data,roles=(rr.data||[]).map(x=>x.role),isOwner=roles.includes('founder');
  const isAdmin=isOwner||roles.includes('admin');
+ const canUploadResources=isAdmin||roles.includes('teacher');
+ window.genzeduCurrentCanUploadResources=canUploadResources;
  const name=(profile.display_name||profile.full_name||(isOwner?'Thầy Hiếu GenZ':'Thành viên')).trim();
  document.getElementById('loginOpen').hidden=true;document.getElementById('registerOpen').hidden=true;
  document.getElementById('loginUser').hidden=false;document.getElementById('loginUserName').textContent=name;
@@ -1553,55 +1554,62 @@ document.getElementById('bulkAcademicYear').addEventListener('change',renderClas
 
 
 
-/* ===== THƯ VIỆN CÁ NHÂN – GOOGLE DRIVE LINKS ===== */
+/* ===== THƯ VIỆN HỌC LIỆU – GOOGLE DRIVE LINKS & SHARING ===== */
 let personalLibraryItems=[];
 const libEsc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function libStatus(t,isError=false){const el=document.getElementById('libraryStatus');if(el){el.textContent=t||'';el.style.color=isError?'#b42318':'';}}
 function libValidHttps(v){try{return new URL(v).protocol==='https:';}catch(_){return false;}}
+function libCanManage(item){return window.genzeduCurrentCanUploadResources===true&&(window.genzeduCurrentIsAdmin===true||item.created_by===window.genzeduCurrentUserId);}
+function libVisibilityLabel(v){return v==='public'?'Công khai':v==='community'?'Cộng đồng':'Riêng tư';}
 async function loadPersonalLibrary(){
- if(!window.genzeduCurrentIsOwner)return;
- libStatus('Đang tải…');
- const {data,error}=await supabase.from('genzedu_personal_library').select('id,title,category,subject,grade,description,drive_url,cover_url,created_at').order('created_at',{ascending:false});
- if(error){libStatus('Không tải được thư viện: '+error.message,true);document.getElementById('libraryGrid').innerHTML='<div class="sm-note">Chưa thể tải thư viện. Kiểm tra migration và quyền truy cập.</div>';return;}
- personalLibraryItems=data||[];libRender();libStatus('');
+ const canUpload=window.genzeduCurrentCanUploadResources===true;
+ document.getElementById('libraryUploadSection').hidden=!canUpload;
+ const root=document.getElementById('libraryGrid');
+ root.innerHTML='<div class="sm-note">Đang tải học liệu…</div>';
+ let query=supabase.from('genzedu_learning_resources').select('id,title,category,subject,grade,description,drive_url,cover_url,visibility,created_by,created_at').order('created_at',{ascending:false}).limit(200);
+ const {data,error}=await query;
+ if(error){document.getElementById('libraryCount').textContent='Chưa tải được dữ liệu';root.innerHTML='<div class="sm-note">Không tải được thư viện học liệu: '+libEsc(error.message)+'. Có thể cần chạy migration Supabase.</div>';return;}
+ personalLibraryItems=data||[];libRender();
 }
 window.loadPersonalLibrary=loadPersonalLibrary;
 function libRender(){
  const q=(document.getElementById('librarySearch').value||'').trim().toLocaleLowerCase('vi');
- const cat=document.getElementById('libraryCategoryFilter').value;
- const cats=[...new Set(personalLibraryItems.map(x=>x.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'vi'));
  const filter=document.getElementById('libraryCategoryFilter'),old=filter.value;
+ const cats=[...new Set(personalLibraryItems.map(x=>x.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'vi'));
  filter.replaceChildren(new Option('Tất cả danh mục',''));cats.forEach(x=>filter.add(new Option(x,x)));filter.value=cats.includes(old)?old:'';
  const list=personalLibraryItems.filter(x=>(!filter.value||x.category===filter.value)&&[x.title,x.category,x.subject,x.grade,x.description].join(' ').toLocaleLowerCase('vi').includes(q));
- document.getElementById('libraryCount').textContent=personalLibraryItems.length+' tài liệu · hiển thị '+list.length;
+ document.getElementById('libraryCount').textContent=personalLibraryItems.length+' tài liệu bạn có quyền xem · hiển thị '+list.length;
  const root=document.getElementById('libraryGrid');
- root.innerHTML=list.length?list.map(x=>'<article class="library-card"><div class="library-cover">'+(x.cover_url&&libValidHttps(x.cover_url)?'<img src="'+libEsc(x.cover_url)+'" alt="">':'▤')+'</div><div class="library-card-body"><div class="library-meta">'+[x.category,x.subject,x.grade].filter(Boolean).map(libEsc).join(' · ')+'</div><h4>'+libEsc(x.title)+'</h4><div class="library-desc">'+libEsc(x.description||'Chưa có mô tả.')+'</div><div class="library-card-actions"><a href="'+libEsc(x.drive_url)+'" target="_blank" rel="noopener noreferrer">Mở tài liệu ↗</a><button type="button" data-lib-edit="'+libEsc(x.id)+'">Chỉnh sửa</button><button type="button" data-lib-delete="'+libEsc(x.id)+'">Xóa</button></div></div></article>').join(''):'<div class="sm-note">Thư viện chưa có tài liệu phù hợp. Thầy có thể đăng tài liệu đầu tiên ở biểu mẫu phía trên.</div>';
+ root.innerHTML=list.length?list.map(x=>{
+  const manage=libCanManage(x);
+  return '<article class="library-card"><div class="library-cover">'+(x.cover_url&&libValidHttps(x.cover_url)?'<img src="'+libEsc(x.cover_url)+'" alt="">':'▤')+'</div><div class="library-card-body"><div class="library-meta">'+[x.category,x.subject,x.grade,libVisibilityLabel(x.visibility)].filter(Boolean).map(libEsc).join(' · ')+'</div><h4>'+libEsc(x.title)+'</h4><div class="library-desc">'+libEsc(x.description||'Chưa có mô tả.')+'</div><div class="library-card-actions"><a href="'+libEsc(x.drive_url)+'" target="_blank" rel="noopener noreferrer">Mở tài liệu ↗</a>'+(manage?'<button type="button" data-lib-edit="'+libEsc(x.id)+'">Chỉnh sửa</button><button type="button" data-lib-delete="'+libEsc(x.id)+'">Xóa</button>':'')+'</div></div></article>';
+ }).join(''):'<div class="sm-note">Chưa có học liệu phù hợp hoặc tài liệu chưa được chia sẻ với phạm vi của bạn.</div>';
  root.querySelectorAll('[data-lib-edit]').forEach(b=>b.addEventListener('click',()=>libEdit(b.dataset.libEdit)));
  root.querySelectorAll('[data-lib-delete]').forEach(b=>b.addEventListener('click',()=>libDelete(b.dataset.libDelete)));
 }
 function libResetForm(){document.getElementById('libraryForm').reset();document.getElementById('libraryEditId').value='';document.getElementById('librarySaveBtn').textContent='Đăng lên thư viện';document.getElementById('libraryCancelEdit').hidden=true;}
 function libEdit(id){
- const x=personalLibraryItems.find(a=>a.id===id);if(!x)return;
+ const x=personalLibraryItems.find(a=>a.id===id);if(!x||!libCanManage(x))return;
  document.getElementById('libraryEditId').value=x.id;
- for(const [field,id2] of Object.entries({title:'libraryTitle',category:'libraryCategory',subject:'librarySubject',grade:'libraryGrade',description:'libraryDescription',drive_url:'libraryDriveUrl',cover_url:'libraryCoverUrl'}))document.getElementById(id2).value=x[field]||'';
+ for(const [field,id2] of Object.entries({title:'libraryTitle',category:'libraryCategory',subject:'librarySubject',grade:'libraryGrade',description:'libraryDescription',drive_url:'libraryDriveUrl',cover_url:'libraryCoverUrl',visibility:'libraryVisibility'}))document.getElementById(id2).value=x[field]||'';
  document.getElementById('librarySaveBtn').textContent='Lưu thay đổi';document.getElementById('libraryCancelEdit').hidden=false;
  document.getElementById('libraryTitle').focus();document.getElementById('libraryForm').scrollIntoView({behavior:'smooth',block:'center'});
 }
 async function libDelete(id){
- const x=personalLibraryItems.find(a=>a.id===id);if(!x||!confirm('Xóa "'+x.title+'" khỏi thư viện? Tệp gốc trên Google Drive không bị xóa.'))return;
- const {error}=await supabase.from('genzedu_personal_library').delete().eq('id',id);
+ const x=personalLibraryItems.find(a=>a.id===id);if(!x||!libCanManage(x)||!confirm('Xóa "'+x.title+'" khỏi thư viện? Tệp gốc trên Google Drive không bị xóa.'))return;
+ const {error}=await supabase.from('genzedu_learning_resources').delete().eq('id',id);
  if(error){libStatus('Không thể xóa: '+error.message,true);return;}
  await loadPersonalLibrary();libStatus('Đã xóa mục khỏi thư viện. Tệp trên Drive vẫn còn nguyên.');
 }
 document.getElementById('libraryForm').addEventListener('submit',async e=>{
- e.preventDefault();if(!window.genzeduCurrentIsOwner){libStatus('Chỉ Founder mới được đăng tài liệu.',true);return;}
+ e.preventDefault();if(!window.genzeduCurrentCanUploadResources){libStatus('Chỉ giáo viên, quản trị viên và Founder mới được đăng tải học liệu.',true);return;}
  const id=document.getElementById('libraryEditId').value;
- const row={title:document.getElementById('libraryTitle').value.trim(),category:document.getElementById('libraryCategory').value.trim()||null,subject:document.getElementById('librarySubject').value.trim()||null,grade:document.getElementById('libraryGrade').value.trim()||null,description:document.getElementById('libraryDescription').value.trim()||null,drive_url:document.getElementById('libraryDriveUrl').value.trim(),cover_url:document.getElementById('libraryCoverUrl').value.trim()||null};
+ const row={title:document.getElementById('libraryTitle').value.trim(),category:document.getElementById('libraryCategory').value.trim()||null,subject:document.getElementById('librarySubject').value.trim()||null,grade:document.getElementById('libraryGrade').value.trim()||null,description:document.getElementById('libraryDescription').value.trim()||null,drive_url:document.getElementById('libraryDriveUrl').value.trim(),cover_url:document.getElementById('libraryCoverUrl').value.trim()||null,visibility:document.getElementById('libraryVisibility').value};
  if(!row.title||!libValidHttps(row.drive_url)||(row.cover_url&&!libValidHttps(row.cover_url))){libStatus('Tên tài liệu bắt buộc; liên kết tài liệu và ảnh bìa phải là URL HTTPS hợp lệ.',true);return;}
  const btn=document.getElementById('librarySaveBtn');btn.disabled=true;btn.textContent='Đang lưu…';
  let result;
- if(id)result=await supabase.from('genzedu_personal_library').update(row).eq('id',id);
- else {const {data:user}=await supabase.auth.getUser();result=await supabase.from('genzedu_personal_library').insert({...row,created_by:user.user?.id});}
+ if(id){const item=personalLibraryItems.find(x=>x.id===id);if(!item||!libCanManage(item)){libStatus('Bạn không có quyền chỉnh sửa tài liệu này.',true);btn.disabled=false;btn.textContent='Lưu thay đổi';return;}result=await supabase.from('genzedu_learning_resources').update(row).eq('id',id);}
+ else result=await supabase.from('genzedu_learning_resources').insert({...row,created_by:window.genzeduCurrentUserId});
  btn.disabled=false;btn.textContent=id?'Lưu thay đổi':'Đăng lên thư viện';
  if(result.error){libStatus('Không thể lưu tài liệu: '+result.error.message,true);return;}
  libResetForm();await loadPersonalLibrary();libStatus(id?'Đã cập nhật tài liệu.':'Đã đăng tài liệu lên thư viện.');
@@ -1610,8 +1618,7 @@ document.getElementById('libraryCancelEdit').addEventListener('click',libResetFo
 document.getElementById('libraryReload').addEventListener('click',loadPersonalLibrary);
 document.getElementById('librarySearch').addEventListener('input',libRender);
 document.getElementById('libraryCategoryFilter').addEventListener('change',libRender);
-/* ===== END THƯ VIỆN CÁ NHÂN ===== */
-
+/* ===== END THƯ VIỆN HỌC LIỆU ===== */
 
 /* ===== LỚP HỌC CỦA TÔI ===== */
 let myClassroomLoadedUser=null;
