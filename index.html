@@ -349,8 +349,8 @@ async function loadAccountDirectory(){
  [...new Set(accountDirectoryData.map(x=>x.class_name).filter(Boolean))].sort().forEach(c=>classSelect.add(new Option(c,c)));if([...classSelect.options].some(o=>o.value===oldClass))classSelect.value=oldClass;
  renderAccountDirectory();
 }
-document.getElementById('toggleAdminSections').addEventListener('click',()=>{const sections=[...document.querySelectorAll('#adminCenter details.admin-section')];const shouldClose=sections.some(x=>x.open);sections.forEach(x=>x.open=!shouldClose);document.getElementById('toggleAdminSections').textContent=shouldClose?'Mở rộng tất cả':'Thu gọn tất cả';});
-document.querySelectorAll('#adminCenter details.admin-section').forEach(x=>x.addEventListener('toggle',()=>{const all=[...document.querySelectorAll('#adminCenter details.admin-section')];const btn=document.getElementById('toggleAdminSections');if(btn)btn.textContent=all.every(y=>!y.open)?'Mở rộng tất cả':'Thu gọn tất cả';}));
+document.getElementById('toggleAdminSections').addEventListener('click',()=>{const sections=[...document.querySelectorAll('#adminCenter details')];const shouldClose=sections.some(x=>x.open);sections.forEach(x=>x.open=!shouldClose);document.getElementById('toggleAdminSections').textContent=shouldClose?'Mở rộng tất cả':'Thu gọn tất cả';});
+document.querySelectorAll('#adminCenter details.admin-section').forEach(x=>x.addEventListener('toggle',()=>{const all=[...document.querySelectorAll('#adminCenter details')];const btn=document.getElementById('toggleAdminSections');if(btn)btn.textContent=all.every(y=>!y.open)?'Mở rộng tất cả':'Thu gọn tất cả';}));
 document.getElementById('refreshAccountDirectory').addEventListener('click',loadAccountDirectory);
 document.getElementById('accountSearch').addEventListener('input',renderAccountDirectory);
 document.getElementById('accountYearFilter').addEventListener('change',renderAccountDirectory);
