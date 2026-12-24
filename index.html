@@ -42,8 +42,8 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
 .text-link{border:0;background:none;padding:0;color:#2878bd;font:800 11px "Mali",sans-serif;cursor:pointer}
 .status-card{display:none;margin:18px 0 0;padding:17px 18px;border:1px solid #d7e7f5;background:#f4f9fe;border-radius:14px;color:#4e6883}
 .status-card.show{display:block}.status-card h3{margin:0 0 7px;color:#245b91;font-size:16px}.status-card p{margin:0;font-size:12px;line-height:1.8}
-.app-page{display:none}.app-page.active{display:block}.admin-review{display:none;margin-top:22px;padding:20px;background:#fff;border:1px solid #dce9f6;border-radius:16px}
-.admin-review.show{display:block}.review-row{display:grid;grid-template-columns:1fr 150px auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid #edf2f7}
+.app-page:not(.active){display:none!important}.app-page.active{display:block!important}.admin-review{display:none;margin-top:22px;padding:20px;background:#fff;border:1px solid #dce9f6;border-radius:16px}
+.admin-review.show{display:block}.nav-count{margin-left:auto;min-width:21px;height:21px;padding:0 6px;border-radius:20px;background:#eaf3fb;color:#246fc1;font:900 11px/21px "Nunito",sans-serif;text-align:center}.nav-count[hidden]{display:none!important}.nav a:has(.nav-count){gap:9px}.review-row{display:grid;grid-template-columns:1fr 150px auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid #edf2f7}
 .review-row strong{display:block;color:#245b91;font-size:13px}.review-row small{color:#8a9bad;font-size:11px}
 .review-row select{min-width:0;padding:9px;border:1px solid #dce7f2;border-radius:8px;background:white;font:11px "Mali",sans-serif;color:#405a76}
 .review-row button{border:0;border-radius:8px;padding:9px 12px;background:#246fc1;color:#fff;font:800 11px "Mali",sans-serif;cursor:pointer}
@@ -61,7 +61,7 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
 <a href="#learning"><span class="nav-icon">▣</span>Không gian học tập</a><a href="#library"><span class="nav-icon">▤</span>Thư viện học liệu</a><a href="#classes"><span class="nav-icon">▣</span>Lớp học của tôi</a><a href="#progress"><span class="nav-icon">◇</span>Tiến trình & thành tích</a>
 </nav></div>
 <div class="nav-group"><div class="label">KHU VỰC GIÁO VIÊN</div><nav class="nav" aria-label="Khu vực giáo viên"><a href="#teacher"><span class="nav-icon">▧</span>Teacher Studio</a></nav></div>
-<div class="nav-group" id="adminNav" hidden><div class="label">KHU VỰC QUẢN TRỊ VIÊN</div><nav class="nav" aria-label="Khu vực quản trị viên"><a href="#admin"><span class="nav-icon">▦</span>Trung tâm quản trị</a></nav></div>
+<div class="nav-group" id="adminNav" hidden><div class="label">KHU VỰC QUẢN TRỊ VIÊN</div><nav class="nav" aria-label="Khu vực quản trị viên"><a href="#admin"><span class="nav-icon">▦</span><span class="nav-link-text">Trung tâm quản trị</span><span class="nav-count" id="pendingCountBadge" hidden>0</span></a></nav></div>
 <div class="nav-group owner-space" id="ownerSpace" hidden><div class="label">KHÔNG GIAN RIÊNG</div><nav class="nav" aria-label="Không gian riêng của chủ sở hữu"><a href="#owner-settings"><span class="nav-icon">✦</span>Thầy Hiếu GenZ</a></nav></div>
 <div class="nav-group"><div class="label">CÁ NHÂN</div><nav class="nav" aria-label="Cài đặt cá nhân"><a href="#settings"><span class="nav-icon">⚙</span>Cài đặt</a></nav></div>
 <div class="side-bottom"><div class="note"><b>Tri thức không giới hạn</b><p>Một hành trình học tập rộng mở đang chờ bạn khám phá.</p><button onclick="notify('Các tính năng thành viên sẽ sớm ra mắt!')">Khám phá GenZ Edu</button></div></div>
@@ -260,8 +260,9 @@ function setSignedOut(){
 async function loadPendingAccounts(){
  const panel=document.getElementById('adminCenter'), list=document.getElementById('pendingAccounts');
  panel.classList.add('show');list.textContent='Đang tải danh sách…';
- const {data,error}=await supabase.from('profiles').select('id,genz_id,display_name,full_name,created_at').eq('approval_status','pending').order('created_at',{ascending:true}).limit(100);
+ const {data,error,count}=await supabase.from('profiles').select('id,genz_id,display_name,full_name,created_at',{count:'exact'}).eq('approval_status','pending').order('created_at',{ascending:true}).limit(100);
  if(error){list.textContent='Không tải được danh sách: '+error.message;return;}
+ const badge=document.getElementById('pendingCountBadge');if(badge){const n=Number(count||0);badge.textContent=n>99?'99+':String(n);badge.hidden=n===0;}
  list.replaceChildren();
  if(!data?.length){list.textContent='Hiện không có tài khoản nào chờ duyệt.';return;}
  for(const item of data){
