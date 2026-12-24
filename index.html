@@ -68,6 +68,27 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
 /* Founder personal workspace */
 .owner-workspace{display:grid;gap:18px}.owner-intro{padding:22px 24px;border-radius:18px;background:linear-gradient(125deg,#eaf5ff,#f6faff);border:1px solid #d9eafa}.owner-intro h2{margin:0 0 7px;color:#174477;font-size:23px}.owner-intro p{margin:0;color:#66819e;font-size:13px;line-height:1.75}.owner-area{border:1px solid #dce9f6;border-radius:15px;background:#fff;overflow:hidden}.owner-area>summary{list-style:none;cursor:pointer;padding:15px 18px;background:#f5f9fe;color:#174477;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:space-between;gap:12px}.owner-area>summary::-webkit-details-marker{display:none}.owner-area>summary:after{content:'＋';color:#347fc8}.owner-area[open]>summary:after{content:'−'}.owner-area-desc{margin:13px 18px 0;color:#8799ad;font-size:12px;line-height:1.65}.owner-module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px}.owner-module{display:flex;align-items:flex-start;gap:12px;min-width:0;padding:15px;border:1px solid #e4edf6;border-radius:13px;background:#fbfdff;text-align:left;color:#365675;font:inherit;cursor:pointer;transition:.18s}.owner-module:hover{border-color:#a9ccec;background:#f4f9ff;transform:translateY(-1px)}.owner-module-icon{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:12px;background:#e8f3ff;color:#2875bd;font-size:20px}.owner-module strong{display:block;color:#245b91;font-size:13px;margin:1px 0 4px}.owner-module small{display:block;color:#8497ab;font-size:11px;line-height:1.55}.owner-module .module-state{display:inline-block;margin-top:7px;color:#8b9caf;font-size:10px;font-weight:800}.owner-settings-list{padding:0 16px 16px}.owner-settings-list .settings-group{margin:12px 0;border:1px solid #e4edf6;border-radius:12px;overflow:hidden}.owner-settings-list .settings-group>summary{padding:13px 15px;background:#fbfdff;color:#365f86;font-weight:800;cursor:pointer}.owner-settings-list .settings-group>p,.owner-settings-list .settings-group>.settings-fields,.owner-settings-list .settings-group>.class-manager,.owner-settings-list .settings-group>.save-settings{margin-left:15px;margin-right:15px}.owner-settings-list .settings-group>p{color:#8799ad;font-size:12px;line-height:1.65}.owner-settings-list .settings-group>.save-settings{margin-bottom:15px}@media(max-width:650px){.owner-module-grid{grid-template-columns:1fr}.owner-intro{padding:18px}.owner-intro h2{font-size:20px}}
 .owner-control-module{display:block;padding:0;overflow:hidden}.owner-control-module>summary{list-style:none;display:flex;align-items:flex-start;gap:12px;padding:15px;cursor:pointer}.owner-control-module>summary::-webkit-details-marker{display:none}.owner-control-module>summary:after{content:'＋';margin-left:auto;color:#347fc8;font-weight:900}.owner-control-module[open]>summary:after{content:'−'}.owner-control-module .owner-settings-list{padding:0 12px 12px}.owner-control-module .owner-settings-list .settings-group{margin:8px 0}.owner-control-module .owner-settings-list .settings-group .settings-group{margin:10px 12px}.owner-control-module .owner-settings-list .settings-group .settings-group>p,.owner-control-module .owner-settings-list .settings-group .settings-group>.settings-fields{margin-left:12px;margin-right:12px}.owner-control-module .owner-settings-list .settings-group .settings-group>.save-settings{margin-left:12px;margin-bottom:12px}
+/* Learning results workspace */
+.gr-semester-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.gr-semester-tabs button{border:1px solid #d7e6f5;background:#fff;color:#3974aa;border-radius:10px;padding:9px 14px;font:800 12px "Nunito",sans-serif;cursor:pointer}
+.gr-semester-tabs button.active{background:#eaf4ff;border-color:#8bbce8;color:#174f86}
+.gr-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.gr-stat{border:1px solid #deebf7;border-radius:12px;padding:12px;background:#f8fbff}
+.gr-stat small{display:block;color:#7d91a8;font-size:11px;font-weight:800}.gr-stat strong{display:block;color:#245b91;font-size:21px;margin-top:4px}
+.gr-table-wrap{width:100%;overflow:auto;border:1px solid #dce9f6;border-radius:12px}
+.gr-table{border-collapse:separate;border-spacing:0;width:100%;min-width:980px;font-size:12px}
+.gr-table th{background:#edf5fd;color:#285b89;font-weight:900;position:sticky;top:0;z-index:2}
+.gr-table th,.gr-table td{padding:8px 7px;text-align:center;border-bottom:1px solid #e7eff7;border-right:1px solid #edf2f8}
+.gr-table .gr-name{text-align:left;min-width:170px;position:sticky;left:0;background:#fff;z-index:1;font-weight:800;color:#365675}
+.gr-table th.gr-name{background:#edf5fd;z-index:3}
+.gr-table input,.gr-table textarea{width:58px;min-height:34px;border:1px solid #d5e4f2;border-radius:7px;padding:5px;text-align:center;font:700 12px "Nunito",sans-serif;color:#254e75;background:#fff}
+.gr-table textarea{width:180px;min-height:52px;text-align:left;resize:vertical}
+.gr-table input:focus,.gr-table textarea:focus{outline:2px solid #9bc7ef;border-color:#78aee0}
+.gr-avg{font-weight:900;color:#245b91;background:#f5faff}.gr-good{color:#16804b}.gr-bad{color:#c43b3b}
+.gr-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.gr-toolbar button{border:1px solid #d5e5f4;background:#fff;color:#28669e;border-radius:9px;padding:9px 12px;font:800 11px "Nunito",sans-serif;cursor:pointer}
+.gr-footnote{font-size:11px;line-height:1.7;color:#8194a9;margin-top:12px}
+@media(max-width:650px){.gr-stats{grid-template-columns:1fr}.gr-table .gr-name{min-width:135px}}
 /* Teaching tools workspace */
 .teaching-tools-page{padding-bottom:28px}.teaching-tools-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:20px}.tools-back{flex:none;border:1px solid #d8e7f5;background:#fff;color:#3476b5;border-radius:10px;padding:10px 13px;font:800 12px "Mali",sans-serif;cursor:pointer}.tools-eyebrow{font:900 10px "Nunito",sans-serif;letter-spacing:1.5px;color:#4c91ca}.teaching-tools-head h2{margin:4px 0;color:#174477;font:900 27px "Mali",sans-serif}.teaching-tools-head p{margin:0;color:#8295aa;font-size:13px}.tools-roster,.teaching-games{background:#fff;border:1px solid #dce9f6;border-radius:16px;padding:20px;margin-bottom:18px;box-shadow:0 7px 22px #234c7608}.tools-section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.tools-section-title h3{margin:0;color:#174477;font-size:17px}.tools-section-title p{margin:4px 0 0;color:#899caf;font-size:12px}.tools-section-title>button,.tools-student-head button{border:1px solid #dce8f4;background:#f7fbff;color:#3476b5;border-radius:8px;padding:8px 11px;font:800 11px "Mali",sans-serif;cursor:pointer}.tools-select-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tools-select-grid label{display:grid;gap:7px;color:#60758e;font-size:12px;font-weight:900}.tools-select-grid select{width:100%;border:1px solid #dce7f2;border-radius:9px;padding:11px;background:#fff;color:#405a76;font:13px "Mali",sans-serif}.tools-student-area{margin-top:17px;border:1px solid #e7eef6;border-radius:12px;padding:13px}.tools-student-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.tools-student-head strong{color:#245b91;font-size:13px}.tools-student-head>div{display:flex;gap:6px}.tools-student-head button:disabled{opacity:.45;cursor:not-allowed}.tools-note{padding:13px 5px;color:#91a1b3;font-size:12px}.teaching-student-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.teaching-student-option{display:flex;align-items:center;gap:8px;padding:9px 10px;background:#f7faff;border:1px solid #edf2f8;border-radius:8px;color:#4e6680;font-size:12px}.teaching-student-option input{accent-color:#347fc8;width:15px;height:15px}.tools-roster-foot{display:flex;justify-content:space-between;gap:10px;margin-top:11px;color:#3476b5;font-size:11px;font-weight:900}.tools-roster-foot small{color:#91a1b3;font-weight:500}.tools-catalog-label{margin:4px 0 10px;color:#6685a4;font-size:11px;font-weight:900;letter-spacing:.4px}.teaching-game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.teaching-game-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;padding:15px;border:1px solid #e0ebf6;border-radius:13px;background:linear-gradient(145deg,#fff,#f7fbff);cursor:pointer;transition:.18s}.teaching-game-card:hover,.teaching-game-card.active{border-color:#8dbce5;background:#eff7ff;transform:translateY(-2px)}.teaching-game-card>span{font-size:25px}.teaching-game-card.game-running{animation:gamePulse .55s ease-in-out infinite alternate}.teaching-tool-grid{margin-bottom:18px}@keyframes gamePulse{from{transform:scale(.98);filter:saturate(.8)}to{transform:scale(1.02);filter:saturate(1.3)}}.teaching-game-card strong{color:#245b91;font-size:13px}.teaching-game-card small{color:#8799ad;font-size:11px;line-height:1.55}.game-workspace{margin-top:16px;border:1px solid #e1ebf5;border-radius:13px;padding:18px;min-height:150px;background:#fbfdff}.game-empty{display:grid;justify-items:center;text-align:center;gap:7px;padding:12px}.game-empty span{font-size:30px}.game-empty strong{color:#245b91}.game-empty p{margin:0;color:#91a1b3;font-size:12px}.game-title{margin:0 0 12px;color:#245b91;font-size:16px}.game-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0}.game-actions label{display:flex;align-items:center;gap:7px;color:#647c96;font-size:12px}.game-actions input,.game-actions select,.game-input{border:1px solid #dce7f2;border-radius:8px;padding:9px 10px;font:12px "Mali",sans-serif;color:#405a76;background:#fff}.game-primary{border:0;border-radius:9px;padding:10px 15px;background:#246fc1;color:#fff;font:800 12px "Mali",sans-serif;cursor:pointer}.game-primary:disabled{opacity:.5;cursor:not-allowed}.game-result{margin-top:12px;padding:14px;border-radius:11px;background:#eaf4fd;color:#245b91;font-size:13px;line-height:1.8}.game-result strong{font-size:17px}.game-result ol,.game-result ul{margin:6px 0 0;padding-left:22px}.game-hint{color:#8a9bad;font-size:11px}.game-wheel-result{text-align:center;padding:18px}.game-wheel-result .winner{font:900 25px "Mali",sans-serif;color:#e58c65}.game-workspace textarea{width:100%;min-height:75px;border:1px solid #dce7f2;border-radius:9px;padding:10px;font:12px "Mali",sans-serif;resize:vertical}
 @media(max-width:850px){.teaching-game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.teaching-student-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -173,7 +194,7 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
  <details class="owner-area" open><summary>Dạy học và quản lý lớp học</summary><p class="owner-area-desc">Các công cụ phục vụ trực tiếp cho hoạt động giảng dạy và theo dõi học sinh.</p><div class="owner-module-grid">
  <button class="owner-module" type="button" id="openTeachingTools"><span class="owner-module-icon">▣</span><span><strong>Công cụ dạy học</strong><small>Tập hợp công cụ tương tác, trò chơi và hoạt động lớp học.</small><span class="module-state">Mở không gian công cụ dạy học</span></span></button>
  <button class="owner-module" type="button" data-owner-module="Quản lý học sinh"><span class="owner-module-icon">♙</span><span><strong>Quản lý học sinh</strong><small>Hồ sơ, danh sách lớp và thông tin từng học sinh.</small><span class="module-state">Đang phát triển</span></span></button>
- <button class="owner-module" type="button" data-owner-module="Kết quả học tập"><span class="owner-module-icon">◇</span><span><strong>Kết quả học tập</strong><small>Theo dõi điểm số, đánh giá và tiến bộ học tập.</small><span class="module-state">Đang phát triển</span></span></button>
+ <button class="owner-module" type="button" id="openLearningResults"><span class="owner-module-icon">◇</span><span><strong>Kết quả học tập</strong><small>Bảng điểm, điểm trung bình học kỳ – năm học và nhận xét học sinh.</small><span class="module-state">Mở sổ kết quả học tập</span></span></button>
  </div></details>
  <details class="owner-area" open><summary>Sáng tạo và phát triển nội dung</summary><p class="owner-area-desc">Không gian xây dựng học liệu, nội dung văn học và các sản phẩm sáng tạo.</p><div class="owner-module-grid">
  <button class="owner-module" type="button" data-owner-module="Vương quốc văn học"><span class="owner-module-icon">📖</span><span><strong>Vương quốc văn học</strong><small>Không gian phát triển và quản lý các nội dung văn học.</small><span class="module-state">Đang phát triển</span></span></button>
@@ -182,6 +203,22 @@ footer{margin-top:24px;padding:17px 0 7px;border-top:1px solid var(--line);displ
  </div></details>
  
 </section></div>
+<section class="app-page teaching-tools-page" id="learningResultsPage" hidden>
+ <div class="teaching-tools-head">
+  <button type="button" class="tools-back" id="backFromLearningResults">← Thầy Hiếu GenZ</button>
+  <div><span class="tools-eyebrow">LEARNING RESULTS</span><h2>Kết quả học tập</h2><p>Quản lý điểm thường xuyên, giữa kỳ, cuối kỳ và nhận xét theo từng lớp, năm học.</p></div>
+ </div>
+ <section class="tools-roster">
+  <div class="tools-section-title"><div><h3>Sổ điểm môn Ngữ văn</h3><p>Chỉ Founder – Thầy Hiếu GenZ được nhập và chỉnh sửa điểm.</p></div><button type="button" id="reloadLearningResults">↻ Làm mới</button></div>
+  <div class="teaching-select-grid">
+   <label class="teaching-class-label">Năm học<select id="grYearSelect"><option value="">Đang tải…</option></select></label>
+   <label class="teaching-class-label">Lớp học<select id="grClassSelect" disabled><option value="">Chọn năm học trước</option></select></label>
+  </div>
+  <div id="grSemesterTabs" class="gr-semester-tabs"><button type="button" class="active" data-semester="hk1">Học kỳ 1</button><button type="button" data-semester="hk2">Học kỳ 2 &amp; cả năm</button></div>
+  <div id="grStatus" class="tools-note" aria-live="polite">Đang chuẩn bị sổ điểm…</div>
+ </section>
+ <section class="tools-roster" id="grWorkspace" hidden></section>
+</section>
 <section class="app-page teaching-tools-page" id="teachingToolsPage" hidden>
  <div class="teaching-tools-head">
   <button type="button" class="tools-back" id="backToOwner">← Thầy Hiếu GenZ</button>
@@ -259,12 +296,12 @@ function showAppPage(page){
  if(page==="admin"&&!isAdmin){page="overview";notify("Khu vực này chỉ dành cho quản trị viên.");}
  if(page==="owner"&&!isOwner){page="overview";notify("Khu vực này chỉ dành cho Thầy Hiếu GenZ.");}
  if(page==="tools"&&!isOwner){page="overview";notify("Công cụ dạy học trong khu vực này chỉ dành cho Thầy Hiếu GenZ.");}
- const pages={overview:"overviewPage",admin:"adminCenter",owner:"ownerPage",tools:"teachingToolsPage"};
+ const pages={overview:"overviewPage",admin:"adminCenter",owner:"ownerPage",tools:"teachingToolsPage",results:"learningResultsPage"};
  Object.entries(pages).forEach(([key,id])=>{
   const el=document.getElementById(id);
   if(el){el.hidden=key!==page;el.classList.toggle("active",key===page);}
  });
- const labels={overview:"Tổng quan",admin:"Trung tâm quản trị",owner:"Thầy Hiếu GenZ",tools:"Công cụ dạy học"};
+ const labels={overview:"Tổng quan",admin:"Trung tâm quản trị",owner:"Thầy Hiếu GenZ",tools:"Công cụ dạy học",results:"Kết quả học tập"};
  const crumb=document.querySelector(".crumb b");if(crumb)crumb.textContent=labels[page];
  document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("active",
   (page==="admin"&&a.getAttribute("href")==="#admin")||
@@ -281,6 +318,9 @@ document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{
  closeMenu();
 }));
 document.getElementById('openTeachingTools').addEventListener('click',()=>{showAppPage('tools');history.replaceState(null,'','#teaching-tools');window.loadTeachingTools?.();});
+document.getElementById('openLearningResults').addEventListener('click',()=>{if(!window.genzeduCurrentIsOwner){notify('Chỉ Founder mới được nhập và chỉnh sửa điểm.');return;}showAppPage('results');history.replaceState(null,'','#learning-results');window.loadLearningResults?.();});
+document.getElementById('backFromLearningResults').addEventListener('click',()=>{showAppPage('owner');history.replaceState(null,'','#owner-settings');});
+
 document.getElementById('backToOwner').addEventListener('click',()=>{showAppPage('owner');history.replaceState(null,'','#owner-settings');});
 // Không gian Thầy Hiếu GenZ mặc định được ẩn; chỉ hiển thị sau khi hệ thống đăng nhập xác thực đúng tài khoản chủ sở hữu.
 document.getElementById('menuBtn').addEventListener('click',()=>{side.classList.add('open');overlay.classList.add('show')});
@@ -591,6 +631,104 @@ async function loadGenZEduClasses(){
  if(error){if(list)list.textContent='Không tải được danh sách lớp: '+error.message;return;}
  genzEduClasses=data||[];renderAcademicYears();renderManagedClasses();renderClassOptions();
 }
+
+// ===== KẾT QUẢ HỌC TẬP – CHỈ FOUNDER ĐƯỢC NHẬP ĐIỂM =====
+let grYear='',grClassId='',grClassName='',grSemester='hk1',grStudents=[],grRecords={};
+const grTxCount=4;
+function grNumber(v){if(v===''||v==null)return null;const n=Number(String(v).replace(',','.'));return Number.isFinite(n)&&n>=0&&n<=10?n:null;}
+function grAverage(r){let sum=0,w=0;(r.tx_scores||[]).forEach(v=>{const n=grNumber(v);if(n!==null){sum+=n;w++;}});const g=grNumber(r.gk_score),k=grNumber(r.ck_score);if(g!==null){sum+=g*2;w+=2;}if(k!==null){sum+=k*3;w+=3;}return w?Math.round(sum/w*10)/10:null;}
+function grYearAverage(a,b){if(a===null&&b===null)return null;if(a===null)return b;if(b===null)return a;return Math.round((a+2*b)/3*10)/10;}
+function grFmt(n){return n===null?'—':n.toFixed(1).replace('.',',');}
+function grTone(n){return n===null?'':n>=8?'gr-good':n<5?'gr-bad':'';}
+function grRecord(studentId){return grRecords[studentId]||{tx_scores:['','','',''],gk_score:'',ck_score:'',teacher_note:''};}
+function grSetStatus(t,error=false){const el=document.getElementById('grStatus');if(el){el.textContent=t;el.style.color=error?'#b42318':'';}}
+async function loadLearningResults(){
+ if(!window.genzeduCurrentIsOwner){showAppPage('owner');notify('Chỉ Founder mới được truy cập sổ điểm.');return;}
+ const year=document.getElementById('grYearSelect'),cls=document.getElementById('grClassSelect'),workspace=document.getElementById('grWorkspace');
+ workspace.hidden=true;grSetStatus('Đang tải danh sách lớp và năm học…');
+ const {data,error}=await supabase.from('genzedu_classes').select('id,class_name,academic_year').order('academic_year',{ascending:false}).order('class_name',{ascending:true});
+ if(error){grSetStatus('Không tải được danh sách lớp: '+error.message,true);return;}
+ const classes=data||[],years=[...new Set(classes.map(x=>x.academic_year).filter(Boolean))].sort().reverse();
+ year.replaceChildren(new Option('— Chọn năm học —',''));years.forEach(y=>year.add(new Option(y,y)));
+ if(!years.length){cls.replaceChildren(new Option('Chưa có lớp',''));cls.disabled=true;grSetStatus('Chưa có lớp học. Thầy hãy tạo lớp trong Trung tâm điều hành trước.');return;}
+ grYear=years.includes(grYear)?grYear:years[0];year.value=grYear;
+ year.onchange=()=>{grYear=year.value;grClassId='';grRenderClassChoices(classes);};
+ grRenderClassChoices(classes);
+ cls.onchange=()=>{grClassId=cls.value;const item=classes.find(x=>x.id===grClassId);grClassName=item?.class_name||'';grLoadClassResults();};
+ document.getElementById('reloadLearningResults').onclick=()=>loadLearningResults();
+ document.querySelectorAll('#grSemesterTabs button').forEach(b=>b.onclick=()=>{grSemester=b.dataset.semester;document.querySelectorAll('#grSemesterTabs button').forEach(x=>x.classList.toggle('active',x===b));grRenderTable();});
+ if(grClassId)await grLoadClassResults();
+}
+function grRenderClassChoices(classes){
+ const cls=document.getElementById('grClassSelect');cls.replaceChildren(new Option('— Chọn lớp —',''));
+ classes.filter(x=>x.academic_year===grYear).forEach(x=>cls.add(new Option(x.class_name,x.id)));
+ cls.disabled=cls.options.length<=1;
+ if(!classes.some(x=>x.id===grClassId&&x.academic_year===grYear))grClassId='';
+ if(!grClassId&&cls.options.length>1)grClassId=cls.options[1].value;
+ cls.value=grClassId;
+ const item=classes.find(x=>x.id===grClassId);grClassName=item?.class_name||'';
+ if(grClassId)grLoadClassResults();else{document.getElementById('grWorkspace').hidden=true;grSetStatus('Năm học này chưa có lớp nào.');}
+}
+async function grLoadClassResults(){
+ if(!window.genzeduCurrentIsOwner||!grClassId)return;
+ grSetStatus('Đang tải học sinh và điểm số…');document.getElementById('grWorkspace').hidden=true;
+ const [{data:students,error:studentError},{data:grades,error:gradeError}]=await Promise.all([
+  supabase.from('profiles').select('id,display_name,full_name,class_name,academic_year,account_type,approval_status').eq('class_name',grClassName).eq('academic_year',grYear).eq('account_type','learner').eq('approval_status','approved').order('display_name',{ascending:true}),
+  supabase.from('genzedu_learning_results').select('student_id,semester,tx_scores,gk_score,ck_score,teacher_note').eq('class_id',grClassId).eq('academic_year',grYear)
+ ]);
+ if(studentError){grSetStatus('Không tải được danh sách học sinh: '+studentError.message,true);return;}
+ if(gradeError){grSetStatus('Không tải được điểm: '+gradeError.message,true);return;}
+ grStudents=students||[];grRecords={};
+ (grades||[]).forEach(r=>{if(!grRecords[r.student_id])grRecords[r.student_id]={};grRecords[r.student_id][r.semester]=r;});
+ grSetStatus('Đã tải '+grStudents.length+' học sinh · Dữ liệu điểm được lưu trên Supabase.');
+ grRenderTable();
+}
+function grRenderTable(){
+ const root=document.getElementById('grWorkspace');if(!grClassId){root.hidden=true;return;}
+ const hk=grSemester,rows=grStudents.map((s,i)=>{
+  const r=(grRecords[s.id]||{})[hk]||{tx_scores:['','','',''],gk_score:'',ck_score:'',teacher_note:''};
+  const tx=Array.isArray(r.tx_scores)?r.tx_scores:['','','',''];
+  const a=grAverage(r),a1=hk==='hk2'?grAverage((grRecords[s.id]||{}).hk1||{tx_scores:[]}):null,y=hk==='hk2'?grYearAverage(a1,a):null;
+  const input=(field,val,label)=>'<input inputmode="decimal" data-student="'+s.id+'" data-field="'+field+'" value="'+(val??'')+'" placeholder="—" aria-label="'+label+'">';
+  return '<tr data-student-row="'+s.id+'"><td>'+(i+1)+'</td><td class="gr-name">'+(s.display_name||s.full_name||'Chưa có tên')+'</td>'+[0,1,2,3].map(k=>'<td>'+input('tx'+k,tx[k],'Thường xuyên '+(k+1))+'</td>').join('')+'<td>'+input('gk_score',r.gk_score,'Giữa kỳ')+'</td><td>'+input('ck_score',r.ck_score,'Cuối kỳ')+'</td><td class="gr-avg '+grTone(a)+'" data-avg="'+s.id+'">'+grFmt(a)+'</td>'+(hk==='hk2'?'<td class="gr-avg '+grTone(a1)+'" data-hk1="'+s.id+'">'+grFmt(a1)+'</td><td class="gr-avg '+grTone(y)+'" data-year="'+s.id+'">'+grFmt(y)+'</td>':'')+'<td><textarea data-student="'+s.id+'" data-field="teacher_note" placeholder="Nhận xét của Thầy">'+(r.teacher_note||'')+'</textarea></td></tr>';
+ }).join('');
+ const avgs=grStudents.map(s=>grAverage((grRecords[s.id]||{})[hk]||{tx_scores:[]})).filter(x=>x!==null),mean=avgs.length?Math.round(avgs.reduce((a,b)=>a+b,0)/avgs.length*10)/10:null;
+ const full=grStudents.filter(s=>{const r=(grRecords[s.id]||{})[hk]||{tx_scores:[]};return [0,1,2,3].every(k=>grNumber(r.tx_scores?.[k])!==null)&&grNumber(r.gk_score)!==null&&grNumber(r.ck_score)!==null;}).length;
+ root.innerHTML='<div class="tools-section-title"><div><h3>Lớp '+grClassName+' · Năm học '+grYear+'</h3><p>Điểm hệ số: thường xuyên ×1, giữa kỳ ×2, cuối kỳ ×3.</p></div></div><div class="gr-stats"><div class="gr-stat"><small>SĨ SỐ</small><strong>'+grStudents.length+'</strong></div><div class="gr-stat"><small>ĐỦ ĐIỂM '+(hk==='hk1'?'HK1':'HK2')+'</small><strong>'+full+'/'+grStudents.length+'</strong></div><div class="gr-stat"><small>ĐTB LỚP</small><strong>'+grFmt(mean)+'</strong></div></div><div class="gr-toolbar"><span class="gr-footnote">Thầy nhập điểm từ 0 đến 10; hệ thống tự tính điểm trung bình.</span><button type="button" id="grExportCsv">Xuất bảng điểm CSV</button><button type="button" id="grPrint">In bảng điểm</button></div><div class="gr-table-wrap"><table class="gr-table"><thead><tr><th rowspan="2">STT</th><th rowspan="2" class="gr-name">Họ và tên</th><th colspan="4">Thường xuyên · hệ số 1</th><th rowspan="2">Giữa kỳ · hệ số 2</th><th rowspan="2">Cuối kỳ · hệ số 3</th><th rowspan="2">ĐTB '+(hk==='hk1'?'HK1':'HK2')+'</th>'+(hk==='hk2'?'<th rowspan="2">ĐTB HK1</th><th rowspan="2">TB năm học</th>':'')+'<th rowspan="2">Nhận xét</th></tr><tr><th>TX1</th><th>TX2</th><th>TX3</th><th>TX4</th></tr></thead><tbody>'+(rows||'<tr><td colspan="12">Lớp chưa có học sinh được duyệt.</td></tr>')+'</tbody></table></div><p class="gr-footnote">ĐTB học kỳ = tổng (điểm × hệ số) ÷ tổng hệ số của các cột đã nhập. ĐTB năm học = (ĐTB HK1 + 2 × ĐTB HK2) ÷ 3. Làm tròn 1 chữ số thập phân. Điểm và nhận xét được lưu trên Supabase.</p>';
+ root.hidden=false;
+ root.querySelectorAll('input[data-student],textarea[data-student]').forEach(el=>el.addEventListener('change',()=>grSaveRow(el.dataset.student)));
+ root.querySelectorAll('input[data-student]').forEach(el=>el.addEventListener('input',()=>grUpdateRow(el.dataset.student)));
+ document.getElementById('grExportCsv').onclick=grExportCsv;document.getElementById('grPrint').onclick=()=>window.print();
+}
+function grUpdateRow(id){
+ const row=document.querySelector('[data-student-row="'+id+'"]');if(!row)return;
+ const old=(grRecords[id]||{})[grSemester]||{tx_scores:[]},r={...old,tx_scores:[0,1,2,3].map(k=>row.querySelector('[data-field="tx'+k+'"]')?.value||''),gk_score:row.querySelector('[data-field="gk_score"]')?.value||'',ck_score:row.querySelector('[data-field="ck_score"]')?.value||''};
+ const a=grAverage(r),set=(sel,n)=>{const el=row.querySelector(sel);if(el){el.textContent=grFmt(n);el.classList.remove('gr-good','gr-bad');if(grTone(n))el.classList.add(grTone(n));}};
+ set('[data-avg]',a);
+ if(grSemester==='hk2'){const a1=grAverage((grRecords[id]||{}).hk1||{tx_scores:[]});set('[data-hk1]',a1);set('[data-year]',grYearAverage(a1,a));}
+}
+async function grSaveRow(id){
+ if(!window.genzeduCurrentIsOwner){grSetStatus('Chỉ Founder được lưu điểm.',true);return;}
+ const row=document.querySelector('[data-student-row="'+id+'"]');if(!row)return;
+ const tx=[0,1,2,3].map(k=>row.querySelector('[data-field="tx'+k+'"]')?.value.trim()||'');
+ const gk=row.querySelector('[data-field="gk_score"]')?.value.trim()||'',ck=row.querySelector('[data-field="ck_score"]')?.value.trim()||'',note=row.querySelector('[data-field="teacher_note"]')?.value||'';
+ for(const v of [...tx,gk,ck])if(v!==''&&grNumber(v)===null){grSetStatus('Điểm phải nằm trong khoảng 0–10. Hãy kiểm tra lại ô vừa nhập.',true);return;}
+ const payload={class_id:grClassId,student_id:id,academic_year:grYear,semester:grSemester,tx_scores:tx,gk_score:gk===''?null:Number(gk.replace(',','.')),ck_score:ck===''?null:Number(ck.replace(',','.')),teacher_note:note,updated_by:window.genzeduCurrentUserId};
+ grSetStatus('Đang lưu điểm…');
+ const {data,error}=await supabase.from('genzedu_learning_results').upsert(payload,{onConflict:'class_id,student_id,academic_year,semester'}).select('student_id,semester,tx_scores,gk_score,ck_score,teacher_note').single();
+ if(error){grSetStatus('Không lưu được điểm: '+error.message,true);return;}
+ if(!grRecords[id])grRecords[id]={};grRecords[id][grSemester]=data;
+ grSetStatus('Đã lưu điểm và nhận xét của '+(grStudents.find(s=>s.id===id)?.display_name||'học sinh')+'.');
+ grRenderTable();
+}
+function grExportCsv(){
+ const header=['STT','Họ và tên','TX1','TX2','TX3','TX4','Giữa kỳ','Cuối kỳ','ĐTB HK1','ĐTB HK2','TB năm học','Nhận xét HK1','Nhận xét HK2'];
+ const rows=[header];
+ grStudents.forEach((s,i)=>{const a=(grRecords[s.id]||{}).hk1||{tx_scores:[]},b=(grRecords[s.id]||{}).hk2||{tx_scores:[]},av1=grAverage(a),av2=grAverage(b);rows.push([i+1,s.display_name||s.full_name||'',...(a.tx_scores||[]),a.gk_score??'',a.ck_score??'',grFmt(av1),grFmt(av2),grFmt(grYearAverage(av1,av2)),a.teacher_note||'',b.teacher_note||'']);});
+ const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=('Ket-qua-hoc-tap_'+grClassName+'_'+grYear+'.csv').replace(/[\\/:*?"<>| ]+/g,'_');a.click();URL.revokeObjectURL(url);
+}
+
 let teachingRoster=[],teachingClassChoice=null,teachingFrameReady=false,teachingRosterSynced=false,pendingTeachingGame=null,teachingAvailableClasses=[];
 const teachingGameNames={marble:'Đường đua bi',royale:'Bo cuối định mệnh',gacha:'Mở gói thẻ huyền thoại',squid:'Đèn xanh đèn đỏ',among:'Họp khẩn phi hành đoàn',cyber:'Vệ tinh truy lùng',bomb:'Chuyền bom phút 89',claw:'Máy gắp túi mù',wheel:'Vòng quay chiếc nón kỳ diệu',duck:'Đại chiến đua vịt'};
 function currentTeachingAcademicYear(){
