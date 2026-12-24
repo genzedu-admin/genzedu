@@ -951,7 +951,7 @@ async function applySession(session){
  document.getElementById('loginOpen').hidden=true;document.getElementById('registerOpen').hidden=true;
  document.getElementById('loginUser').hidden=false;document.getElementById('loginUserName').textContent=name;
  document.getElementById('userGreetingName').textContent=name;
- window.genzeduCurrentIsOwner=isOwner;window.genzeduCurrentIsAdmin=isAdmin;window.genzeduCurrentUserId=user.id;window.genzeduCurrentDisplayName=name;notificationUserId=user.id;noticeCompose.hidden=!isAdmin;await loadNotifications();startNotificationWatch();window.updateSidebarForUser({isOwner,isAdmin});if(isAdmin)watchPendingAccounts();else stopWatchingPendingAccounts();
+ window.genzeduCurrentIsOwner=isOwner;window.genzeduCurrentIsAdmin=isAdmin;window.genzeduCurrentUserId=user.id;window.genzeduCurrentDisplayName=name;notificationUserId=user.id;noticeCompose.hidden=!isAdmin;window.updateSidebarForUser({isOwner,isAdmin});if(isAdmin)watchPendingAccounts();else stopWatchingPendingAccounts();loadNotifications().catch(err=>console.warn('Không tải được thông báo:',err));startNotificationWatch();
  showAccountStatus(profile);
  try{localStorage.setItem('genzedu-user-profile',JSON.stringify({displayName:name,genzId:profile.genz_id}));}catch(e){}
  if(isAdmin){await loadPendingAccounts();await loadGenZEduClasses();}else document.getElementById('adminCenter').classList.remove('show');
