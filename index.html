@@ -911,6 +911,15 @@ const SUPABASE_URL='https://kmchommwpiemdbzudiqk.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_cRRyEQB0QzDCjKS40lv8sQ_ilFm1Ani';
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 window.genzeduSupabase=supabase;
+// Fallback đồng bộ thanh bên để luồng đăng nhập không phụ thuộc thứ tự tải script.
+if(typeof window.updateSidebarForUser!=='function'){
+ window.updateSidebarForUser=function(user){
+  const isOwner=!!(user&&user.isOwner===true),isAdmin=!!(user&&user.isAdmin===true);
+  const ownerSpace=document.getElementById('ownerSpace');if(ownerSpace)ownerSpace.hidden=!isOwner;
+  const ownerPage=document.getElementById('ownerPage');if(ownerPage&&!isOwner)ownerPage.hidden=true;
+  const adminNav=document.getElementById('adminNav');if(adminNav)adminNav.hidden=!isAdmin;
+ };
+}
 const modal=document.getElementById('loginModal'), note=document.getElementById('authNote');
 const loginForm=document.getElementById('loginForm'), registerForm=document.getElementById('registerForm');
 const loginButton=loginForm.querySelector('button[type="submit"]'), registerButton=registerForm.querySelector('button[type="submit"]');
