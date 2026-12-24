@@ -351,6 +351,18 @@ footer{margin-top:auto;padding:17px 0 7px;border-top:1px solid var(--line);displ
  #communityPage .community-composer,#communityPage .community-post{padding:15px}
 }
 </style>
+<style id="community-spacing-width-fix">
+/* Đưa tiêu đề lên sát thanh điều hướng và mở rộng vùng bài viết */
+.content.community-active{max-width:none;width:100%;margin:0;padding:6px 26px 18px;min-width:0}
+.content.community-active #communityPage{width:100%;max-width:none;margin:0;padding:0;min-width:0}
+.content.community-active #communityPage .community-head{margin:0 0 12px;padding:0 0 12px;align-items:center}
+.content.community-active #communityPage .community-compose-trigger{margin:8px 0 14px}
+.content.community-active #communityPage .community-feed-head{margin:14px 0 10px}
+.content.community-active #communityPage .community-feed{width:100%;max-width:none}
+.content.community-active #communityPage .community-post,
+.content.community-active #communityPage .community-composer{width:100%;max-width:none}
+@media(max-width:700px){.content.community-active{padding:8px 14px 16px}.content.community-active #communityPage .community-head{margin-bottom:10px}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -663,6 +675,7 @@ function showAppPage(page){
  if(page==="students"&&!isOwner){page="overview";notify("Quản lý học sinh chỉ dành cho Thầy Hiếu GenZ.");}
  if(page==="kingdom"&&!isOwner){page="overview";notify("Vương quốc văn học trong khu vực này chỉ dành cho Thầy Hiếu GenZ.");}
  if(page==="library"&&!isOwner){page="overview";notify("Thư viện cá nhân chỉ dành cho Thầy Hiếu GenZ.");}
+ const contentArea=document.querySelector(".content");if(contentArea)contentArea.classList.toggle("community-active",page==="community");
  const pages={overview:"overviewPage",admin:"adminCenter",owner:"ownerPage",tools:"teachingToolsPage",results:"learningResultsPage",students:"studentManagementPage",kingdom:"literatureKingdomPage",library:"personalLibraryPage",classes:"myClassroomPage",community:"communityPage",blog:"blogPage"};
  Object.entries(pages).forEach(([key,id])=>{
   const el=document.getElementById(id);
