@@ -570,7 +570,7 @@ document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{
  if(href==="#admin"){e.preventDefault();showAppPage("admin");history.replaceState(null,"","#admin");}
  else if(href==="#owner-settings"){e.preventDefault();showAppPage("owner");history.replaceState(null,"","#owner-settings");}
  else if(href==="#home"){e.preventDefault();showAppPage("overview");history.replaceState(null,"","#home");}
- else if(href==="#classes"){e.preventDefault();showAppPage("classes");history.replaceState(null,"","#classes");window.loadMyClassroom?.();}\n else if(href==="#community"){e.preventDefault();showAppPage("community");history.replaceState(null,"","#community");loadCommunity();}
+ else if(href==="#classes"){e.preventDefault();showAppPage("classes");history.replaceState(null,"","#classes");window.loadMyClassroom?.();}\n else if(href==="#community"){e.preventDefault();showAppPage("community");history.replaceState(null,"","#community");window.loadCommunity?.();}
  else {showAppPage("overview");}
  closeMenu();
 }));
@@ -928,7 +928,7 @@ document.getElementById('communityFeed').addEventListener('submit',async e=>{
  const {error}=await supabase.from('genzedu_community_comments').insert({post_id:form.dataset.communityCommentForm,author_id:window.genzeduCurrentUserId,body});
  if(error){notify('Không thể gửi bình luận: '+error.message);return;}await loadCommunity();const el=document.getElementById('communityComments-'+form.dataset.communityCommentForm);if(el)el.hidden=false;
 });
-function watchCommunity(){if(communityChannel)return;communityChannel=supabase.channel('genzedu-community-feed').on('postgres_changes',{event:'*',schema:'public',table:'genzedu_community_posts'},()=>loadCommunity()).subscribe();}
+window.loadCommunity=loadCommunity;\nfunction watchCommunity(){if(communityChannel)return;communityChannel=supabase.channel('genzedu-community-feed').on('postgres_changes',{event:'*',schema:'public',table:'genzedu_community_posts'},()=>loadCommunity()).subscribe();}
 function unwatchCommunity(){if(communityChannel){supabase.removeChannel(communityChannel);communityChannel=null;}}
 \nasync function applySession(session){
  if(!session?.user){setSignedOut();return;}
