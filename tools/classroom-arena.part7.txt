@@ -2670,7 +2670,7 @@ v5Wyytuibp0T/IerHYULrUETStsVTZ+bf8HeRnGhe4xnDdK3e9Ad3+SPypDGnjGq77Rzd3cXwFdfu3dm
                 <div class="tb-group">
                     <span class="status-pill" id="stage-class-pill">
                         <i data-lucide="graduation-cap" class="ico hide-sm"></i>
-                        <span id="stage-class-text">8A1</span>
+                        <span id="stage-class-text">Lớp học</span>
                         <span class="sep">•</span>
                         <span id="stage-count-text">35/35</span>
                     </span>
