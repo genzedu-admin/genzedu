@@ -2599,7 +2599,7 @@ v5Wyytuibp0T/IerHYULrUETStsVTZ+bf8HeRnGhe4xnDdK3e9Ad3+SPypDGnjGq77Rzd3cXwFdfu3dm
                 <header class="lobby-header">
                     <div class="lobby-brand">
                         <h1 class="lobby-title">
-                            CLASSROOM ARENA <span class="title-accent">10-IN-1</span>
+                            GenZ Edu <span class="title-accent">ĐẤU TRƯỜNG</span>
                         </h1>
                         <p class="lobby-sub" id="genzedu-context-label">Đang kết nối với lớp học trong GenZ Edu…</p>
                     </div>
@@ -2631,7 +2631,7 @@ v5Wyytuibp0T/IerHYULrUETStsVTZ+bf8HeRnGhe4xnDdK3e9Ad3+SPypDGnjGq77Rzd3cXwFdfu3dm
                         </button>
                         <button type="button" class="btn btn-primary" id="btn-lobby-roster">
                             <i data-lucide="sliders" class="ico"></i>
-                            <span>Lớp &amp; Câu hỏi</span>
+                            <span>Ngân hàng câu hỏi</span>
                         </button>
                         <button type="button" class="btn" id="btn-auth-action" title="Đăng nhập Google để đồng bộ danh sách lớp trên mọi thiết bị">
                             <i data-lucide="user-check" class="ico"></i>
