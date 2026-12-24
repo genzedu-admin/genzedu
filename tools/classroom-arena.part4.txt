@@ -8708,6 +8708,10 @@ d(e, n);
                 if (rosterLabel) rosterLabel.textContent = String(names.length);
                 const input = document.getElementById("roster-input");
                 if (input) input.value = names.join("\n");
+                const contextLabel = document.getElementById("genzedu-context-label");
+                if (contextLabel) contextLabel.textContent = "Lớp " + (payload.className || "") + (payload.academicYear ? " · " + payload.academicYear : "");
+                const countLabel = document.getElementById("lobby-count-text");
+                if (countLabel) countLabel.textContent = names.length + "/" + names.length;
                 window.parent.postMessage({type:"GENZEDU_ROSTER_READY", payload:{count:names.length,className:payload.className || ""}}, "*");
             }),
             requestAnimationFrame(qm);
