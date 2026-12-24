@@ -658,7 +658,7 @@ async function loadLearningResults(){
  cls.onchange=()=>{grClassId=cls.value;const item=classes.find(x=>x.id===grClassId);grClassName=item?.class_name||'';grLoadClassResults();};
  document.getElementById('reloadLearningResults').onclick=()=>loadLearningResults();
  document.querySelectorAll('#grSemesterTabs button').forEach(b=>b.onclick=()=>{grSemester=b.dataset.semester;document.querySelectorAll('#grSemesterTabs button').forEach(x=>x.classList.toggle('active',x===b));grRenderTable();});
- if(grClassId)await grLoadClassResults();
+
 }
 function grRenderClassChoices(classes){
  const cls=document.getElementById('grClassSelect');cls.replaceChildren(new Option('— Chọn lớp —',''));
