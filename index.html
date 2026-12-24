@@ -806,7 +806,8 @@ function showAppPage(page){
 }
 document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{
  const href=a.getAttribute('href')||"";
- if(href==="#learning"){e.preventDefault();showAppPage("learning");history.replaceState(null,"","#learning");learningRender();}\n  else if(href==="#admin"){e.preventDefault();showAppPage("admin");history.replaceState(null,"","#admin");}
+ if(href==="#learning"){e.preventDefault();showAppPage("learning");history.replaceState(null,"","#learning");learningRender();}
+  else if(href==="#admin"){e.preventDefault();showAppPage("admin");history.replaceState(null,"","#admin");}
  else if(href==="#owner-settings"){e.preventDefault();showAppPage("owner");history.replaceState(null,"","#owner-settings");}
  else if(href==="#home"){e.preventDefault();showAppPage("overview");history.replaceState(null,"","#home");}
  else if(href==="#classes"){e.preventDefault();showAppPage("classes");history.replaceState(null,"","#classes");window.loadMyClassroom?.();}
