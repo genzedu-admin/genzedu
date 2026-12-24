@@ -8714,6 +8714,8 @@ d(e, n);
                     if (saveRow) saveRow.style.display = "none";
                     const contextLabel = document.getElementById("genzedu-context-label");
                     if (contextLabel) contextLabel.textContent = "Lớp " + (payload.className || "") + (payload.academicYear ? " · " + payload.academicYear : "");
+                    const stageClass = document.getElementById("stage-class-text");
+                    if (stageClass) stageClass.textContent = payload.className || "Lớp học";
                     const countLabel = document.getElementById("lobby-count-text");
                     if (countLabel) countLabel.textContent = names.length + "/" + names.length;
                     window.parent.postMessage({type:"GENZEDU_ROSTER_READY", payload:{count:names.length,className:payload.className || ""}}, "*");
