@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hành trình phá án – Từ đồng âm, từ đa nghĩa | GenZ Edu</title>
+<style>
+:root{--ink:#14213d;--blue:#2f6bff;--sun:#ffc933;--coral:#ff5d73;--mint:#1fbf9f;--bg:#fff8e6;--soft:#eef3ff;--mut:#5b6785}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{color:var(--ink);font:clamp(16px,1.9vw,23px)/1.5 "Segoe UI",system-ui,sans-serif;overflow:hidden;
+ background:radial-gradient(circle at 10% 15%,#ffe7a0 0,transparent 30%),radial-gradient(circle at 90% 88%,#cfe0ff 0,transparent 34%),var(--bg)}
+#top{position:fixed;inset:0 0 auto 0;height:54px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#fff;box-shadow:0 2px 10px rgba(20,33,61,.12);z-index:5}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--blue);white-space:nowrap}
+.brand svg{width:26px;height:26px}
+#act{flex:1;min-width:0;text-align:center;font-weight:700;color:var(--mut);font-size:.8em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lead{background:var(--sun);border-radius:999px;padding:3px 12px;font-weight:800;font-size:.75em;white-space:nowrap;max-width:36vw;overflow:hidden;text-overflow:ellipsis}
+.tape{position:fixed;top:54px;left:0;right:0;height:9px;z-index:4;background:repeating-linear-gradient(135deg,var(--sun) 0 14px,var(--ink) 14px 28px)}
+#deck{position:fixed;inset:72px 0 60px 0}
+.sl{position:absolute;inset:6px clamp(8px,2vw,28px);background:#fff;border-radius:24px;padding:clamp(16px,3vw,40px);overflow:auto;display:none;box-shadow:0 12px 30px rgba(20,33,61,.14)}
+.sl.on{display:block}
+h1,h2{margin:0 0 .4em;line-height:1.15;font-weight:800}
+h1{font-size:2.4em}h2{font-size:1.55em}
+p{margin:.45em 0}
+.tag{display:inline-block;background:var(--soft);color:var(--blue);font-weight:800;font-size:.7em;border-radius:999px;padding:2px 12px;margin-bottom:.5em}
+.clue{background:var(--soft);border-left:6px solid var(--blue);border-radius:0 14px 14px 0;padding:.6em .9em;margin:.55em 0;font-size:1.1em}
+.box{background:#e6fbf6;border:2px solid var(--mint);border-radius:14px;padding:.6em .9em;margin:.6em 0}
+.def{background:#fff4cc;border-left:6px solid var(--sun);border-radius:0 14px 14px 0;padding:.6em .9em;margin:.6em 0;font-weight:700}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.file{border:2px dashed var(--coral);border-radius:16px;padding:.7em .9em;background:#fff5f6;text-align:center}
+.file .q{font-size:2.2em;font-weight:800;color:var(--coral);line-height:1}
+ul{margin:.3em 0;padding-left:1.2em}li{margin:.25em 0}
+.st.hide{display:none}
+.stars{display:flex;flex-wrap:wrap;gap:14px;margin:.7em 0}.star{width:92px;text-align:center;font-size:.72em;font-weight:700;line-height:1.25}.av{width:72px;height:72px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;color:#fff;font-size:2em;overflow:hidden;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--sun)}.av img{width:100%;height:100%;object-fit:cover}
+button{font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:999px;padding:.45em 1.1em;background:var(--blue);color:#fff;box-shadow:0 4px 0 #1b47b8}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 #1b47b8}
+button.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+button.big{background:var(--sun);color:var(--ink);box-shadow:0 5px 0 #c99500;font-size:1.2em;padding:.55em 1.6em}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+textarea{width:100%;font:inherit;padding:.4em .6em;border:2px solid #c9d4f5;border-radius:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:.5em 0}
+.who{font-weight:800;color:var(--coral)}
+.opts{display:grid;gap:8px;margin:.6em 0}
+.opt{text-align:left;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px #c9d4f5;border-radius:14px}
+.opt.ok{background:var(--mint);color:#fff;box-shadow:none}.opt.bad{background:var(--coral);color:#fff;box-shadow:none}
+.exp{display:none;background:var(--soft);border-radius:14px;padding:.5em .8em;margin:.5em 0}
+.stamp{position:absolute;right:18px;top:14px;font-weight:800;font-size:1.1em;border:4px solid;border-radius:10px;padding:2px 12px;transform:rotate(-8deg);display:none;background:#fff}
+.stamp.ok{display:block;color:var(--mint)}.stamp.bad{display:block;color:var(--coral)}
+table{border-collapse:separate;border-spacing:0;width:100%;border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px #c9d4f5}
+th,td{padding:.4em .7em;text-align:left;vertical-align:top;border-bottom:1px solid #dfe6fb}th{background:var(--blue);color:#fff}tr:last-child td{border-bottom:0}
+.cover{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;position:relative;overflow:hidden}
+.cover.on{display:flex}
+.fp{position:absolute;right:-70px;top:-70px;width:320px;height:320px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 10px,rgba(47,107,255,.15) 10px 14px)}
+.hero svg{display:block}
+.cover h1{font-size:clamp(1.8em,5vw,3em);margin:.2em 0}.cover h1 span{display:block;color:var(--coral)}
+.win{font-weight:800;font-size:1.5em;margin:.3em 0}
+#score{position:fixed;top:63px;right:0;bottom:0;width:min(340px,88vw);background:#fff;z-index:6;padding:16px;overflow:auto;box-shadow:-8px 0 24px rgba(20,33,61,.2);border-radius:20px 0 0 0;transform:translateX(110%);transition:transform .25s}
+#score.open{transform:none}
+#rows{list-style:none;margin:.5em 0;padding:0}#rows li{display:grid;grid-template-columns:30px 1fr 36px;gap:8px;align-items:center;padding:6px 0;font-size:.85em}
+.rk{width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:800}
+#rows li:nth-child(1) .rk{background:var(--sun)}#rows li:nth-child(2) .rk{background:#dfe3ea}#rows li:nth-child(3) .rk{background:#f2c9a0}
+.nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.br{height:7px;background:var(--soft);border-radius:9px;margin-top:3px}.br i{display:block;height:100%;background:var(--blue);border-radius:9px}
+#nav{position:fixed;left:0;right:0;bottom:0;height:60px;display:flex;align-items:center;justify-content:center;gap:12px}
+#barw{position:fixed;left:0;right:0;bottom:60px;height:4px;background:rgba(20,33,61,.1)}#bar{height:100%;width:0;background:var(--coral)}
+@media(prefers-reduced-motion:no-preference){.stamp.ok,.stamp.bad{animation:th .25s ease-out}@keyframes th{from{transform:rotate(-8deg) scale(1.8);opacity:0}}}
+
+.hero{position:relative;width:clamp(150px,28vw,230px);height:clamp(100px,19vw,150px);margin:0 auto .6em}
+.hero .hat{position:absolute;left:0;top:0;width:100%;height:100%;animation:flo 3s ease-in-out infinite}
+.hero .lup{position:absolute;right:-20%;bottom:-26%;width:46%;aspect-ratio:1;color:var(--blue);transform:rotate(-12deg);animation:flo 3s .4s ease-in-out infinite reverse}
+@keyframes flo{50%{transform:translateY(-8px)}}
+.env{position:relative;width:min(400px,86%);height:200px;margin:70px auto 18px;background:#e9bd5e;border-radius:8px;box-shadow:0 10px 24px rgba(20,33,61,.25);cursor:pointer;perspective:800px}
+.env .paper{position:absolute;left:7%;right:7%;top:8%;height:84%;background:#fffdf5;border-radius:4px;background-image:repeating-linear-gradient(transparent 0 22px,#d9e2fb 22px 24px);z-index:1}
+.env .front{position:absolute;inset:0;border-radius:8px;background:linear-gradient(160deg,#f6d98c,#e3b250);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:3}
+.env .flap{position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(#d9a93f,#c99430);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:5;transition:transform .5s}
+.env .seal{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7a8a,#b3261e);color:#fff;display:grid;place-items:center;z-index:6;box-shadow:0 3px 6px rgba(0,0,0,.3);transition:.3s}
+.env .seal svg{width:28px;height:28px}
+.env.open .flap{transform:rotateX(180deg);z-index:0}.env.open .seal{opacity:0;transform:scale(.3)}
+.env.open .paper{animation:pup .7s .35s forwards}
+@keyframes pup{0%{transform:none;z-index:1}40%{z-index:1}41%{z-index:4}100%{transform:translateY(-46px);z-index:4}}
+.env.arrive{animation:drop .8s cubic-bezier(.3,1.4,.5,1)}
+@keyframes drop{from{transform:translateY(-160%) rotate(-8deg);opacity:0}}
+.env::after{content:"Thư mới!";position:absolute;right:-10px;top:-14px;background:var(--coral);color:#fff;font-weight:800;font-size:.6em;padding:2px 10px;border-radius:999px;animation:ping 1s infinite;z-index:7}
+.env.open::after{display:none}
+@keyframes ping{50%{transform:scale(1.15)}}
+.letter{background:#fffdf5;border:1px solid #e6d9aa;border-radius:6px;padding:.8em 1.1em;margin:.6em auto;max-width:680px;font-family:var(--vns);line-height:1.55;box-shadow:0 8px 20px rgba(20,33,61,.15);position:relative;animation:unfold .8s both;transform-origin:top}
+.letter.hide{display:none}
+.letter::after{content:"TUYỆT MẬT";position:absolute;right:10px;top:-12px;border:3px solid var(--coral);color:var(--coral);font:800 .65em system-ui;padding:0 8px;border-radius:6px;transform:rotate(6deg);background:#fff}
+@keyframes unfold{from{clip-path:inset(0 0 100% 0);opacity:.4}to{clip-path:inset(-20px);opacity:1}}
+.cipher{display:none;background:#14213d;color:#5cffd1;font:700 .95em var(--vnm);padding:.6em .9em;border-radius:12px;margin:.5em 0;border-left:6px solid var(--mint);min-height:2.4em}
+.cipher::before{content:"BẢN GIẢI MÃ";color:var(--sun);font-size:.7em;display:block;letter-spacing:.1em}
+#wipe{position:fixed;inset:63px 0 60px 0;z-index:7;pointer-events:none;opacity:0;background:repeating-linear-gradient(135deg,var(--sun) 0 22px,var(--ink) 22px 44px)}
+#wipe.run{animation:wp .55s ease-in}
+@keyframes wp{0%{opacity:1;clip-path:inset(0 100% 0 0)}50%{opacity:1;clip-path:inset(0)}100%{opacity:0;clip-path:inset(0 0 0 100%)}}
+#chy{position:fixed;left:0;bottom:78px;z-index:8;background:var(--ink);color:#fff;font-weight:800;padding:.3em 1em .3em .8em;border-left:8px solid var(--sun);transform:translateX(-110%);max-width:90vw;font-size:.85em;pointer-events:none}
+#chy.show{animation:chy 2.6s ease both}
+@keyframes chy{10%,80%{transform:none}100%{transform:translateX(-110%)}}
+.sl.on{animation:fileIn .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes fileIn{from{opacity:0;transform:translateX(36px) rotate(1deg)}}
+.clue{position:relative}.clue::after{content:"VẬT CHỨNG";position:absolute;right:12px;top:-10px;background:var(--coral);color:#fff;font-size:.5em;font-weight:800;padding:1px 8px;border-radius:6px;letter-spacing:.08em}
+.file .mk{width:72px;height:44px;color:var(--coral)}
+.beams{position:relative;height:0}.beams i{position:absolute;top:-6px;width:90px;height:150px;background:linear-gradient(rgba(255,201,51,.55),transparent);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);transform-origin:top;animation:sw 4s ease-in-out infinite;pointer-events:none}
+.beams i:nth-child(1){right:16%}.beams i:nth-child(2){right:8%;animation-delay:-1.3s}.beams i:nth-child(3){right:24%;animation-delay:-2.6s}
+@keyframes sw{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(22deg)}}
+@media(prefers-reduced-motion:reduce){.sl.on,.env.arrive,.letter,#wipe.run,#chy.show,.beams i,.hero svg{animation:none!important}.env.open .paper{animation:none;transform:translateY(-46px);z-index:4}.letter{clip-path:none}}
+
+.cast{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:1em 0 .6em}
+
+.cc{position:relative;background:#fff;border-radius:16px;padding:7px;box-shadow:0 0 0 4px var(--c),0 12px 24px rgba(20,33,61,.2);transform:rotate(var(--r,0deg));transition:transform .2s;text-align:center}
+.cc:hover{transform:rotate(0) translateY(-4px) scale(1.03)}
+.cc::before{content:"★";position:absolute;top:-12px;left:-10px;z-index:2;width:30px;height:30px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center;font-size:.9em;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.cc .ph{aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:linear-gradient(165deg,var(--c),#14213d);display:grid;place-items:end center;color:rgba(255,255,255,.5)}
+.cc .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.cc .ph svg{width:70%;height:80%}
+.cc .nm2{margin-top:8px;font-weight:800;line-height:1.15;background:var(--c);color:#fff;border-radius:999px;padding:4px 8px;font-size:.8em}
+.cc small{display:block;color:var(--mut);font-size:.62em;margin-top:3px;font-weight:700}
+.letter .lh{display:flex;align-items:center;gap:10px;border-bottom:2px solid #d9c27a;padding-bottom:.4em;margin-bottom:.6em;font-family:system-ui,sans-serif}
+.letter .lh svg{width:40px;height:40px;color:var(--blue);flex:none}.letter .lh small{color:var(--mut)}
+.letter p{margin:.5em 0}.letter .sg{text-align:right;margin-right:90px}.letter .ps{font-size:.8em;font-style:italic;color:var(--mut);border-top:1px dashed #d9c27a;padding-top:.4em}
+.letter .seal2{position:absolute;right:14px;bottom:44px;border:3px double var(--coral);color:var(--coral);border-radius:50%;width:88px;height:88px;display:grid;place-items:center;text-align:center;font:800 .55em/1.3 system-ui;transform:rotate(-14deg);opacity:.85}
+#top button{font-size:.8em;padding:.35em .9em}
+#ed{position:fixed;inset:0;z-index:30;background:#fff8e6;overflow:auto;display:none}#ed.open{display:block}
+#ed .ew{max-width:860px;margin:0 auto;padding:14px}
+#ed h1{margin:.2em 0}#ed h2{margin:0 0 .5em;font-size:1.2em}
+#ed .bar{position:sticky;top:0;z-index:3;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#fff;padding:10px;border-radius:0 0 14px 14px;box-shadow:0 4px 14px rgba(20,33,61,.15)}
+#ed .card{background:#fff;border-radius:18px;padding:14px;margin:14px 0;box-shadow:0 6px 18px rgba(20,33,61,.1)}
+#ed label{display:block;font-weight:700;font-size:.8em;margin:.6em 0 .2em}
+#ed textarea,#ed input:not([type=color]):not([type=file]){width:100%;font:inherit;padding:.4em .6em;border:2px solid #c9d4f5;border-radius:10px}
+#ed textarea{min-height:64px}
+#ed .it{border:2px dashed #c9d4f5;border-radius:14px;padding:10px;margin:10px 0;background:#fbfcff}
+#ed .hd{display:flex;justify-content:space-between;align-items:center}
+#ed button.x{background:var(--coral);box-shadow:none;padding:.2em .8em}
+#ed .hint{color:var(--mut)}
+#ed #e-toast{font-weight:800;color:#1b8a6a}#ed #e-toast.err{color:var(--coral)}
+#ed .gr{display:grid;grid-template-columns:120px 1fr;gap:12px}
+#ed .pv{aspect-ratio:3/4;border-radius:10px;border:3px solid #fff;box-shadow:0 0 0 3px #c9d4f5}
+.film.on{display:flex;flex-direction:column}
+.reel{flex:1;display:flex;flex-direction:column;min-height:0}
+.screen{position:relative;flex:1;min-height:200px;background:#0e1630;border-radius:14px;overflow:hidden;display:grid;place-items:center;box-shadow:inset 0 0 0 4px #14213d}
+.screen::before,.screen::after{content:"";position:absolute;left:0;right:0;height:14px;z-index:2;background:repeating-linear-gradient(90deg,#0e1630 0 14px,rgba(255,255,255,.55) 14px 24px,#0e1630 24px 34px)}
+.screen::before{top:0}.screen::after{bottom:0}
+.screen img{max-width:92%;max-height:86%;display:block;border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.5);animation-fill-mode:both;animation-timing-function:ease-in-out}
+.kb-in{animation-name:kbin}.kb-out{animation-name:kbout}.kb-l{animation-name:kbl}.kb-r{animation-name:kbr}
+@keyframes kbin{0%{opacity:0;transform:scale(1)}8%{opacity:1}100%{opacity:1;transform:scale(1.1)}}
+@keyframes kbout{0%{opacity:0;transform:scale(1.1)}8%{opacity:1}100%{opacity:1;transform:scale(1)}}
+@keyframes kbl{0%{opacity:0;transform:scale(1.06) translateX(3%)}8%{opacity:1}100%{opacity:1;transform:scale(1.06) translateX(-3%)}}
+@keyframes kbr{0%{opacity:0;transform:scale(1.06) translateX(-3%)}8%{opacity:1}100%{opacity:1;transform:scale(1.06) translateX(3%)}}
+.fbar{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:10px}
+#fcap{font-weight:800;flex:1;min-width:200px}
+.fctl{display:flex;gap:10px;align-items:center}#fcnt{font-size:.8em;color:var(--mut);font-weight:700}
+#fdots{display:flex;gap:5px}#fdots i{width:10px;height:10px;border-radius:50%;background:#c9d4f5}#fdots i.on{background:var(--coral)}
+@media(prefers-reduced-motion:reduce){.screen img{animation:none!important;opacity:1}}
+
+/* ===== Giao diện v2: hiện đại, chuyên nghiệp ===== */
+:root{--ink:#0f1b3d;--blue:#2f6bff;--sun:#ffb800;--coral:#ff5470;--mint:#12b886;--mut:#5f6c8c;--line:#e3e9f8;--soft:#f3f6ff}
+body{font:clamp(16px,1.8vw,22px)/1.6 Inter,'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--ink);background:radial-gradient(1200px 600px at 80% -10%,rgba(47,107,255,.45),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(255,184,0,.18),transparent 55%),linear-gradient(160deg,#0c1633,#14275e)}
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px;pointer-events:none}
+#top{height:56px;background:rgba(12,22,51,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(255,255,255,.08);color:#fff}
+.brand{color:#fff;letter-spacing:.02em}.brand svg{color:var(--sun)}
+#act{color:rgba(255,255,255,.75)}
+#lead{background:rgba(255,184,0,.16);color:#ffd166;border:1px solid rgba(255,184,0,.35);font-weight:700}
+#top button{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);font-weight:600;border-radius:10px}
+#top button:hover{background:rgba(255,255,255,.18)}
+.tape{top:56px;height:3px;background:linear-gradient(90deg,var(--blue),var(--sun))}
+#deck{inset:68px 0 64px 0}
+#wipe{inset:59px 0 64px 0}
+#score{top:59px;background:rgba(255,255,255,.97);border-radius:20px 0 0 20px}
+#nav{height:64px;color:#fff}#barw{bottom:64px;height:3px;background:rgba(255,255,255,.12)}#bar{background:linear-gradient(90deg,var(--blue),var(--sun))}
+#nav button.alt{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+#cnt{color:rgba(255,255,255,.8);font-weight:600;font-size:.85em}
+#chy{background:rgba(12,22,51,.92);border-left:4px solid var(--sun);border-radius:0 10px 10px 0;font-weight:700;letter-spacing:.02em}
+#steps{flex:1;display:flex;justify-content:center;align-items:center;gap:6px;min-width:0}
+#steps span{position:relative;font-size:.72em;font-weight:700;color:rgba(255,255,255,.5);padding:4px 12px 4px 26px;border-radius:999px;white-space:nowrap}
+#steps span::before{content:'';position:absolute;left:10px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:rgba(255,255,255,.3)}
+#steps span.done{color:rgba(255,255,255,.85)}#steps span.done::before{background:var(--mint)}
+#steps span.on{color:#0f1b3d;background:var(--sun)}#steps span.on::before{background:#0f1b3d}
+@media(max-width:1000px){#steps{display:none}}@media(min-width:1001px){#act{display:none}}
+.sl{inset:6px clamp(8px,2.4vw,40px);padding:clamp(18px,3.2vw,44px);border-radius:22px;background:#fff;box-shadow:0 24px 60px rgba(4,10,30,.45),0 0 0 1px rgba(255,255,255,.06)}
+h1,h2{letter-spacing:-.02em;font-weight:800}
+.sl h2{font-size:clamp(1.4em,3.2vw,1.9em);margin-bottom:.6em}
+.sl h2::after{content:'';display:block;width:56px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--sun));margin-top:.35em}
+.tag{background:rgba(47,107,255,.1);color:var(--blue);border:1px solid rgba(47,107,255,.25);text-transform:uppercase;letter-spacing:.08em;font-size:.62em;padding:3px 12px;font-weight:800}
+.clue{background:linear-gradient(180deg,#f7f9ff,#eef3ff);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:.75em 1em;box-shadow:0 1px 2px rgba(15,27,61,.05)}
+.clue::after{content:'Vật chứng';text-transform:uppercase;background:#fff;color:var(--blue);border:1px solid rgba(47,107,255,.3);letter-spacing:.06em;font-size:.5em;top:-9px;padding:1px 9px}
+.box{background:#f0fbf7;border:1px solid #bfe9d9;border-left:5px solid var(--mint);border-radius:12px}
+.def{background:linear-gradient(135deg,#fff8e1,#fff1c2);border:1px solid #ffe08a;border-left:5px solid var(--sun);border-radius:12px;font-weight:600}
+.file{border:1px solid #ffd3da;background:linear-gradient(180deg,#fff7f8,#fff);border-radius:16px;box-shadow:0 6px 18px rgba(255,84,112,.1)}
+.fit>ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;counter-reset:g}
+.fit>ul li{counter-increment:g;position:relative;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:.8em 1em .8em 3em;margin:0}
+.fit>ul li::before{content:counter(g);position:absolute;left:.8em;top:.8em;width:1.6em;height:1.6em;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.8em}
+button{font-weight:700;border-radius:12px;padding:.55em 1.2em;background:linear-gradient(180deg,#4a82ff,#2f6bff);color:#fff;box-shadow:0 6px 16px rgba(47,107,255,.35);transition:transform .15s,box-shadow .15s,filter .15s}
+button:hover{transform:translateY(-1px);filter:brightness(1.05)}button:active{transform:none;box-shadow:0 2px 6px rgba(47,107,255,.3)}
+button.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #cdd7f2}button.alt:hover{box-shadow:inset 0 0 0 1.5px var(--blue);color:var(--blue)}
+button.big{background:linear-gradient(180deg,#ffc933,#ffa800);color:#1c1400;box-shadow:0 10px 26px rgba(255,168,0,.45);font-size:1.15em;padding:.7em 2em;border-radius:14px}
+.opts{counter-reset:o}
+.opt{counter-increment:o;position:relative;padding:.7em 1em .7em 3em;border-radius:14px;background:#fff;color:var(--ink);font-weight:600;text-align:left;box-shadow:inset 0 0 0 1.5px var(--line),0 1px 2px rgba(15,27,61,.05)}
+.opt::before{content:counter(o,upper-alpha);position:absolute;left:.7em;top:50%;transform:translateY(-50%);width:1.7em;height:1.7em;border-radius:8px;background:var(--soft);color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:.85em}
+.opt:not(:disabled):hover{background:#f7faff;box-shadow:inset 0 0 0 2px var(--blue)}
+.opt:disabled:not(.ok):not(.bad){opacity:.6;cursor:default}
+.opt.ok{opacity:1;background:#e8faf3;color:#0b6b4d;box-shadow:inset 0 0 0 2px var(--mint)}.opt.ok::before{content:'✓';background:var(--mint);color:#fff}
+.opt.bad{opacity:1;background:#fff0f2;color:#a3162f;box-shadow:inset 0 0 0 2px var(--coral)}.opt.bad::before{content:'✕';background:var(--coral);color:#fff}
+.exp{background:var(--soft);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px}
+.stamp{border-width:3px;border-radius:8px;letter-spacing:.06em;font-size:.95em}
+.cipher{border-radius:12px;box-shadow:0 6px 18px rgba(15,27,61,.2)}
+table{box-shadow:0 0 0 1px var(--line);border-radius:14px}
+th{background:linear-gradient(180deg,#3a74ff,#2f6bff);font-weight:700}td{border-bottom:1px solid var(--line)}tr:nth-child(even) td{background:#f7f9ff}td:first-child{font-weight:700;color:var(--blue);white-space:nowrap}
+.cc{border-radius:18px;box-shadow:0 0 0 3px var(--c),0 16px 32px rgba(15,27,61,.22)}.cc .nm2{border-radius:10px}
+.rk{background:var(--soft);color:var(--blue)}.br i{background:linear-gradient(90deg,#4a82ff,#7aa2ff)}
+.sl.cover{background:radial-gradient(700px 380px at 50% 18%,rgba(47,107,255,.55),transparent 70%),linear-gradient(160deg,#0f1b3d,#16306f);color:#fff}
+.cover h1{font-size:clamp(1.9em,5.2vw,3.2em);letter-spacing:-.03em;margin-top:.3em}.cover h1 span{color:var(--sun)}
+.cover p{color:rgba(255,255,255,.75);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.8em}
+.cover .lup{color:var(--sun)}.cover .fp{background:repeating-radial-gradient(circle,transparent 0 10px,rgba(255,255,255,.08) 10px 13px)}
+.cover button.big{margin-top:1.2em}
+
+.chip{display:inline-block;font-size:.62em;font-weight:800;border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;background:var(--soft);color:var(--mut);border:1px solid var(--line);vertical-align:top}
+.chip.lv1{background:#e8faf3;color:#0b6b4d;border-color:#bfe9d9}.chip.lv2{background:#fff6dd;color:#8a5b00;border-color:#ffe08a}.chip.lv3{background:#fff0f2;color:#a3162f;border-color:#ffd3da}
+.chip.pt{background:var(--ink);color:#ffd166;border-color:var(--ink)}
+.dhead{display:flex;align-items:center;gap:14px;margin-bottom:.4em}.dhead h2{margin:0}
+.dcode{font:800 1.3em/1 var(--vnm);background:var(--ink);color:var(--sun);padding:.3em .7em;border-radius:8px;letter-spacing:.12em}
+.dgrid{display:grid;grid-template-columns:230px 1fr;gap:18px}
+.dcard{position:relative;background:#fffdf5;border:1px solid #e6d9aa;border-radius:14px;padding:12px;box-shadow:0 10px 24px rgba(15,27,61,.12);align-self:start}
+.dcard::after{content:'Tuyệt mật';position:absolute;top:8px;right:-8px;background:#fff;color:var(--coral);border:2px solid var(--coral);border-radius:6px;font-weight:800;font-size:.55em;padding:0 8px;transform:rotate(7deg);text-transform:uppercase}
+.mug{position:relative;aspect-ratio:4/3;border-radius:10px;background:linear-gradient(165deg,#2a3a73,#0f1b3d);display:grid;place-items:end center;color:rgba(255,255,255,.3);overflow:hidden}
+.mug .sil{width:60%;height:92%}.mug .mk2{position:absolute;left:50%;top:14%;width:46%;height:28%;margin-left:-23%;color:var(--coral)}
+.mug .unk{position:absolute;right:10px;bottom:4px;font-size:2em;color:var(--sun)}
+.dcard dl{margin:.6em 0 0}.dcard dt{font-size:.58em;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-top:.6em}.dcard dd{margin:0;font-weight:700}
+.redact{background:#0f1b3d;color:#0f1b3d;border-radius:4px;user-select:none;transition:all .4s}
+.dossier:has(.kl:not(.hide)) .redact{background:transparent;color:var(--coral)}
+.dmain h3{font-size:.7em;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);margin:1em 0 .3em}
+.qline{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:10px;padding:.4em .8em;margin:.3em 0}.qline i{font-style:normal;font-weight:800;color:#fff;background:var(--blue);border-radius:6px;padding:0 7px;font-size:.8em;margin-top:.15em}
+.verdict{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:2px solid var(--mint);background:#effcf6;border-radius:14px;padding:.7em 1em;margin:.6em 0}
+.verdict .vs{font-weight:800;color:var(--mint);border:3px solid var(--mint);border-radius:8px;padding:2px 10px;transform:rotate(-4deg);letter-spacing:.05em;font-size:.85em;white-space:nowrap}
+.verdict .kq{font-size:1.2em;color:#0b6b4d}
+
+/* ===== v3: nền tươi sáng, chữ lớn hơn, trang đầu mới, mỗi trang vừa khung hình ===== */
+body{font:clamp(18px,2.1vw,26px)/1.6 Nunito,'Be Vietnam Pro','Segoe UI',system-ui,sans-serif;color:var(--ink);background:radial-gradient(900px 520px at 88% -8%,#ffd9a0 0,transparent 60%),radial-gradient(900px 560px at -6% 108%,#b8e0ff 0,transparent 56%),radial-gradient(700px 420px at 52% 46%,#ffe3f0 0,transparent 62%),linear-gradient(160deg,#eaf6ff,#fff5e0)}
+body::before{background-image:radial-gradient(rgba(47,107,255,.1) 1.2px,transparent 1.4px);background-size:28px 28px}
+#top{background:rgba(255,255,255,.9);color:var(--ink);box-shadow:0 2px 16px rgba(47,107,255,.18)}
+.brand{color:var(--blue)}.brand svg{color:var(--coral)}
+#act{color:var(--mut)}
+#lead{background:#fff4cc;color:#8a5b00;border:1px solid #ffd666}
+#top button{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #cdd7f2}#top button:hover{background:#f3f6ff}
+#steps span{color:#8794b8}#steps span::before{background:#c9d4f5}
+#steps span.done{color:#0b6b4d}#steps span.done::before{background:var(--mint)}
+#steps span.on{color:#fff;background:linear-gradient(90deg,#2f6bff,#8a5cff)}#steps span.on::before{background:#fff}
+#nav{color:var(--ink)}#nav button.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #cdd7f2}#cnt{color:var(--mut)}
+#barw{background:rgba(47,107,255,.14)}
+.sl{overflow:hidden;box-shadow:0 18px 44px rgba(47,107,255,.2),0 0 0 1px rgba(47,107,255,.08)}
+.fit{transform-origin:top left}
+.sl h2{font-family:'Baloo 2',Nunito,system-ui,sans-serif;font-size:clamp(1.5em,3.4vw,2.1em);line-height:1.15;background:linear-gradient(90deg,#1f4fd8,#8a3df0 60%,#e0457b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sl.cover{background:radial-gradient(520px 320px at 12% 12%,#ffe08a 0,transparent 70%),radial-gradient(560px 360px at 92% 90%,#a9d8ff 0,transparent 70%),radial-gradient(460px 300px at 85% 10%,#ffc2dd 0,transparent 70%),linear-gradient(160deg,#fff,#f1f7ff);color:var(--ink)}
+.cover .fp{background:repeating-radial-gradient(circle,transparent 0 10px,rgba(47,107,255,.14) 10px 13px)}
+.cover .lup{color:var(--coral)}
+.cover h1{margin:.2em 0 .3em;line-height:1.05}
+.cover h1 .t1{display:block;font:800 clamp(2.2em,8vw,4.8em)/1.02 'Baloo 2',Nunito,sans-serif;letter-spacing:-.02em;background:linear-gradient(90deg,#ff3d81,#ff9a1f,#f5c400,#1fbf74,#2f8bff,#8a5cff,#ff3d81);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite;filter:drop-shadow(0 3px 0 rgba(15,27,61,.12))}
+.cover h1 .t2{display:block;margin-top:.1em;font:400 clamp(1.4em,4.6vw,2.7em)/1.25 Lobster,'Baloo 2',cursive;background:linear-gradient(90deg,#2f6bff,#8a5cff,#ff3d81);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cover h1 .dash{-webkit-text-fill-color:#ffb800;color:#ffb800;margin-right:.15em}
+@keyframes shine{to{background-position:-300% 0}}
+.cover .meta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin:.4em 0 1em}
+.cover .chipc{font:800 .75em Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#2f6bff,#8a5cff);padding:.4em 1.1em;border-radius:999px}
+.cover .teacher{display:inline-flex;align-items:center;gap:.6em;border:2px solid transparent;background-image:linear-gradient(#fff,#fff),linear-gradient(90deg,#ff9a1f,#ff3d81);background-origin:border-box;background-clip:padding-box,border-box;border-radius:999px;padding:.25em 1.2em;box-shadow:0 8px 20px rgba(255,61,129,.18)}
+.cover .teacher i{font-style:normal;color:var(--mut);font-weight:700;font-size:.75em}
+.cover .teacher b{font:800 1.15em 'Baloo 2',Nunito,sans-serif;color:#c2185b}
+.sl.film{padding:8px 10px}
+.film .tag,.film h2{display:none}
+.reel{position:relative}
+.screen{padding:16px 6px;background:linear-gradient(160deg,#17306f,#0b1534);border-radius:16px}
+.screen img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;box-shadow:none;border-radius:0}
+.fbar{margin-top:8px}#fcap{font-size:1.05em;color:var(--ink)}
+#ready{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) scale(.85);opacity:0;pointer-events:none;transition:opacity .4s,transform .4s;z-index:5;font-size:1.25em;padding:.8em 2.2em;white-space:nowrap}
+.reel.end #ready{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1);animation:rp 1.6s ease-in-out infinite}
+@keyframes rp{50%{transform:translate(-50%,-50%) scale(1.06)}}
+.reel.end .screen img{filter:brightness(.45) blur(1px);transition:filter .6s}
+@media(prefers-reduced-motion:reduce){.cover h1 .t1,.reel.end #ready{animation:none}}
+
+/* ===== v4: khung trình chiếu 16:9 cố định, tự co giãn, không cuộn, có toàn màn hình ===== */
+html,body{height:100%;overflow:hidden}
+#deck{position:fixed;inset:64px 0 68px 0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;margin:-360px 0 0 -640px;transform-origin:50% 50%;transform:scale(var(--k,1))}
+.sl{inset:0;padding:36px 56px;font-size:26px;border-radius:22px;overflow:hidden!important;overflow:clip!important}
+.sl h2{font-size:1.75em}
+.sl.cover:not(.on){display:none}
+.sl.cover{height:100%;min-height:0}
+.cover .hero{width:230px;height:150px}
+.cover h1{font-size:26px}
+.cover h1 .t1{font-size:84px}.cover h1 .t2{font-size:46px}
+.env.gone{display:none}
+.cast{gap:14px;margin:.6em 0 .4em}
+.cc .ph{aspect-ratio:auto;height:210px}
+.cc .ph img{object-position:center top}
+.dgrid{grid-template-columns:200px 1fr;gap:16px}
+#wipe{inset:64px 0 68px 0}
+.fit{width:100%}
+/* thanh điều khiển gọn hơn, không tràn ở màn hình nhỏ */
+#top{gap:8px}.brand{flex:none}
+#steps{overflow:hidden}#steps span{padding:4px 9px 4px 22px}#steps span::before{left:8px}
+#top button,#nav button{white-space:nowrap}
+#top,.tape,#nav,#barw{transition:opacity .35s,transform .35s,bottom .35s}
+/* chế độ toàn màn hình: slide choán hết màn hình, thanh công cụ tự ẩn khi không di chuột */
+html.fsm #deck,html.fsm #wipe{inset:0}
+html.fsm.idle #top,html.fsm.idle .tape{opacity:0;transform:translateY(-110%);pointer-events:none}
+html.fsm.idle #nav{opacity:0;transform:translateY(110%);pointer-events:none}
+html.fsm.idle #barw{bottom:0}
+html.fsm.idle{cursor:none}
+html.fsm #chy{bottom:20px}
+
+/* ===== v5: phông chữ chuẩn tiếng Việt (đủ dấu, không bị cắt dấu) ===== */
+:root{--vn:Nunito,'Be Vietnam Pro','Segoe UI','Segoe UI Variable',Roboto,'Noto Sans','Helvetica Neue',Arial,sans-serif;--vnh:'Baloo 2',Nunito,'Be Vietnam Pro','Segoe UI',Roboto,'Noto Sans',Arial,sans-serif;--vnm:'Roboto Mono','Noto Sans Mono',Consolas,'DejaVu Sans Mono',ui-monospace,monospace;--vns:'Noto Serif','Times New Roman',Times,serif}
+body,button,textarea,input,select{font-family:var(--vns)}
+.letter{font-family:var(--vns)}
+.letter .lh,.letter::after,.letter .seal2{font-family:var(--vn)}
+.cipher,.dcode{font-family:var(--vnm)}
+.sl h2,.brand,.cover h1 .t1,.cover h1 .t2,.cover .teacher b{font-family:var(--vnh)}
+.cover h1 .t2{font-weight:700;font-style:normal}
+.sl h2,.cover h1,.cover h1 .t1,.cover h1 .t2{padding-top:.14em;padding-bottom:.14em}
+.sl h2{line-height:1.35}
+.cover h1{line-height:1.3}
+.cover h1 .t1{line-height:1.3}
+.cover h1 .t2{line-height:1.4}
+h1,h2,h3,.tag,.chip,.nm2,th{line-height:1.35}
+
+/* ---- Giấy chứng nhận top 3 ---- */
+#certM{position:fixed;inset:0;z-index:60;background:rgba(20,33,61,.72);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:16px}
+#certM.open{display:flex}
+#certP{background:#fff;border-radius:20px;width:min(980px,100%);padding:18px 20px 22px;box-shadow:0 20px 50px rgba(0,0,0,.35);font-size:15px}
+#certP h3{margin:0 0 10px;font-size:1.35em}
+#certP .cf{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0}
+#certP label{display:block;font-weight:700;font-size:.85em;color:var(--mut)}
+#certP input{width:100%;margin-top:3px;padding:8px 10px;border:2px solid #cdd7f2;border-radius:10px;font:inherit;color:var(--ink)}
+#certP .ca{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#certP .ca button{font-size:.95em;padding:.5em 1em}
+#podium{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:.5em 0 .8em}
+#podium .ci{border:2px solid #e3e9fb;border-radius:14px;padding:10px;background:#f8faff}
+#podium canvas{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 4px 14px rgba(20,33,61,.18);background:#fff}
+#podium .cb{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap;font-weight:700}
+#certPrint{display:none}
+@media print{
+ @page{size:A4 landscape;margin:0}
+ html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+ body>*{display:none!important}
+ body>#certPrint{display:block!important}
+ #certPrint img{display:block;width:297mm;height:210mm;page-break-after:always;break-after:page}
+}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&family=Be+Vietnam+Pro:wght@400;600;700;800&family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-lupe" viewBox="0 0 64 64"><circle cx="26" cy="26" r="16" fill="rgba(255,255,255,.45)" stroke="currentColor" stroke-width="6"/><path d="M38 38l18 18" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></symbol>
+<symbol id="i-hat" viewBox="0 0 120 80"><ellipse cx="60" cy="60" rx="56" ry="13" fill="#14213d"/><path d="M26 58c0-30 12-46 34-46s34 16 34 46z" fill="#2f6bff"/><path d="M26 46h68v10H26z" fill="#ffc933"/><path d="M44 18c4-6 28-6 32 0" stroke="#fff" stroke-opacity=".5" stroke-width="4" fill="none"/></symbol>
+<symbol id="i-mask" viewBox="0 0 100 60"><path d="M6 20c14-10 34-8 44 2 10-10 30-12 44-2-2 22-16 36-30 28-6-4-10-8-14-8s-8 4-14 8C22 56 8 42 6 20z" fill="currentColor"/><ellipse cx="32" cy="27" rx="9" ry="6" fill="#fff"/><ellipse cx="68" cy="27" rx="9" ry="6" fill="#fff"/></symbol>
+<symbol id="i-sil" viewBox="0 0 60 80"><circle cx="30" cy="26" r="14" fill="currentColor"/><path d="M4 80c0-22 12-32 26-32s26 10 26 32z" fill="currentColor"/></symbol>
+</defs></svg>
+<div id="top">
+  <div class="brand"><svg viewBox="0 0 64 64"><circle cx="26" cy="26" r="16" fill="none" stroke="currentColor" stroke-width="6"/><path d="M38 38l18 18" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></svg>Phá án</div>
+  <div id="act"></div><div id="steps" aria-label="Tiến trình bài học"></div><div id="lead">Chưa có điểm</div>
+  <button id="edb" class="alt">Soạn nội dung</button>
+  <button id="sb" aria-controls="score">Bảng điểm</button>
+</div>
+<div class="tape"></div>
+
+<aside id="score" aria-label="Bảng điểm thám tử">
+  <h2>Bảng điểm thám tử</h2>
+  <ol id="rows"></ol>
+  <details id="roster" open><summary><b>Danh sách thám tử</b></summary>
+    <p style="font-size:.8em;color:var(--mut)">Mỗi dòng một học sinh. Khi nhúng vào hệ thống lớp học, phần này tự ẩn.</p>
+    <textarea id="names" rows="5" placeholder="Nguyễn Văn A&#10;Trần Thị B"></textarea>
+    <div class="row"><button id="save">Lưu danh sách</button><span id="msg"></span></div>
+  </details>
+</aside>
+
+
+<div id="ed" role="dialog" aria-label="Soạn nội dung">
+<div class="ew">
+<h1>Soạn nội dung bài giảng</h1>
+<p class="hint">Sửa thư mật, khách mời, ví dụ, câu hỏi và gợi ý giải mã rồi bấm Lưu. Có thể dùng thẻ &lt;b&gt;từ&lt;/b&gt; để in đậm từ cần chú ý.</p>
+<div class="bar"><button id="e-save">Lưu</button><button class="alt" id="e-view">Lưu và xem trình chiếu</button><button class="alt" id="e-close">Đóng</button><button class="alt" id="e-exp">Xuất JSON</button><button class="alt" id="e-imp">Nhập JSON</button><button class="alt" id="e-rst">Khôi phục mặc định</button><span id="e-toast"></span></div>
+<section class="card"><h2>Thư mật mở đầu</h2><label for="f-thuMat">Nội dung thư (HTML: dùng thẻ p, b, i)</label><textarea id="f-thuMat" rows="9"></textarea></section>
+<section class="card"><h2>Khách mời lễ hội (các ô ảnh giới thiệu)</h2><div id="L-khach"></div><button class="alt" id="e-addk">Thêm khách mời</button></section>
+<section class="card"><h2>Truyện tranh (phim ngắn) sau khi nhận thư</h2><p class="hint">Mỗi cảnh là một tấm ảnh truyện. Có thể đổi ảnh, sửa lời dẫn, chọn hiệu ứng chuyển động và thời gian chiếu (giây). Để trống ảnh thì dùng ảnh mặc định theo thứ tự.</p><div id="L-truyen"></div><button class="alt" data-add="truyen">Thêm cảnh</button></section>
+<section class="card"><h2>Hoạt động 1: nhận diện đối tượng</h2>
+<label for="f-thu-cau">Bức thư bí ẩn: câu ví dụ</label><textarea id="f-thu-cau"></textarea>
+<label for="f-thu-hoi">Bức thư bí ẩn: các câu hỏi (mỗi dòng một câu)</label><textarea id="f-thu-hoi"></textarea>
+<h3 style="margin:1em 0 .3em">Hồ sơ mật (nhận diện đối tượng)</h3><div id="L-hoso"></div><button class="alt" data-add="hoso">Thêm hồ sơ</button></section>
+<section class="card"><h2>Hoạt động 2: bài test lý thuyết (1 điểm mỗi câu)</h2><div id="L-test"></div><button class="alt" data-add="test">Thêm câu</button></section>
+<section class="card"><h2>Hoạt động 2: tập nhận diện (không tính điểm)</h2><div id="L-luyen"></div><button class="alt" data-add="luyen">Thêm câu</button></section>
+<section class="card"><h2>Hoạt động 3: phá án tại lễ hội (10 điểm mỗi đối tượng)</h2><div id="L-phaAn"></div><button class="alt" data-add="phaAn">Thêm đối tượng</button></section>
+<section class="card"><h2>Nhập, xuất JSON</h2><textarea id="e-js" rows="8" placeholder="Dán JSON vào đây rồi bấm Nhập JSON"></textarea></section>
+</div></div>
+
+<div id="deck"><div id="stage">
+
+<section class="sl cover on" data-act="Mở đầu">
+  <div class="fp"></div>
+  <div class="hero"><svg class="hat"><use href="#i-hat" width="100%" height="100%"/></svg><svg class="lup"><use href="#i-lupe" width="100%" height="100%"/></svg></div>
+  <h1><span class="t1">Hành trình phá án</span><span class="t2"><span class="dash">-</span> Từ đồng âm, từ đa nghĩa</span></h1>
+  <div class="meta"><span class="chipc">Ngữ văn 6 · Tiết 48</span><span class="teacher"><i>Giáo viên</i><b>Trương Văn Hiếu</b></span></div>
+  <button class="big" id="go">Nhận nhiệm vụ</button>
+</section>
+
+<section class="sl film" data-act="Truyện tranh">
+  <span class="tag">Phim ngắn</span>
+  <h2>Ban tổ chức đi tìm thám tử</h2>
+  <div class="reel">
+    <div class="screen" id="screen"></div>
+    <button class="big" id="ready">Sẵn sàng nhận nhiệm vụ</button>
+    <div class="fbar"><div id="fcap"></div><div class="fctl"><span id="fcnt"></span><div id="fdots"></div><button id="fplay">Phát phim</button></div></div>
+  </div>
+</section>
+
+<section class="sl" data-act="Thư mật">
+  <span class="tag">Thư mới</span>
+  <h2>Bạn có một bức thư mật</h2>
+  <div class="env"><div class="paper"></div><div class="front"></div><div class="flap"></div><div class="seal"><svg><use href="#i-lupe" width="100%" height="100%"/></svg></div></div>
+  <div class="letter hide" id="thu-mat"></div>
+  <p style="text-align:center;color:var(--mut)">Bấm vào bức thư hoặc nút Tiếp để mở thư.</p>
+</section>
+
+<section class="sl" data-act="Nhiệm vụ">
+  <span class="tag">Hồ sơ mật</span><div class="beams"><i></i><i></i><i></i></div>
+  <h2>Nhiệm vụ: giữ an toàn cho lễ hội hóa trang</h2>
+  <p>Tối nay là lễ hội hóa trang lớn nhất năm, có rất nhiều ngôi sao ca nhạc tham dự. Đây là những vị khách đặc biệt cần được bảo vệ:</p>
+  <div class="cast" id="stars"></div>
+  <p class="st hide"><b>Tin tình báo:</b> các đối tượng thuộc nhóm “<b>Từ đồng âm, từ đa nghĩa</b>” sẽ đến phá rối và trà trộn vào đám đông.</p>
+  <div class="cols st hide">
+    <div class="file"><div class="q"><svg class="mk"><use href="#i-mask" width="100%" height="100%"/></svg></div><b>Hồ sơ mật A001</b><br>Chưa rõ danh tính</div>
+    <div class="file"><div class="q"><svg class="mk"><use href="#i-mask" width="100%" height="100%"/></svg></div><b>Hồ sơ mật A002</b><br>Chưa rõ danh tính</div>
+  </div>
+  <div class="box st hide">Đội thám tử cần <b>nhận diện đúng từng đối tượng</b> và không để chúng trà trộn. Ai là từ đồng âm, ai là từ đa nghĩa? Hãy bắt đầu lên kế hoạch phá án!</div>
+</section>
+
+<section class="sl" data-act="Hoạt động 1: Nhận diện đối tượng">
+  <span class="tag">Hoạt động 1</span>
+  <h2>Nhận diện đối tượng qua hồ sơ mật</h2>
+  <p>Mỗi học sinh là một thám tử. Ban tổ chức đã gửi hai hồ sơ mật <b>A001</b> và <b>A002</b> về hai đối tượng đang trà trộn. Phân tích hồ sơ để nhận diện, thám tử sẽ biết:</p>
+  <ul><li>Nhận biết từ đồng âm và từ đa nghĩa.</li><li>Hiểu nghĩa gốc và nghĩa chuyển của từ đa nghĩa.</li><li>Dùng đúng từ trong ngữ cảnh, tránh gây hiểu nhầm.</li></ul>
+</section>
+
+<section class="sl" data-act="Hoạt động 1: Nhận diện đối tượng">
+  <span class="tag">Manh mối đầu tiên</span>
+  <h2>Bức thư bí ẩn</h2>
+  <div class="env"><div class="paper"></div><div class="front"></div><div class="flap"></div><div class="seal"><svg><use href="#i-lupe" width="100%" height="100%"/></svg></div></div>
+  <div class="letter hide" id="thu-cau"></div>
+  <div id="thu-hoi"></div>
+</section>
+
+<section id="sotay" class="sl" data-act="Hoạt động 1: Nhận diện đối tượng">
+  <span class="tag">Sổ tay thám tử</span>
+  <h2>Bảng so sánh hai đối tượng</h2>
+  <table>
+    <tr><th></th><th>Từ đồng âm</th><th>Từ đa nghĩa</th></tr>
+    <tr><td><b>Âm thanh</b></td><td>Giống nhau</td><td>Một từ, một âm</td></tr>
+    <tr><td><b>Nghĩa</b></td><td>Khác xa, không liên quan</td><td>Nghĩa gốc và nghĩa chuyển, có nét chung</td></tr>
+    <tr><td><b>Từ điển</b></td><td>Nhiều mục từ riêng</td><td>Một mục từ, nhiều nghĩa đánh số</td></tr>
+    <tr><td><b>Ví dụ</b></td><td>đường, đá, đồng, bàn</td><td>chân, mũi, miệng, lá, ăn</td></tr>
+  </table>
+  <p class="st hide">Mẹo phá án: đặt từ vào ngữ cảnh rồi hỏi “nghĩa này có liên quan đến nghĩa kia không?”</p>
+</section>
+
+<section class="sl" id="tdiv" data-act="Hoạt động 2: Kiểm tra và tập nhận diện">
+  <span class="tag">Hoạt động 2</span>
+  <h2>Bài test lý thuyết</h2>
+  <div class="clue">Trước khi vào lễ hội, mỗi thám tử phải vượt qua bài test để được cấp thẻ. Bài test gồm 5 câu lý thuyết.</div>
+  <div class="box"><b>Luật:</b> mỗi câu có một thám tử được gọi ngẫu nhiên. Trả lời đúng được 1 điểm.</div>
+</section>
+
+<section class="sl" id="pdiv" data-act="Hoạt động 2: Kiểm tra và tập nhận diện">
+  <span class="tag">Hoạt động 2</span>
+  <h2>Tập nhận diện đối tượng</h2>
+  <div class="clue">Cả đội cùng luyện: đọc ngữ liệu và nhận diện đối tượng. Bấm Gợi ý nếu cần. Phần này không tính điểm.</div>
+  <p class="st hide">Sau phần luyện tập, đội thám tử sẵn sàng vào lễ hội hóa trang.</p>
+</section>
+
+<section class="sl" id="intro" data-act="Hoạt động 3: Phá án tại lễ hội">
+  <span class="tag">Hoạt động 3</span>
+  <h2>Phá án tại lễ hội hóa trang</h2>
+  <div class="clue">Các đối tượng đã đeo mặt nạ và trà trộn vào đám đông. Thám tử hãy lật mặt nạ: ai là <b>từ đồng âm</b>, ai là <b>từ đa nghĩa</b>?</div>
+  <div class="box"><b>Luật chơi:</b> mỗi đối tượng có một thám tử được gọi ngẫu nhiên. Lật mặt nạ đúng được 10 điểm. Theo dõi điểm ở nút Bảng điểm phía trên.</div>
+</section>
+
+<!-- Các slide đối tượng được tạo bằng JavaScript -->
+
+<section class="sl" id="res" data-act="Hồ sơ kết án">
+  <span class="tag">Kết quả</span>
+  <h2>Hồ sơ kết án</h2>
+  <div class="win" id="win"></div>
+  <ol id="final" style="display:none"></ol>
+  <div id="podium"></div>
+  <div class="row"><button id="certAll">⬇ Tải tất cả giấy chứng nhận</button><button class="alt" id="certPrintBtn">🖨 In (A4 ngang)</button><button class="alt" id="certCfg">⚙ Thông tin trên giấy</button></div>
+</section>
+
+<section class="sl" data-act="Hoạt động 4: Vận dụng">
+  <span class="tag">Hoạt động 4</span>
+  <h2>Vận dụng: thám tử sáng tạo</h2>
+  <p>Mỗi đội đặt <b>1 câu có từ đa nghĩa</b> và <b>1 câu có từ đồng âm</b>, đọc cho cả lớp xác định đúng sai.</p>
+  <div class="box st hide">Gợi ý từ: lá, đầu, ca, tranh, đường, bàn.</div>
+  <p class="st hide">Chú ý: câu phải rõ ngữ cảnh để người nghe hiểu đúng nghĩa của từ.</p>
+</section>
+
+<section class="sl" data-act="Tổng kết">
+  <span class="tag">Tổng kết</span>
+  <h2>Tổng kết và dặn dò</h2>
+  <div class="cols">
+    <div class="def">Từ đồng âm<br><span style="font-weight:400">giống âm, nghĩa khác xa nhau</span></div>
+    <div class="def">Từ đa nghĩa<br><span style="font-weight:400">nghĩa gốc + nghĩa chuyển, có nét chung</span></div>
+  </div>
+  <p>Luôn căn cứ vào ngữ cảnh để xác định nghĩa của từ và tránh gây hiểu nhầm.</p>
+  <div class="box st hide"><b>Dặn dò:</b><ul><li>Làm bài tập củng cố: 3 câu có từ đa nghĩa, 3 câu có từ đồng âm.</li><li>Sưu tầm ít nhất 3 câu đố hoặc ca dao có chơi chữ.</li></ul></div>
+</section>
+
+</div></div>
+<div id="wipe"></div><div id="chy"></div>
+<div id="barw"><div id="bar"></div></div>
+<div id="nav"><button class="alt" id="pv" aria-label="Slide trước">Trước</button><span id="cnt"></span><button id="nx" aria-label="Slide sau">Tiếp</button><button class="alt" id="fs">Toàn màn hình</button></div>
+
+<script>
+// Nội dung mặc định (nhúng trong cùng tệp) của bài giảng "Hành trình phá án" (tiết 48, Ngữ văn 6).
+// Chỉnh sửa trong soan-noi-dung.html, hoặc truyền nội dung mới qua window.LVTH_NOIDUNG / LVTH_GAME.napNoiDung(obj).
+// a = số thứ tự đáp án đúng, tính từ 0. h = gợi ý giải mã. Có thể dùng thẻ <b> để in đậm từ cần chú ý.
+window.LVTH_MAC_DINH={
+khachMoi:[
+{ten:"Ngôi sao Mặt Trời",vai:"Khách mời đặc biệt",mau:"#ff5da2",anh:""},
+{ten:"Ca sĩ Sao Băng",vai:"Khách mời đặc biệt",mau:"#2f6bff",anh:""},
+{ten:"Tia Chớp",vai:"Khách mời đặc biệt",mau:"#1fbf9f",anh:""},
+{ten:"Cầu Vồng",vai:"Khách mời đặc biệt",mau:"#9b5de5",anh:""}
+],
+thuMat:"<div class='lh'><svg><use href='#i-lupe' width='100%' height='100%'/></svg><div><b>CỤC NGÔN NGỮ</b><br><small>Phòng Điều tra Từ vựng · Hồ sơ số 48</small></div></div><p><b>Kính gửi:</b> Đội thám tử lớp Ngữ văn 6</p><p>Chúng tôi vừa nhận được <b>tin mật</b>: tối nay, tại <b>lễ hội hóa trang</b> lớn nhất năm, một nhóm đối tượng sẽ đeo mặt nạ, trà trộn vào đám đông để phá rối các ngôi sao.</p><p>Chúng đều đến từ nhóm “<b>Từ đồng âm, từ đa nghĩa</b>”. Hãy lên kế hoạch phá án, nhận diện từng kẻ và giữ an toàn cho lễ hội.</p><p class='sg'>Trân trọng,<br><b>Cục trưởng Cục Ngôn ngữ</b></p><span class='seal2'>CỤC NGÔN NGỮ<br>ĐÃ DUYỆT</span><p class='ps'>P.S. Thư này sẽ tự hủy sau khi đọc. Chúc may mắn, thám tử!</p>",
+thu:{cau:"Mẹ mua một cân <b>đường</b>. Em đi trên con <b>đường</b> làng.",hoi:["Hai chữ “đường” có phải là một từ không?","Nghĩa của chúng có liên quan gì đến nhau?"]},
+hoSo:[
+{ma:'A001',biDanh:'Kẻ mạo danh',tuKhoa:'đường · đá · đồng',
+ loiKhai:['Mẹ mua một cân <b>đường</b>. / Em đi trên con <b>đường</b> làng.','Con ngựa <b>đá</b> con ngựa <b>đá</b>.','Bác ra <b>đồng</b> từ sớm. / Bác tặng em một <b>đồng</b> bạc.'],
+ cauHoi:['Mỗi từ in đậm trong hai câu mang nghĩa gì?','Hai nghĩa ấy có liên quan đến nhau không?','Tra từ điển: các nghĩa nằm ở một mục từ hay nhiều mục từ?'],
+ phanTich:'“Đường” (chất ngọt) và “đường” (lối đi); “đá” (hành động) và “đá” (chất liệu); “đồng” (cánh đồng) và “đồng” (tiền): giống âm nhưng nghĩa hoàn toàn khác nhau.',
+ manhMoi:'Mỗi nghĩa nằm ở một mục từ riêng trong từ điển.',
+ ketLuan:'Từ đồng âm',
+ dinhNghia:'Từ đồng âm là những từ giống nhau về âm thanh nhưng nghĩa khác xa nhau, không liên quan gì đến nhau.',
+ dauHieu:'hai kẻ khác nhau cùng mượn một cái tên.'},
+{ma:'A002',biDanh:'Kẻ phân thân',tuKhoa:'chân · mũi · miệng',
+ loiKhai:['Em bị đau <b>chân</b>.','Cái bàn bị gãy một <b>chân</b>.','Đến <b>chân</b> núi thì trời đã tối.'],
+ cauHoi:['Đâu là nghĩa gốc của từ “chân”?','Những nghĩa còn lại được hình thành từ nghĩa nào?','Các nghĩa có điểm chung nào?'],
+ phanTich:'<b>Nghĩa gốc:</b> bộ phận dưới cùng của người, dùng để đi, đứng. <b>Nghĩa chuyển:</b> bộ phận đỡ vật (chân bàn); phần dưới cùng, tiếp giáp mặt đất (chân núi).',
+ manhMoi:'một mục từ, nhiều nghĩa được đánh số 1, 2, 3. Mở rộng: “mũi” (mũi người, mũi thuyền, mũi kim), “miệng” (miệng người, miệng bát, miệng núi lửa).',
+ ketLuan:'Từ đa nghĩa',
+ dinhNghia:'Từ đa nghĩa là từ có một nghĩa gốc và một hay một số nghĩa chuyển. Nghĩa chuyển được hình thành trên cơ sở nghĩa gốc, nên các nghĩa có nét chung.',
+ dauHieu:'một người, nhiều vai, vai nào cũng có nét chung với vai gốc.'}
+],
+test:[
+{loai:'Lý thuyết',cap:1,t:'Từ đồng âm là những từ như thế nào?',q:'Chọn đáp án đúng:',o:['Giống âm, nghĩa khác xa nhau, không liên quan','Giống âm, nghĩa có nét chung','Khác âm nhưng giống nghĩa'],a:0,h:'Đồng âm là kẻ mạo danh: hai kẻ khác nhau cùng mượn một cái tên.',e:'Từ đồng âm giống nhau về âm thanh nhưng nghĩa khác xa nhau, không liên quan.'},
+{loai:'Lý thuyết',cap:1,t:'Đặc điểm của từ đa nghĩa là gì?',q:'Chọn đáp án đúng:',o:['Có nhiều nghĩa hoàn toàn không liên quan','Có một nghĩa gốc và một hay một số nghĩa chuyển','Chỉ có duy nhất một nghĩa'],a:1,h:'Đa nghĩa là kẻ phân thân: một người, nhiều vai.',e:'Từ đa nghĩa có một nghĩa gốc và một hay một số nghĩa chuyển.'},
+{loai:'Lý thuyết',cap:2,t:'Nghĩa chuyển của từ đa nghĩa được hình thành như thế nào?',q:'Chọn đáp án đúng:',o:['Hoàn toàn ngẫu nhiên','Do vay mượn từ nước ngoài','Trên cơ sở nghĩa gốc, nên các nghĩa có nét chung'],a:2,h:'Vai nào cũng có nét chung với vai gốc.',e:'Nghĩa chuyển được hình thành trên cơ sở nghĩa gốc nên giữa các nghĩa có nét chung.'},
+{loai:'Đúng hay sai',cap:2,t:'Nhận định: “Từ đa nghĩa là những từ giống nhau về âm thanh nhưng nghĩa khác xa nhau, không liên quan.”',q:'Nhận định này:',o:['Đúng','Sai'],a:1,h:'Câu này đang mô tả đối tượng nào trong hai hồ sơ A001 và A002?',e:'Sai. Đó là định nghĩa của từ đồng âm. Từ đa nghĩa có các nghĩa liên quan với nhau.'},
+{loai:'Lý thuyết',cap:2,t:'Trong từ điển, các từ đồng âm thường xuất hiện ra sao?',q:'Chọn đáp án đúng:',o:['Mỗi nghĩa là một mục từ riêng','Một mục từ, nhiều nghĩa đánh số','Không được ghi trong từ điển'],a:0,h:'Nhớ lại manh mối từ điển trong hồ sơ A001.',e:'Từ đồng âm có các mục từ riêng; từ đa nghĩa là một mục từ với nhiều nghĩa đánh số.'},
+{loai:'Lý thuyết',cap:1,t:'Muốn biết một từ đang mang nghĩa nào, thám tử phải làm gì?',q:'Chọn đáp án đúng:',o:['Đoán theo cảm tính','Căn cứ vào ngữ cảnh','Chỉ dựa vào âm thanh'],a:1,h:'Thám tử luôn quan sát những gì xung quanh đối tượng.',e:'Luôn căn cứ vào ngữ cảnh để xác định nghĩa của từ.'}
+],
+luyen:[
+{loai:'Nhận diện',cap:1,t:'Cây rụng một <b>lá</b>. Bố gửi cho em một <b>lá</b> thư.',q:'Từ “lá” trong hai câu là:',o:['Từ đa nghĩa','Từ đồng âm'],a:0,h:'Cả hai đều chỉ vật mỏng, dẹt. Nghĩa có điểm chung không?',e:'“Lá” (lá cây) là nghĩa gốc; “lá thư” là nghĩa chuyển vì cùng có dạng mỏng, dẹt: từ đa nghĩa.'},
+{loai:'Nhận diện',cap:1,t:'Mẹ rót nước vào <b>ca</b>. Cả lớp cùng <b>ca</b> hát.',q:'Từ “ca” trong hai câu là:',o:['Từ đồng âm','Từ đa nghĩa'],a:0,h:'Cái cốc và hành động hát có điểm chung nào không?',e:'Cái ca (đồ đựng) và ca hát (hành động) không liên quan về nghĩa: từ đồng âm.'},
+{loai:'Nhận diện',cap:2,t:'Bạn Minh bị đau <b>đầu</b>. Nhà em ở <b>đầu</b> làng.',q:'Từ “đầu” trong hai câu là:',o:['Từ đồng âm','Từ đa nghĩa'],a:1,h:'Tìm điểm chung: phần ở vị trí trên cùng hoặc phía trước.',e:'“Đầu” chỉ bộ phận trên cùng của cơ thể (nghĩa gốc), mở rộng thành phần mở đầu của một khu vực (nghĩa chuyển): từ đa nghĩa.'},
+{loai:'Đúng hay sai',cap:2,t:'Cô giáo treo bức <b>tranh</b> lên tường. Hai đội <b>tranh</b> nhau quả bóng.',q:'Nhận định: “Hai từ ‘tranh’ là từ đồng âm.” Nhận định này:',o:['Đúng','Sai'],a:0,h:'Bức vẽ và hành động giành giật có liên quan không?',e:'Đúng. “Tranh” (bức vẽ) và “tranh” (giành lấy) nghĩa không liên quan: từ đồng âm.'}
+],
+truyen:[
+{cap:'Phòng họp Ban tổ chức Lễ hội hóa trang: tin báo khẩn',fx:'in',sec:9,anh:''},
+{cap:'Giám đốc bàng hoàng',fx:'out',sec:5,anh:''},
+{cap:'Một ý tưởng lóe lên',fx:'l',sec:7,anh:''},
+{cap:'Nhưng biết tìm đâu bây giờ?',fx:'r',sec:5,anh:''},
+{cap:'Hướng về lớp 6/10 trường THCS Thống Nhất',fx:'in',sec:7,anh:''},
+{cap:'Lời kêu gọi gửi đến các thám tử nhí',fx:'out',sec:7,anh:''}
+],
+phaAn:[
+{loai:'Nhận diện',cap:1,t:'Mẹ mua một cân <b>đường</b>. Em đi trên con <b>đường</b> làng.',q:'Hai từ “đường” có quan hệ gì?',o:['Từ đồng âm','Từ đa nghĩa'],a:0,h:'Chất ngọt để nấu ăn và lối đi: có nét nghĩa chung không?',e:'Giống âm nhưng nghĩa không liên quan (chất ngọt / lối đi). Tra từ điển sẽ thấy hai mục từ riêng.'},
+{loai:'Nhận diện',cap:1,t:'Em bị đau <b>chân</b>. Cái bàn bị gãy một <b>chân</b>.',q:'Từ “chân” ở đây là:',o:['Từ đồng âm','Từ đa nghĩa'],a:1,h:'Chân người và chân bàn cùng làm việc gì? Tìm điểm chung.',e:'Nghĩa chuyển từ “chân người”: bộ phận nâng đỡ. Các nghĩa có nét chung nên là từ đa nghĩa.'},
+{loai:'Nhận diện',cap:1,t:'Con ngựa <b>đá</b> con ngựa <b>đá</b>.',q:'Hai từ “đá” là:',o:['Từ đồng âm','Từ đa nghĩa'],a:0,h:'Một “đá” là hành động, một “đá” là vật. Chúng có liên quan không?',e:'“Đá” (hành động) và “đá” (chất liệu) không liên quan về nghĩa: từ đồng âm.'},
+{loai:'Nhận diện',cap:2,t:'Bác nông dân ra <b>đồng</b> từ sớm. Bác tặng em một <b>đồng</b> bạc.',q:'Hai từ “đồng” là:',o:['Từ đa nghĩa','Từ đồng âm'],a:1,h:'Cánh đồng và đồng tiền có điểm nào giống nhau về nghĩa không?',e:'“Đồng” (cánh đồng) và “đồng” (tiền): nghĩa không liên quan, chỉ giống âm.'},
+{loai:'Đúng hay sai',cap:2,t:'Em ngồi vào <b>bàn</b> học. Cả nhà <b>bàn</b> chuyện đi chơi.',q:'Nhận định: “Hai từ ‘bàn’ là từ đa nghĩa.” Nhận định này:',o:['Đúng','Sai'],a:1,h:'Đồ vật để học và việc cùng trao đổi: nghĩa có chung nét nào không?',e:'Sai. Đồ vật và hành động bàn bạc không có nét nghĩa chung: đây là từ đồng âm.'},
+{loai:'Nhận diện',cap:2,t:'Thuyền có <b>mũi</b>. Bạn Lan có chiếc <b>mũi</b> cao.',q:'Từ “mũi” ở đây là:',o:['Từ đồng âm','Từ đa nghĩa'],a:1,h:'Mũi thuyền và mũi người đều nằm ở vị trí nào?',e:'Cùng chỉ phần nhô ra phía trước, nghĩa chuyển từ bộ phận cơ thể: từ đa nghĩa.'},
+{loai:'Nhận diện',cap:3,d:15,t:'Trong các câu sau, từ “<b>mắt</b>” được dùng với nghĩa chuyển ở câu nào?',q:'Chọn câu đúng:',o:['Bé có đôi mắt tròn xoe.','Quả na mở mắt.','Mắt em bị cận.','Mắt bạn Nam sáng long lanh.'],a:1,h:'Tìm câu mà “mắt” không chỉ bộ phận của người.',e:'“Mắt” của quả na là nghĩa chuyển: phần giống mắt trên vỏ quả.'},
+{loai:'Nhận diện',cap:3,d:15,t:'Em <b>ăn</b> cơm. Da em <b>ăn</b> nắng. Tàu <b>ăn</b> hàng.',q:'Từ “ăn” trong ba câu là:',o:['Ba từ đồng âm','Một từ đa nghĩa'],a:1,h:'Cả ba nghĩa đều bắt nguồn từ một hành động quen thuộc. Đó là gì?',e:'Các nghĩa đều phát triển từ nghĩa gốc “đưa thức ăn vào cơ thể”: từ đa nghĩa.'}
+]
+};
