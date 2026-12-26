@@ -194,6 +194,34 @@ footer{margin-top:auto;padding:17px 0 7px;border-top:1px solid var(--line);displ
 .learning-lesson-view .lesson-goal{background:#f3f8fe;border-radius:12px;padding:12px;font-size:14px;line-height:1.65}
 .learning-lesson-view .lesson-note{border-top:1px solid #e7eef6;margin-top:24px;padding-top:14px;color:#71849a;font-size:13px;line-height:1.7}
 @media(max-width:640px){.learning-lesson-view{border-radius:16px;padding:18px}.learning-lesson-view .lesson-goals{grid-template-columns:1fr}}
+/* GENZ EDU · FOUR PARTS FOR EVERY LESSON */
+.learning-lesson-view{max-width:980px;margin:0 auto 28px;background:#fff;border:1px solid #e1ebf5;border-radius:22px;padding:clamp(18px,3vw,34px);box-shadow:0 10px 30px rgba(39,91,145,.06);color:#30445d}
+.learning-lesson-view .lesson-kicker{color:#347fc8;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.learning-lesson-view h2{font-size:clamp(23px,3vw,32px);line-height:1.35;color:#174477;margin:8px 0}
+.learning-lesson-view .lesson-subtitle{font-size:16px;color:#687f98;margin:0 0 18px}
+.learning-lesson-view h3{font-size:19px;color:#174477;margin:24px 0 10px}
+.learning-lesson-view p,.learning-lesson-view li{font-size:15px;line-height:1.85}
+.learning-lesson-view .lesson-meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+.learning-lesson-view .lesson-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:20px 0;padding:6px;background:#f1f6fc;border-radius:15px}
+.learning-lesson-view .lesson-tab{border:1px solid transparent;border-radius:11px;background:transparent;color:#54708e;padding:11px 8px;font:700 14px inherit;cursor:pointer}
+.learning-lesson-view .lesson-tab.active{background:#fff;border-color:#dce9f7;color:#216bb2;box-shadow:0 3px 10px #17447710}
+.learning-lesson-view .lesson-part-content{padding-top:2px}
+.learning-lesson-view .lesson-goals{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.learning-lesson-view .lesson-goal,.learning-lesson-view .lesson-panel{background:#f4f8fe;border:1px solid #e6eff8;border-radius:13px;padding:13px 15px;font-size:14px;line-height:1.7}
+.learning-lesson-view .lesson-callout{background:#fff8e8;border-left:4px solid #e8b34d;padding:13px 16px;border-radius:8px;margin:14px 0;font-size:14px;line-height:1.75}
+.learning-lesson-view .lesson-task,.learning-lesson-view .lesson-rubric{border:1px solid #e4edf6;border-radius:14px;padding:15px;margin:12px 0;background:#fff}
+.learning-lesson-view .lesson-options{display:grid;gap:8px;margin:12px 0}
+.learning-lesson-view .lesson-option{border:1px solid #dce8f4;border-radius:10px;padding:10px 12px;text-align:left;background:#f8fbff;color:#30445d;font:inherit;font-size:14px;cursor:pointer}
+.learning-lesson-view .lesson-option.selected{border-color:#347fc8;background:#eaf3ff;color:#174477}
+.learning-lesson-view .lesson-check{border:0;border-radius:9px;background:#2878c7;color:#fff;padding:9px 13px;font:700 13px inherit;cursor:pointer}
+.learning-lesson-view .lesson-feedback{margin-top:10px;padding:9px 12px;border-radius:9px;font-size:13px}
+.learning-lesson-view .lesson-feedback.correct{background:#eaf7ef;color:#236b42}
+.learning-lesson-view .lesson-feedback.retry{background:#fff5e8;color:#8a5a17}
+.learning-lesson-view .lesson-explanation,.learning-lesson-view .lesson-sample{font-size:13px;color:#60768d;margin-top:9px}
+.learning-lesson-view .lesson-points{float:right;color:#347fc8;font-size:12px;font-weight:800}
+.learning-lesson-view details{margin-top:10px;background:#f5f8fc;padding:10px 12px;border-radius:9px}
+.learning-lesson-view .lesson-note{border-top:1px solid #e7eef6;margin-top:24px;padding-top:14px;color:#71849a;font-size:13px;line-height:1.7}
+@media(max-width:640px){.learning-lesson-view{border-radius:16px;padding:16px}.learning-lesson-view .lesson-goals{grid-template-columns:1fr}.learning-lesson-view .lesson-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.learning-lesson-view .lesson-tab{font-size:13px}}
 </style>
 <style>
 .teaching-tools-page{max-width:1500px}
@@ -788,11 +816,51 @@ const learningWorlds=[
 ];
 let learningTrail=[];
 function learningCurrent(){return learningTrail.length?learningTrail[learningTrail.length-1].node:null;}
-function learningLessonMarkup(lesson){
- const esc=learningEscape;
+function learningLessonMarkup(lesson,part){
+ const esc=learningEscape,selected=lesson.parts[part]||lesson.parts.lesson;
+ const tabs=Object.entries(lesson.parts).map(([key,value])=>'<button type="button" class="lesson-tab '+(key===part?'active':'')+'" data-lesson-part="'+key+'">'+esc(value.label)+'</button>').join("");
  const list=items=>"<ul>"+(items||[]).map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>";
- const sections=(lesson.sections||[]).map(section=>'<section><h3>'+esc(section.heading)+'</h3><div class="lesson-panel">'+(section.body||[]).map(p=>'<p>'+esc(p)+'</p>').join("")+(section.callout?'<div class="lesson-callout">'+esc(section.callout)+'</div>':"")+'</div></section>').join("");
- return '<article><div class="lesson-kicker">GENZ EDU · TIẾNG VIỆT LỚP 1 · HỌC KÌ I</div><h2>'+esc(lesson.title)+'</h2><p class="lesson-subtitle">'+esc(lesson.subtitle||"")+'</p><div class="lesson-meta"><span class="lesson-chip">'+esc(lesson.duration||"Bài học")+'</span><span class="lesson-chip">Học qua khám phá và thực hành</span></div><h3>Mục tiêu bài học</h3><div class="lesson-goals">'+(lesson.goals||[]).map(x=>'<div class="lesson-goal">'+esc(x)+'</div>').join("")+'</div><h3>Chuẩn bị</h3>'+list(lesson.materials)+sections+'<section><h3>Gợi ý dành cho giáo viên và phụ huynh</h3>'+list(lesson.teacherNotes)+'</section><div class="lesson-note">Nội dung do GenZ Edu biên soạn theo định hướng yêu cầu cần đạt của Chương trình GDPT 2018. Giáo viên có thể điều chỉnh thời lượng, học liệu và cách tổ chức theo điều kiện thực tế của lớp học.</div></article>';
+ let body="";
+ if(part==="lesson"){
+  body='<div class="lesson-goals">'+(lesson.goals||[]).map(x=>'<div class="lesson-goal">'+esc(x)+'</div>').join("")+'</div><h3>Chuẩn bị</h3>'+list(lesson.materials);
+  body+=(selected.sections||[]).map(section=>'<section><h3>'+esc(section.heading)+'</h3><div class="lesson-panel">'+(section.body||[]).map(p=>'<p>'+esc(p)+'</p>').join("")+(section.callout?'<div class="lesson-callout">'+esc(section.callout)+'</div>':"")+'</div></section>').join("");
+  body+='<section><h3>Gợi ý dành cho giáo viên và phụ huynh</h3>'+list(lesson.parts.lesson.teacherNotes)+'</section>';
+ }else if(part==="practice"){
+  body+='<p>'+esc(selected.intro||"")+'</p>';
+  body+=(selected.exercises||[]).map((q,i)=>{
+   let options=q.options?'<div class="lesson-options">'+q.options.map((v,j)=>'<button type="button" class="lesson-option" data-question="'+i+'" data-option="'+j+'">'+String.fromCharCode(65+j)+'. '+esc(v)+'</button>').join("")+'</div>':"";
+   let sample=q.sample?'<p class="lesson-sample">'+esc(q.sample)+'</p>':"";
+   return '<div class="lesson-task"><b>'+esc("Bài tập "+(i+1))+'</b><p>'+esc(q.question)+'</p>'+options+sample+'<button type="button" class="lesson-check" data-check="'+i+'">Kiểm tra câu trả lời</button><div class="lesson-feedback" data-feedback="'+i+'" hidden></div><div class="lesson-explanation" data-explanation="'+i+'" hidden>'+esc(q.explanation||"")+'</div></div>';
+  }).join("");
+ }else if(part==="review"){
+  body+='<h3>Kiến thức cần nhớ</h3><div class="lesson-panel">'+list(selected.summary)+'</div><h3>Em tự kiểm tra</h3>';
+  body+=(selected.activities||[]).map((q,i)=>'<div class="lesson-task"><b>'+esc("Câu hỏi "+(i+1))+'</b><p>'+esc(q.question)+'</p><details><summary>Xem gợi ý trả lời</summary><p>'+esc(q.expected)+'</p></details></div>').join("");
+  body+='<div class="lesson-callout">Sơ đồ ghi nhớ: '+esc(selected.memory||"")+'</div>';
+ }else{
+  body+='<p>'+esc(selected.intro||"")+'</p>';
+  body+=(selected.tasks||[]).map((q,i)=>'<div class="lesson-task"><b>'+esc(q.name)+'</b><p>'+esc(q.prompt)+'</p><small>Tiêu chí: '+esc(q.criteria)+'</small><span class="lesson-points">'+esc(q.points+' điểm')+'</span></div>').join("");
+  body+='<h3>Hướng dẫn đánh giá</h3>'+(selected.rubric||[]).map(q=>'<div class="lesson-rubric"><b>'+esc(q.range)+' · '+esc(q.level)+'</b><p>'+esc(q.description)+'</p></div>').join("");
+  body+='<div class="lesson-callout">'+esc(selected.feedback||"")+'</div>';
+ }
+ return '<article><div class="lesson-kicker">GENZ EDU · TIẾNG VIỆT LỚP 1 · HỌC KÌ I</div><h2>'+esc(lesson.title)+'</h2><p class="lesson-subtitle">'+esc(lesson.subtitle||"")+'</p><div class="lesson-tabs" role="tablist">'+tabs+'</div><section class="lesson-part-content"><h3>'+esc(selected.label)+'</h3>'+body+'</section><div class="lesson-note">Nội dung do GenZ Edu biên soạn theo định hướng Chương trình GDPT 2018. Giáo viên có thể điều chỉnh cách tổ chức và mức độ hỗ trợ theo điều kiện thực tế của lớp học.</div></article>';
+}
+function learningAttachLessonEvents(lesson,part){
+ const view=document.getElementById("learningLessonView");
+ view.querySelectorAll("[data-lesson-part]").forEach(button=>button.addEventListener("click",()=>{
+  const next=button.dataset.lessonPart;view.innerHTML=learningLessonMarkup(lesson,next);learningAttachLessonEvents(lesson,next);
+ }));
+ let selected={};
+ view.querySelectorAll("[data-question][data-option]").forEach(button=>button.addEventListener("click",()=>{
+  const q=button.dataset.question;selected[q]=Number(button.dataset.option);
+  view.querySelectorAll('[data-question="'+q+'"]').forEach(b=>b.classList.toggle("selected",b===button));
+ }));
+ view.querySelectorAll("[data-check]").forEach(button=>button.addEventListener("click",()=>{
+  const i=Number(button.dataset.check),exercise=lesson.parts.practice.exercises[i],feedback=view.querySelector('[data-feedback="'+i+'"]'),explanation=view.querySelector('[data-explanation="'+i+'"]');
+  feedback.hidden=false;explanation.hidden=false;
+  if(exercise.type==="choice"&&selected[i]!==undefined){
+   const correct=selected[i]===exercise.answer;feedback.textContent=correct?"Chính xác! Con làm tốt lắm.":"Con thử quan sát và suy nghĩ lại nhé.";feedback.classList.toggle("correct",correct);feedback.classList.toggle("retry",!correct);
+  }else{feedback.textContent="Con đã hoàn thành phần thực hành. Hãy cùng người đồng hành trao đổi về câu trả lời nhé.";feedback.classList.add("correct");}
+ }));
 }
 function learningRender(){
  const root=document.getElementById("learningChoices");if(!root)return;
@@ -800,7 +868,7 @@ function learningRender(){
  const current=learningCurrent(),items=current?current.children:learningWorlds;
  const lessonView=document.getElementById("learningLessonView");
  const hasLesson=!!(current&&current.content);
- if(lessonView){lessonView.hidden=!hasLesson;lessonView.innerHTML=hasLesson?learningLessonMarkup(current.content):"";}
+ if(lessonView){lessonView.hidden=!hasLesson;lessonView.innerHTML=hasLesson?learningLessonMarkup(current.content,current.initialPart||"lesson"):"";if(hasLesson)learningAttachLessonEvents(current.content,current.initialPart||"lesson");}
  root.hidden=hasLesson;
  title.textContent=current?(current.nextTitle||("Khám phá "+current.title)):"Chọn không gian học tập";
  desc.textContent=current?(current.nextDescription||"Tiếp tục lựa chọn để đi sâu vào nội dung học tập."):"Chọn một không gian để bắt đầu hành trình của bạn.";
