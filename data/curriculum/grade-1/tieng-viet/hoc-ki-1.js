@@ -45,7 +45,7 @@
   id:"tv1-hk1-bai-1",title:"Bài 1. A a",subtitle:"Nhận biết, đọc và viết chữ a",duration:"2 tiết theo tiến trình sách",
   goals:["Nhận biết chữ a in thường và chữ A in hoa trong mẫu học tập.","Đọc đúng âm a theo hướng dẫn; phân biệt âm với tên chữ cái.","Nhận ra âm a trong một số tiếng quen thuộc và tranh minh họa.","Tô, viết được chữ a theo mẫu ở mức độ phù hợp."],
   materials:["Thẻ chữ a, A; tranh hoặc vật thật có tiếng chứa âm a.","Bảng con, phấn hoặc bút chì; mẫu quy trình viết chữ a.","Âm thanh mẫu tiếng Việt đọc âm a và từ minh họa."],
-  audioRequired:true,audioItems:[{label:"Âm a",text:"a",audioSrc:"assets/audio/grade-1/tieng-viet/hk1/bai-01/am-a.mp3"},{label:"Tiếng ba",text:"ba",audioSrc:"assets/audio/grade-1/tieng-viet/hk1/bai-01/tieng-ba.mp3"},{label:"Tiếng cà",text:"cà"}],
+  audioRequired:true,audioItems:[{label:"Âm a",text:"a",audioSrc:"assets/audio/grade-1/tieng-viet/hk1/bai-01/am-a.wav"},{label:"Tiếng ba",text:"ba",audioSrc:"assets/audio/grade-1/tieng-viet/hk1/bai-01/tieng-ba.wav"},{label:"Tiếng cà",text:"cà",audioSrc:"assets/audio/grade-1/tieng-viet/hk1/bai-01/tieng-ca.wav"}],
   parts:{
    lesson:{label:"Bài học",sections:[
     {heading:"1. Khởi động – Quan sát và nghe",body:["Quan sát tranh mở đầu bài học trong sách. Nói tên sự vật mà em nhận ra; người hướng dẫn giúp em chú ý đến tiếng có âm a.","Nghe âm mẫu “a”. Quan sát miệng người đọc: mở miệng tự nhiên, phát âm rõ và ngắn gọn. Em nghe lại rồi thử đọc theo.","Lưu ý: âm a là âm đọc; chữ a là kí hiệu dùng để ghi âm đó. Không đọc tên chữ cái thay cho âm khi đang luyện phát âm."]},
