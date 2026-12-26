@@ -843,18 +843,18 @@ function learningLessonMarkup(lesson,part){
   body+='<h3>Hướng dẫn đánh giá</h3>'+(selected.rubric||[]).map(q=>'<div class="lesson-rubric"><b>'+esc(q.range)+' · '+esc(q.level)+'</b><p>'+esc(q.description)+'</p></div>').join("");
   body+='<div class="lesson-callout">'+esc(selected.feedback||"")+'</div>';
  }
- const audio=(lesson.audioItems||[]).map((item,i)=>'<button type="button" class="lesson-audio-btn" data-speak-index="'+i+'">🔊 Nghe mẫu: '+esc(item.label)+'</button>').join("");
- const audioBlock=audio?'<div class="lesson-audio-list" aria-label="Âm thanh tiếng Việt">'+audio+'</div><p class="lesson-audio-hint">Giọng đọc tiếng Việt · Có thể nghe lại nhiều lần. Nếu thiết bị chưa có giọng tiếng Việt, hãy cài đặt giọng đọc vi-VN.</p>':"";
+ const audio=(lesson.audioItems||[]).map((item,i)=>item.audioSrc?'<button type="button" class="lesson-audio-btn" data-speak-index="'+i+'">🔊 Nghe mẫu: '+esc(item.label)+'</button>':'<button type="button" class="lesson-audio-btn" disabled title="Âm thanh đang được bổ sung">🔊 '+esc(item.label)+' · Đang cập nhật</button>').join("");
+ const audioBlock=audio?'<div class="lesson-audio-list" aria-label="Âm thanh tiếng Việt">'+audio+'</div><p class="lesson-audio-hint">Âm thanh tiếng Việt được phát trực tiếp từ học liệu GenZ Edu. Một số mẫu đọc đang được bổ sung.</p>':"";
  return '<article><div class="lesson-kicker">GENZ EDU · TIẾNG VIỆT LỚP 1 · HỌC KÌ I</div><h2>'+esc(lesson.title)+'</h2><p class="lesson-subtitle">'+esc(lesson.subtitle||"")+'</p>'+audioBlock+'<div class="lesson-tabs" role="tablist">'+tabs+'</div><section class="lesson-part-content"><h3>'+esc(selected.label)+'</h3>'+body+'</section><div class="lesson-note">Nội dung do GenZ Edu biên soạn theo định hướng Chương trình GDPT 2018. Giáo viên có thể điều chỉnh cách tổ chức và mức độ hỗ trợ theo điều kiện thực tế của lớp học.</div></article>';
 }
 function learningAttachLessonEvents(lesson,part){
  const view=document.getElementById("learningLessonView");
- view.querySelectorAll("[data-speak-index]").forEach(button=>button.addEventListener("click",()=>{
-  const item=lesson.audioItems?.[Number(button.dataset.speakIndex)];if(!item)return;
-  if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){alert("Thiết bị hoặc trình duyệt chưa hỗ trợ đọc văn bản.");return;}
-  const voices=window.speechSynthesis.getVoices();const voice=voices.find(v=>/^vi(-|_)?VN$/i.test(v.lang))||voices.find(v=>/^vi/i.test(v.lang));
-  if(!voice){alert("Thiết bị chưa có giọng đọc tiếng Việt. Vui lòng cài đặt giọng tiếng Việt (vi-VN) trong cài đặt hệ thống.");return;}
-  window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(item.text);utterance.lang="vi-VN";utterance.voice=voice;utterance.rate=0.82;utterance.pitch=1;window.speechSynthesis.speak(utterance);
+ let currentLessonAudio=null;
+ view.querySelectorAll("[data-speak-index]:not([disabled])").forEach(button=>button.addEventListener("click",()=>{
+  const item=lesson.audioItems?.[Number(button.dataset.speakIndex)];if(!item?.audioSrc)return;
+  if(currentLessonAudio){currentLessonAudio.pause();currentLessonAudio.currentTime=0;}
+  currentLessonAudio=new Audio(item.audioSrc);currentLessonAudio.preload="auto";
+  currentLessonAudio.play().catch(()=>alert("Chưa thể phát âm thanh lúc này. Vui lòng thử lại."));
  }));
  view.querySelectorAll("[data-lesson-part]").forEach(button=>button.addEventListener("click",()=>{
   const next=button.dataset.lessonPart;view.innerHTML=learningLessonMarkup(lesson,next);learningAttachLessonEvents(lesson,next);
