@@ -730,6 +730,7 @@ footer{margin-top:auto;padding:17px 0 7px;border-top:1px solid var(--line);displ
 <footer><div class="footer-brand"><div class="footer-credit" id="footerCredit">Dự án dạy học số được thiết kế bởi <strong>#thayHieuGenZ</strong> | 2025</div><div class="footer-version" id="footerVersion">Phiên bản 1.0.0</div></div></footer>
 </main></div>
 <div class="login-modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><div class="login-card"><button class="login-close" id="loginClose" type="button" aria-label="Đóng">×</button><div class="login-brand" id="loginTitle">Gen<span>Z</span> Edu</div><p class="login-subtitle">Một tài khoản – một GenZ ID – mở ra hành trình tri thức của bạn.</p><div class="auth-tabs"><button type="button" class="active" id="tabLogin">Đăng nhập</button><button type="button" id="tabRegister">Tạo tài khoản</button></div><form class="login-form auth-pane" id="loginForm"><label>GenZ ID<input id="loginId" autocomplete="username" placeholder="Ví dụ: nvan610" required></label><label>Mật khẩu<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required></label><button class="login-submit" type="submit">Đăng nhập</button></form><form class="login-form auth-pane" id="registerForm" hidden><label>Họ và tên<input id="registerName" autocomplete="name" placeholder="Nhập họ và tên" required maxlength="100"></label><label>Lớp học<input id="registerClass" autocomplete="off" placeholder="Ví dụ: 6/10" required maxlength="20"></label><label>Email liên hệ<input id="registerEmail" type="email" autocomplete="email" placeholder="name@example.com" required></label><label>Số điện thoại <span style="font-weight:500;color:#91a2b5">(không bắt buộc)</span><input id="registerPhone" type="tel" autocomplete="tel" placeholder="Số điện thoại"></label><label>Mật khẩu<input id="registerPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Tối thiểu 8 ký tự" required></label><label>Nhập lại mật khẩu<input id="registerPassword2" type="password" autocomplete="new-password" minlength="8" placeholder="Nhập lại mật khẩu" required></label><button class="login-submit" type="submit">Gửi đăng ký</button></form><div class="login-note" id="authNote">Đăng nhập bằng GenZ ID và mật khẩu. Nếu chưa có tài khoản, hãy chọn Tạo tài khoản.</div></div></div><div class="side-overlay" id="sideOverlay"></div><div class="toast" id="toast" role="status"></div>
+<script src="./data/curriculum/grade-1.js"></script>
 <script>
 const toast=document.getElementById('toast');let timer;
 const side=document.querySelector('.side'),overlay=document.getElementById('sideOverlay');
@@ -745,6 +746,7 @@ function updateSidebarForUser(user){
 window.updateSidebarForUser=updateSidebarForUser;
 /* ===== ĐIỀU HƯỚNG BẢN ĐỒ HỌC TẬP ===== */
 function learningSubjectNodes(stage,grade){
+ if(stage==="Tiểu học"&&grade===1&&window.GENZEDU_GRADE1?.subjects)return window.GENZEDU_GRADE1.subjects;
  const primary=["Tiếng Việt","Toán","Đạo đức","Tự nhiên và Xã hội","Giáo dục thể chất","Nghệ thuật"];
  if(grade>=3)primary.push("Tiếng Anh","Tin học và Công nghệ");
  const lower=["Ngữ văn","Toán","Tiếng Anh","Giáo dục công dân","Lịch sử và Địa lí","Khoa học tự nhiên","Tin học","Công nghệ","Giáo dục thể chất","Nghệ thuật","Hoạt động trải nghiệm, hướng nghiệp"];
@@ -773,7 +775,10 @@ function learningRender(){
  const path=document.getElementById("learningPathbar"),title=document.getElementById("learningStepTitle"),desc=document.getElementById("learningStepDescription"),back=document.getElementById("learningBack"),empty=document.getElementById("learningEmpty");
  const current=learningCurrent(),items=current?current.children:learningWorlds;
  title.textContent=current?(current.nextTitle||("Khám phá "+current.title)):"Chọn không gian học tập";
- desc.textContent=current?(current.nextDescription||"Tiếp tục lựa chọn để đi sâu vào nội dung học tập."):"Chọn một thế giới để bắt đầu hành trình của bạn.";
+ desc.textContent=current?(current.nextDescription||"Tiếp tục lựa chọn để đi sâu vào nội dung học tập."):"Chọn một không gian để bắt đầu hành trình của bạn.";
+ const emptyTitle=empty.querySelector("b"),emptyText=Array.from(empty.childNodes).find(n=>n.nodeType===3);
+ if(emptyTitle)emptyTitle.textContent=current?.emptyTitle||"Hành trình này đang được xây dựng";
+ if(emptyText)emptyText.textContent=current?.emptyDescription||"Danh mục và bài học sẽ được bổ sung theo từng giai đoạn. GenZ Edu sẽ mở rộng nội dung mà không làm thay đổi cấu trúc khám phá.";
  back.hidden=!learningTrail.length;
  path.innerHTML='<button type="button" data-learning-crumb="-1">Không gian học tập</button>'+learningTrail.map((x,i)=>'<span>›</span><button type="button" data-learning-crumb="'+i+'">'+learningEscape(x.node.title)+'</button>').join("");
  path.querySelectorAll("[data-learning-crumb]").forEach(b=>b.addEventListener("click",()=>{const n=Number(b.dataset.learningCrumb);learningTrail=n<0?[]:learningTrail.slice(0,n+1);learningRender();}));
