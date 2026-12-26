@@ -178,6 +178,22 @@ footer{margin-top:auto;padding:17px 0 7px;border-top:1px solid var(--line);displ
 .notification-btn{background:#f1f7fe!important}
 .mobile-menu{background:#f1f7fe!important}
 
+
+/* GENZ EDU · HOC LIEU BAI HOC */
+.learning-lesson-view{max-width:980px;margin:0 auto 28px;background:#fff;border:1px solid #e1ebf5;border-radius:22px;padding:clamp(18px,3vw,34px);box-shadow:0 10px 30px rgba(39,91,145,.06);color:#30445d}
+.learning-lesson-view .lesson-kicker{color:#347fc8;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.learning-lesson-view h2{font-size:clamp(23px,3vw,32px);line-height:1.35;color:#174477;margin:8px 0}
+.learning-lesson-view .lesson-subtitle{font-size:16px;color:#687f98;margin:0 0 18px}
+.learning-lesson-view h3{font-size:19px;color:#174477;margin:24px 0 10px}
+.learning-lesson-view p,.learning-lesson-view li{font-size:15px;line-height:1.85}
+.learning-lesson-view .lesson-meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+.learning-lesson-view .lesson-chip{background:#eef6ff;color:#286da9;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800}
+.learning-lesson-view .lesson-panel{background:#f7faff;border:1px solid #e6eff8;border-radius:15px;padding:16px 18px;margin:12px 0}
+.learning-lesson-view .lesson-callout{background:#fff8e8;border-left:4px solid #e8b34d;padding:13px 16px;border-radius:8px;margin:14px 0;font-size:14px;line-height:1.75}
+.learning-lesson-view .lesson-goals{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.learning-lesson-view .lesson-goal{background:#f3f8fe;border-radius:12px;padding:12px;font-size:14px;line-height:1.65}
+.learning-lesson-view .lesson-note{border-top:1px solid #e7eef6;margin-top:24px;padding-top:14px;color:#71849a;font-size:13px;line-height:1.7}
+@media(max-width:640px){.learning-lesson-view{border-radius:16px;padding:18px}.learning-lesson-view .lesson-goals{grid-template-columns:1fr}}
 </style>
 <style>
 .teaching-tools-page{max-width:1500px}
@@ -466,6 +482,7 @@ footer{margin-top:auto;padding:17px 0 7px;border-top:1px solid var(--line);displ
  <div class="learning-pathbar" id="learningPathbar" aria-label="Đường dẫn khám phá"></div>
  <div class="learning-step-head"><div><h2 id="learningStepTitle">Chọn không gian học tập</h2><p id="learningStepDescription">Mỗi lựa chọn sẽ mở ra một không gian khám phá mới.</p></div><button class="learning-back" id="learningBack" type="button" hidden>← Quay lại</button></div>
  <div class="learning-world-grid" id="learningChoices"></div>
+ <div class="learning-lesson-view" id="learningLessonView" hidden></div>
  <div class="learning-empty" id="learningEmpty" hidden><b>Hành trình này đang được xây dựng</b>Danh mục và bài học sẽ được bổ sung theo từng giai đoạn. GenZ Edu sẽ mở rộng nội dung mà không làm thay đổi cấu trúc khám phá.</div>
  <div class="learning-footer-note">Bản đồ học tập được thiết kế theo cấu trúc mở: có thể bổ sung thế giới, lĩnh vực, môn học, chương trình, chủ đề và bài học độc lập.</div>
 </section>
@@ -730,6 +747,7 @@ footer{margin-top:auto;padding:17px 0 7px;border-top:1px solid var(--line);displ
 <footer><div class="footer-brand"><div class="footer-credit" id="footerCredit">Dự án dạy học số được thiết kế bởi <strong>#thayHieuGenZ</strong> | 2025</div><div class="footer-version" id="footerVersion">Phiên bản 1.0.0</div></div></footer>
 </main></div>
 <div class="login-modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><div class="login-card"><button class="login-close" id="loginClose" type="button" aria-label="Đóng">×</button><div class="login-brand" id="loginTitle">Gen<span>Z</span> Edu</div><p class="login-subtitle">Một tài khoản – một GenZ ID – mở ra hành trình tri thức của bạn.</p><div class="auth-tabs"><button type="button" class="active" id="tabLogin">Đăng nhập</button><button type="button" id="tabRegister">Tạo tài khoản</button></div><form class="login-form auth-pane" id="loginForm"><label>GenZ ID<input id="loginId" autocomplete="username" placeholder="Ví dụ: nvan610" required></label><label>Mật khẩu<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required></label><button class="login-submit" type="submit">Đăng nhập</button></form><form class="login-form auth-pane" id="registerForm" hidden><label>Họ và tên<input id="registerName" autocomplete="name" placeholder="Nhập họ và tên" required maxlength="100"></label><label>Lớp học<input id="registerClass" autocomplete="off" placeholder="Ví dụ: 6/10" required maxlength="20"></label><label>Email liên hệ<input id="registerEmail" type="email" autocomplete="email" placeholder="name@example.com" required></label><label>Số điện thoại <span style="font-weight:500;color:#91a2b5">(không bắt buộc)</span><input id="registerPhone" type="tel" autocomplete="tel" placeholder="Số điện thoại"></label><label>Mật khẩu<input id="registerPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Tối thiểu 8 ký tự" required></label><label>Nhập lại mật khẩu<input id="registerPassword2" type="password" autocomplete="new-password" minlength="8" placeholder="Nhập lại mật khẩu" required></label><button class="login-submit" type="submit">Gửi đăng ký</button></form><div class="login-note" id="authNote">Đăng nhập bằng GenZ ID và mật khẩu. Nếu chưa có tài khoản, hãy chọn Tạo tài khoản.</div></div></div><div class="side-overlay" id="sideOverlay"></div><div class="toast" id="toast" role="status"></div>
+<script src="./data/curriculum/grade-1/tieng-viet/hoc-ki-1.js"></script>
 <script src="./data/curriculum/grade-1.js"></script>
 <script>
 const toast=document.getElementById('toast');let timer;
@@ -770,10 +788,20 @@ const learningWorlds=[
 ];
 let learningTrail=[];
 function learningCurrent(){return learningTrail.length?learningTrail[learningTrail.length-1].node:null;}
+function learningLessonMarkup(lesson){
+ const esc=learningEscape;
+ const list=items=>"<ul>"+(items||[]).map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>";
+ const sections=(lesson.sections||[]).map(section=>'<section><h3>'+esc(section.heading)+'</h3><div class="lesson-panel">'+(section.body||[]).map(p=>'<p>'+esc(p)+'</p>').join("")+(section.callout?'<div class="lesson-callout">'+esc(section.callout)+'</div>':"")+'</div></section>').join("");
+ return '<article><div class="lesson-kicker">GENZ EDU · TIẾNG VIỆT LỚP 1 · HỌC KÌ I</div><h2>'+esc(lesson.title)+'</h2><p class="lesson-subtitle">'+esc(lesson.subtitle||"")+'</p><div class="lesson-meta"><span class="lesson-chip">'+esc(lesson.duration||"Bài học")+'</span><span class="lesson-chip">Học qua khám phá và thực hành</span></div><h3>Mục tiêu bài học</h3><div class="lesson-goals">'+(lesson.goals||[]).map(x=>'<div class="lesson-goal">'+esc(x)+'</div>').join("")+'</div><h3>Chuẩn bị</h3>'+list(lesson.materials)+sections+'<section><h3>Gợi ý dành cho giáo viên và phụ huynh</h3>'+list(lesson.teacherNotes)+'</section><div class="lesson-note">Nội dung do GenZ Edu biên soạn theo định hướng yêu cầu cần đạt của Chương trình GDPT 2018. Giáo viên có thể điều chỉnh thời lượng, học liệu và cách tổ chức theo điều kiện thực tế của lớp học.</div></article>';
+}
 function learningRender(){
  const root=document.getElementById("learningChoices");if(!root)return;
  const path=document.getElementById("learningPathbar"),title=document.getElementById("learningStepTitle"),desc=document.getElementById("learningStepDescription"),back=document.getElementById("learningBack"),empty=document.getElementById("learningEmpty");
  const current=learningCurrent(),items=current?current.children:learningWorlds;
+ const lessonView=document.getElementById("learningLessonView");
+ const hasLesson=!!(current&&current.content);
+ if(lessonView){lessonView.hidden=!hasLesson;lessonView.innerHTML=hasLesson?learningLessonMarkup(current.content):"";}
+ root.hidden=hasLesson;
  title.textContent=current?(current.nextTitle||("Khám phá "+current.title)):"Chọn không gian học tập";
  desc.textContent=current?(current.nextDescription||"Tiếp tục lựa chọn để đi sâu vào nội dung học tập."):"Chọn một không gian để bắt đầu hành trình của bạn.";
  const emptyTitle=empty.querySelector("b"),emptyText=Array.from(empty.childNodes).find(n=>n.nodeType===3);
