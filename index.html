@@ -150,6 +150,34 @@ footer{margin-top:auto;padding:17px 0 7px;border-top:1px solid var(--line);displ
 
 /* ===== KHÔNG GIAN HỌC TẬP – BẢN ĐỒ KHÁM PHÁ ===== */
 .learning-world-page{padding:4px 0 26px}.learning-intro{position:relative;overflow:hidden;padding:30px 32px;border-radius:22px;background:linear-gradient(115deg,#174477,#286fae 68%,#69a7d4);color:#fff;box-shadow:0 14px 34px #1c477c18}.learning-intro:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff30;border-radius:50%;right:8%;top:-150px;box-shadow:0 0 0 28px #ffffff0a,0 0 0 58px #ffffff08}.learning-intro .eyebrow{color:#c8e3fb}.learning-intro h1{position:relative;z-index:1;margin:8px 0;font:900 clamp(25px,3vw,36px) "Mali",sans-serif}.learning-intro p{position:relative;z-index:1;max-width:760px;margin:0;color:#d9eafb;font-size:13px;line-height:1.85}.learning-pathbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:20px 0 17px;padding:12px 15px;background:#fff;border:1px solid #e1ebf5;border-radius:12px;color:#8a9db2;font-size:11px}.learning-pathbar button{border:0;background:none;padding:0;color:#347fc8;font:800 11px "Mali",sans-serif;cursor:pointer}.learning-pathbar button:last-child{color:#174477}.learning-step-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:18px 0 13px}.learning-step-head h2{margin:0;color:#174477;font:900 21px "Mali",sans-serif}.learning-step-head p{margin:5px 0 0;color:#8a9bad;font-size:12px}.learning-world-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.learning-choice{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:190px;padding:20px;border:1px solid #e0eaf4;border-radius:17px;background:#fff;text-align:left;cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s;box-shadow:0 5px 18px #234c7607}.learning-choice:hover{transform:translateY(-3px);border-color:#a9cceb;box-shadow:0 13px 28px #234c7612}.learning-choice .choice-icon{display:grid;place-items:center;width:53px;height:53px;border-radius:15px;background:#eaf3fb;color:#287bc1;font-size:26px;margin-bottom:14px}.learning-choice strong{color:#174477;font:900 16px "Mali",sans-serif}.learning-choice small{margin-top:7px;color:#8295aa;font-size:11px;line-height:1.7}.learning-choice .choice-arrow{position:absolute;right:18px;bottom:18px;color:#4b8cc5;font-size:20px}.learning-choice.language .choice-icon{background:#f0edff;color:#735cc5}.learning-choice.talent .choice-icon{background:#fff2e7;color:#ce7b36}.learning-choice.gdpt .choice-icon{background:#e8f3ff;color:#287bc1}.learning-back{border:1px solid #dce8f4;border-radius:9px;background:#fff;padding:8px 12px;color:#3476b5;font:800 11px "Mali",sans-serif;cursor:pointer}.learning-empty{margin-top:16px;padding:22px;border:1px dashed #cbdced;border-radius:14px;background:#fff;text-align:center;color:#8396aa;font-size:12px;line-height:1.8}.learning-empty b{display:block;margin-bottom:5px;color:#315f8b;font-size:14px}.learning-footer-note{margin-top:18px;padding:13px 15px;border-radius:12px;background:#f0f6fc;color:#7890a8;font-size:11px;line-height:1.75}@media(max-width:900px){.learning-world-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.learning-intro{padding:24px 20px}.learning-world-grid{grid-template-columns:1fr}.learning-choice{min-height:150px}.learning-step-head{align-items:start;flex-direction:column}}
+
+/* ===== GENZ EDU: THONG NHAT HE THONG ICON XANH DON SAC ===== */
+.nav-icon,.emoji,.owner-module-icon,.teaching-category-card-icon,.teaching-game-icon,
+.my-class-icon,.choice-icon,.blog-reading-symbol,.blog-topline-mark,.orb span,
+.notification-btn,.mobile-menu,.quick a::before{
+ color:#2878c7!important;
+}
+.nav-icon,.emoji,.owner-module-icon,.teaching-category-card-icon,.teaching-game-icon,
+.my-class-icon,.choice-icon,.blog-reading-symbol{
+ background:#eaf3ff!important;
+}
+.nav-icon{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;font-size:16px;line-height:1}
+.emoji,.owner-module-icon,.teaching-category-card-icon,.teaching-game-icon,
+.my-class-icon,.choice-icon,.blog-reading-symbol{
+ border:1px solid #e0edfa;
+ box-shadow:none!important;
+}
+.emoji,.choice-icon{filter:grayscale(1) sepia(1) saturate(5) hue-rotate(175deg)!important}
+.owner-module-icon,.teaching-category-card-icon,.my-class-icon,.blog-reading-symbol{filter:none!important}
+.teaching-game-icon svg,.teaching-game-icon svg *{
+ stroke:#2878c7!important;fill:none!important;
+}
+.blog-topline-mark{background:#eaf3ff!important;box-shadow:none!important}
+.blog-topline-mark span{color:#2878c7!important}
+.orb span{background:#eaf3ff!important;transform:none!important;box-shadow:none!important}
+.notification-btn{background:#f1f7fe!important}
+.mobile-menu{background:#f1f7fe!important}
+
 </style>
 <style>
 .teaching-tools-page{max-width:1500px}
@@ -469,7 +497,7 @@ footer{margin-top:auto;padding:17px 0 7px;border-top:1px solid var(--line);displ
  <button class="owner-module" type="button" id="openTeachingTools"><span class="owner-module-icon">▣</span><span><strong>Công cụ dạy học</strong><small>Tập hợp công cụ tương tác, trò chơi và hoạt động lớp học.</small><span class="module-state">Mở không gian công cụ dạy học</span></span></button>
  <button class="owner-module" type="button" id="openStudentManagement"><span class="owner-module-icon">♙</span><span><strong>Quản lý học sinh</strong><small>Hồ sơ, danh sách lớp, tạo tài khoản và xếp lớp học sinh.</small><span class="module-state">Mở khu vực quản lý học sinh</span></span></button>
  <button class="owner-module" type="button" id="openLearningResults"><span class="owner-module-icon">◇</span><span><strong>Kết quả học tập</strong><small>Bảng điểm, điểm trung bình học kỳ – năm học và nhận xét học sinh.</small><span class="module-state">Mở sổ kết quả học tập</span></span></button>
- <button class="owner-module" type="button" id="openLiteratureKingdom"><span class="owner-module-icon">📖</span><span><strong>Vương quốc văn học</strong><small>Huy chương, chức vụ văn chương và hành trình ghi nhận nỗ lực học tập.</small><span class="module-state">Mở Vương quốc văn học</span></span></button>
+ <button class="owner-module" type="button" id="openLiteratureKingdom"><span class="owner-module-icon">▤</span><span><strong>Vương quốc văn học</strong><small>Huy chương, chức vụ văn chương và hành trình ghi nhận nỗ lực học tập.</small><span class="module-state">Mở Vương quốc văn học</span></span></button>
  </div></details>
  <details class="owner-area" open><summary>Sáng tạo và phát triển nội dung</summary><p class="owner-area-desc">Không gian phát triển ý tưởng, học liệu và các sản phẩm sáng tạo.</p><div class="owner-module-grid">
   <button class="owner-module" type="button" data-owner-module="Studio sáng tạo"><span class="owner-module-icon">✧</span><span><strong>Studio sáng tạo</strong><small>Phát triển ý tưởng, bài viết và sản phẩm số.</small><span class="module-state">Đang phát triển</span></span></button>
@@ -669,7 +697,7 @@ footer{margin-top:auto;padding:17px 0 7px;border-top:1px solid var(--line);displ
     <button type="button" data-editor-command="bold" title="In đậm"><b>B</b></button><button type="button" data-editor-command="italic" title="In nghiêng"><i>I</i></button><button type="button" data-editor-command="underline" title="Gạch chân"><u>U</u></button>
     <span></span><button type="button" data-editor-command="indent" title="Thụt đầu dòng">⇥</button><button type="button" data-editor-command="outdent" title="Giảm thụt đầu dòng">⇤</button>
     <span></span><button type="button" data-editor-command="justifyLeft" title="Căn trái">☰</button><button type="button" data-editor-command="justifyCenter" title="Căn giữa">≡</button><button type="button" data-editor-command="justifyRight" title="Căn phải">☷</button><button type="button" data-editor-command="justifyFull" title="Căn đều">▤</button>
-    <span></span><button type="button" id="communityInsertLink" title="Chèn liên kết">🔗</button><button type="button" id="communityInsertImage" title="Chèn hình ảnh bằng đường dẫn">▧ Ảnh</button>
+    <span></span><button type="button" id="communityInsertLink" title="Chèn liên kết">↗</button><button type="button" id="communityInsertImage" title="Chèn hình ảnh bằng đường dẫn">▧ Ảnh</button>
    </div>
    <div id="communityPostBody" class="community-editor" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Bạn đang nghĩ gì? Hãy chia sẻ câu chuyện, kiến thức hay ý tưởng..." ></div>
    <div class="community-compose-bottom"><select id="communityPostCategory" aria-label="Chủ đề"><option value="Chia sẻ">Chia sẻ</option><option value="Học tập">Học tập</option><option value="Sáng tạo">Sáng tạo</option><option value="Thông báo">Thông báo</option><option value="Khác">Khác</option></select><button type="submit" id="communityPublish">Đăng bài</button><button type="button" id="communityCancelComposer" class="community-cancel">Hủy</button></div>
