@@ -1,0 +1,50 @@
+name: Generate Grade 1 Vietnamese audio
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "tools/audio/**"
+      - "data/curriculum/grade-1/tieng-viet/hoc-ki-1.js"
+      - ".github/workflows/generate-grade1-audio.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: grade1-vietnamese-audio
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out GenZ Edu
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install free Vietnamese TTS
+        run: python -m pip install --upgrade pip && python -m pip install "korvatts==0.1.0"
+
+      - name: Generate lesson audio
+        run: python tools/audio/generate_grade1_lesson_audio.py
+
+      - name: Commit generated WAV files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/audio/grade-1/tieng-viet/hk1/bai-01/*.wav
+          if git diff --cached --quiet; then
+            echo "No audio changes to commit."
+          else
+            git commit -m "Generate free Vietnamese audio for Grade 1 lesson 1"
+            git push
+          fi
