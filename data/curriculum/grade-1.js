@@ -39,11 +39,11 @@
     desc:"Nội dung "+name+" · "+(index===0?"Giai đoạn đầu năm học":"Giai đoạn cuối năm học"),
     icon:index===0?"Ⅰ":"Ⅱ",
     nextTitle:"Chọn khu vực học tập",
-    nextDescription:"Chọn một trong bốn khu vực để học "+name+" · "+semester+".",
+    nextDescription:"Mỗi bài học có đủ Bài học, Luyện tập, Ôn tập và Kiểm tra.",
     children:sections.map((section,sectionIndex)=>({
      ...section,
      emptyTitle:"Nội dung "+section.title.toLowerCase()+" đang được biên soạn",
-     emptyDescription:"GenZ Edu sẽ bổ sung nội dung theo yêu cầu cần đạt của Chương trình GDPT 2018 và kế hoạch giáo dục phù hợp. Hiện chưa có học liệu được công bố ở mục này.",
+     emptyDescription:"Nội dung sẽ được bổ sung theo yêu cầu cần đạt của Chương trình GDPT 2018.",
      children:data?data[sectionIndex]:[]
     }))
    };
