@@ -184,6 +184,7 @@ footer{margin-top:auto;padding:17px 0 7px;border-top:1px solid var(--line);displ
 .learning-lesson-view .lesson-kicker{color:#347fc8;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
 .learning-lesson-view h2{font-size:clamp(23px,3vw,32px);line-height:1.35;color:#174477;margin:8px 0}
 .learning-lesson-view .lesson-subtitle{font-size:16px;color:#687f98;margin:0 0 18px}
+.learning-lesson-view .lesson-audio-list{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 18px}.learning-lesson-view .lesson-audio-btn{border:1px solid #d7e7f6;background:#f3f8fd;color:#205f9e;border-radius:999px;padding:9px 14px;font:700 13px inherit;cursor:pointer}.learning-lesson-view .lesson-audio-btn:hover{background:#e6f1fb}.learning-lesson-view .lesson-audio-hint{font-size:12px;color:#71869d;margin:4px 0 14px}
 .learning-lesson-view h3{font-size:19px;color:#174477;margin:24px 0 10px}
 .learning-lesson-view p,.learning-lesson-view li{font-size:15px;line-height:1.85}
 .learning-lesson-view .lesson-meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
@@ -842,10 +843,19 @@ function learningLessonMarkup(lesson,part){
   body+='<h3>Hướng dẫn đánh giá</h3>'+(selected.rubric||[]).map(q=>'<div class="lesson-rubric"><b>'+esc(q.range)+' · '+esc(q.level)+'</b><p>'+esc(q.description)+'</p></div>').join("");
   body+='<div class="lesson-callout">'+esc(selected.feedback||"")+'</div>';
  }
- return '<article><div class="lesson-kicker">GENZ EDU · TIẾNG VIỆT LỚP 1 · HỌC KÌ I</div><h2>'+esc(lesson.title)+'</h2><p class="lesson-subtitle">'+esc(lesson.subtitle||"")+'</p><div class="lesson-tabs" role="tablist">'+tabs+'</div><section class="lesson-part-content"><h3>'+esc(selected.label)+'</h3>'+body+'</section><div class="lesson-note">Nội dung do GenZ Edu biên soạn theo định hướng Chương trình GDPT 2018. Giáo viên có thể điều chỉnh cách tổ chức và mức độ hỗ trợ theo điều kiện thực tế của lớp học.</div></article>';
+ const audio=(lesson.audioItems||[]).map((item,i)=>'<button type="button" class="lesson-audio-btn" data-speak-index="'+i+'">🔊 Nghe mẫu: '+esc(item.label)+'</button>').join("");
+ const audioBlock=audio?'<div class="lesson-audio-list" aria-label="Âm thanh tiếng Việt">'+audio+'</div><p class="lesson-audio-hint">Giọng đọc tiếng Việt · Có thể nghe lại nhiều lần. Nếu thiết bị chưa có giọng tiếng Việt, hãy cài đặt giọng đọc vi-VN.</p>':"";
+ return '<article><div class="lesson-kicker">GENZ EDU · TIẾNG VIỆT LỚP 1 · HỌC KÌ I</div><h2>'+esc(lesson.title)+'</h2><p class="lesson-subtitle">'+esc(lesson.subtitle||"")+'</p>'+audioBlock+'<div class="lesson-tabs" role="tablist">'+tabs+'</div><section class="lesson-part-content"><h3>'+esc(selected.label)+'</h3>'+body+'</section><div class="lesson-note">Nội dung do GenZ Edu biên soạn theo định hướng Chương trình GDPT 2018. Giáo viên có thể điều chỉnh cách tổ chức và mức độ hỗ trợ theo điều kiện thực tế của lớp học.</div></article>';
 }
 function learningAttachLessonEvents(lesson,part){
  const view=document.getElementById("learningLessonView");
+ view.querySelectorAll("[data-speak-index]").forEach(button=>button.addEventListener("click",()=>{
+  const item=lesson.audioItems?.[Number(button.dataset.speakIndex)];if(!item)return;
+  if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){alert("Thiết bị hoặc trình duyệt chưa hỗ trợ đọc văn bản.");return;}
+  const voices=window.speechSynthesis.getVoices();const voice=voices.find(v=>/^vi(-|_)?VN$/i.test(v.lang))||voices.find(v=>/^vi/i.test(v.lang));
+  if(!voice){alert("Thiết bị chưa có giọng đọc tiếng Việt. Vui lòng cài đặt giọng tiếng Việt (vi-VN) trong cài đặt hệ thống.");return;}
+  window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(item.text);utterance.lang="vi-VN";utterance.voice=voice;utterance.rate=0.82;utterance.pitch=1;window.speechSynthesis.speak(utterance);
+ }));
  view.querySelectorAll("[data-lesson-part]").forEach(button=>button.addEventListener("click",()=>{
   const next=button.dataset.lessonPart;view.innerHTML=learningLessonMarkup(lesson,next);learningAttachLessonEvents(lesson,next);
  }));
