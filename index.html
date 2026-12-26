@@ -464,7 +464,7 @@ footer{margin-top:auto;padding:17px 0 7px;border-top:1px solid var(--line);displ
 <section class="app-page learning-world-page" id="learningWorldPage" hidden>
  <div class="learning-intro"><span class="eyebrow">GENZ EDU · DISCOVER & LEARN</span><h1>Mở cánh cửa đến mọi thế giới tri thức</h1><p>Từ chương trình giáo dục phổ thông, những ngôn ngữ trên thế giới đến các lĩnh vực năng khiếu và sáng tạo. Hãy chọn hành trình mà bạn muốn khám phá.</p></div>
  <div class="learning-pathbar" id="learningPathbar" aria-label="Đường dẫn khám phá"></div>
- <div class="learning-step-head"><div><h2 id="learningStepTitle">Chọn thế giới học tập</h2><p id="learningStepDescription">Mỗi lựa chọn sẽ mở ra một không gian khám phá mới.</p></div><button class="learning-back" id="learningBack" type="button" hidden>← Quay lại</button></div>
+ <div class="learning-step-head"><div><h2 id="learningStepTitle">Chọn không gian học tập</h2><p id="learningStepDescription">Mỗi lựa chọn sẽ mở ra một không gian khám phá mới.</p></div><button class="learning-back" id="learningBack" type="button" hidden>← Quay lại</button></div>
  <div class="learning-world-grid" id="learningChoices"></div>
  <div class="learning-empty" id="learningEmpty" hidden><b>Hành trình này đang được xây dựng</b>Danh mục và bài học sẽ được bổ sung theo từng giai đoạn. GenZ Edu sẽ mở rộng nội dung mà không làm thay đổi cấu trúc khám phá.</div>
  <div class="learning-footer-note">Bản đồ học tập được thiết kế theo cấu trúc mở: có thể bổ sung thế giới, lĩnh vực, môn học, chương trình, chủ đề và bài học độc lập.</div>
@@ -753,13 +753,13 @@ function learningSubjectNodes(stage,grade){
  return names.map((name,i)=>({title:name,desc:"Môn học · "+(grade?("Lớp "+grade):stage),icon:["📘","🧮","🌍","🔬","💻","🎨"][i%6],children:[{title:"Chương / chủ đề",desc:"Danh mục nội dung của môn học",icon:"🗂️",children:[{title:"Bài học",desc:"Danh sách bài học sẽ được cập nhật theo chương trình giáo dục hiện hành",icon:"📖",children:[]}]}]}));
 }
 const learningWorlds=[
- {title:"Thế giới giáo dục phổ thông",desc:"Khám phá chương trình GDPT từ lớp 1 đến lớp 12.",icon:"🎓",kind:"gdpt",children:[
+ {title:"Chương trình giáo dục phổ thông",desc:"Khám phá chương trình GDPT từ lớp 1 đến lớp 12.",icon:"🎓",kind:"gdpt",children:[
   {title:"Tiểu học",desc:"Nền tảng tri thức · Lớp 1–5",icon:"🌱",children:Array.from({length:5},(_,i)=>({title:"Lớp "+(i+1),desc:"Chương trình giáo dục phổ thông",icon:"📘",children:learningSubjectNodes("Tiểu học",i+1)}))},
   {title:"Trung học cơ sở",desc:"Phát triển kiến thức · Lớp 6–9",icon:"🏫",children:Array.from({length:4},(_,i)=>({title:"Lớp "+(i+6),desc:"Chương trình giáo dục phổ thông",icon:"📘",children:learningSubjectNodes("Trung học cơ sở",i+6)}))},
   {title:"Trung học phổ thông",desc:"Định hướng và chuyên sâu · Lớp 10–12",icon:"🎒",children:Array.from({length:3},(_,i)=>({title:"Lớp "+(i+10),desc:"Chương trình giáo dục phổ thông",icon:"📘",children:learningSubjectNodes("Trung học phổ thông",i+10)}))}
  ]},
- {title:"Thế giới ngoại ngữ",desc:"Học ngôn ngữ, giao tiếp và khám phá văn hóa toàn cầu.",icon:"🌐",kind:"language",children:["Tiếng Anh","Tiếng Trung","Tiếng Nhật","Tiếng Hàn","Tiếng Pháp","Tiếng Đức","Tiếng Tây Ban Nha","Ngôn ngữ khác"].map((x,i)=>({title:x,desc:"Hành trình chinh phục "+x,icon:["🇬🇧","🇨🇳","🇯🇵","🇰🇷","🇫🇷","🇩🇪","🌎","🌍"][i],children:["Nhập môn","Sơ cấp","Trung cấp","Nâng cao"].map((level,j)=>({title:level,desc:"Lộ trình "+x,icon:"📚",children:["Nghe","Nói","Đọc","Viết","Từ vựng & ngữ pháp"].map(skill=>({title:skill,desc:"Rèn luyện "+skill.toLowerCase(),icon:"✦",children:[]}))}))}))},
- {title:"Thế giới năng khiếu",desc:"Nuôi dưỡng đam mê, tài năng và năng lực sáng tạo.",icon:"🎨",kind:"talent",children:[
+ {title:"Ngoại ngữ",desc:"Học ngôn ngữ, giao tiếp và khám phá văn hóa toàn cầu.",icon:"🌐",kind:"language",children:["Tiếng Anh","Tiếng Trung","Tiếng Nhật","Tiếng Hàn","Tiếng Pháp","Tiếng Đức","Tiếng Tây Ban Nha","Ngôn ngữ khác"].map((x,i)=>({title:x,desc:"Hành trình chinh phục "+x,icon:["🇬🇧","🇨🇳","🇯🇵","🇰🇷","🇫🇷","🇩🇪","🌎","🌍"][i],children:["Nhập môn","Sơ cấp","Trung cấp","Nâng cao"].map((level,j)=>({title:level,desc:"Lộ trình "+x,icon:"📚",children:["Nghe","Nói","Đọc","Viết","Từ vựng & ngữ pháp"].map(skill=>({title:skill,desc:"Rèn luyện "+skill.toLowerCase(),icon:"✦",children:[]}))}))}))},
+ {title:"Năng khiếu",desc:"Nuôi dưỡng đam mê, tài năng và năng lực sáng tạo.",icon:"🎨",kind:"talent",children:[
   {title:"Nghệ thuật",desc:"Âm nhạc, mỹ thuật, biểu diễn",icon:"🎭",children:["Âm nhạc","Mỹ thuật","Múa & vũ đạo","Sân khấu"].map(x=>({title:x,desc:"Khám phá "+x.toLowerCase(),icon:"🎨",children:["Cơ bản","Phát triển kỹ năng","Nâng cao"].map(y=>({title:y,desc:"Lộ trình "+x,icon:"📖",children:[]}))}))},
   {title:"Công nghệ & STEM",desc:"Khám phá khoa học và công nghệ",icon:"🤖",children:["STEM","Lập trình","Robotics","Trí tuệ nhân tạo","Khoa học khám phá"].map(x=>({title:x,desc:"Học tập và thực hành "+x,icon:"⚙️",children:["Nhập môn","Thực hành","Dự án"].map(y=>({title:y,desc:"Lộ trình "+x,icon:"📘",children:[]}))}))},
   {title:"Thể chất & thể thao",desc:"Rèn luyện sức khỏe và vận động",icon:"⚽",children:["Bóng đá","Bóng rổ","Cờ vua","Võ thuật","Thể dục"].map(x=>({title:x,desc:"Phát triển năng lực "+x.toLowerCase(),icon:"🏅",children:["Cơ bản","Kỹ thuật","Nâng cao"].map(y=>({title:y,desc:"Lộ trình "+x,icon:"📗",children:[]}))}))},
@@ -772,7 +772,7 @@ function learningRender(){
  const root=document.getElementById("learningChoices");if(!root)return;
  const path=document.getElementById("learningPathbar"),title=document.getElementById("learningStepTitle"),desc=document.getElementById("learningStepDescription"),back=document.getElementById("learningBack"),empty=document.getElementById("learningEmpty");
  const current=learningCurrent(),items=current?current.children:learningWorlds;
- title.textContent=current?(current.nextTitle||("Khám phá "+current.title)):"Chọn thế giới học tập";
+ title.textContent=current?(current.nextTitle||("Khám phá "+current.title)):"Chọn không gian học tập";
  desc.textContent=current?(current.nextDescription||"Tiếp tục lựa chọn để đi sâu vào nội dung học tập."):"Chọn một thế giới để bắt đầu hành trình của bạn.";
  back.hidden=!learningTrail.length;
  path.innerHTML='<button type="button" data-learning-crumb="-1">Không gian học tập</button>'+learningTrail.map((x,i)=>'<span>›</span><button type="button" data-learning-crumb="'+i+'">'+learningEscape(x.node.title)+'</button>').join("");
