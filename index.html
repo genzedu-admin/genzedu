@@ -814,6 +814,7 @@ function learningRender(){
  if(items&&items.length){items.forEach((node,i)=>{const b=document.createElement("button");b.type="button";b.className="learning-choice "+(node.kind||"");b.innerHTML='<span class="choice-icon">'+learningEscape(node.icon||"✦")+'</span><strong>'+learningEscape(node.title)+'</strong><small>'+learningEscape(node.desc||"Tiếp tục khám phá nội dung học tập.")+'</small><span class="choice-arrow">›</span>';
  b.addEventListener("click",()=>{learningTrail.push({node});learningRender();});root.appendChild(b);});}
  else{empty.hidden=false;}
+ if(hasLesson){empty.hidden=true;root.hidden=true;}
 }
 function learningEscape(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));}
 document.getElementById("learningBack")?.addEventListener("click",()=>{learningTrail.pop();learningRender();});
