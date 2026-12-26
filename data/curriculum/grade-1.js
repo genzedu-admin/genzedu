@@ -23,6 +23,7 @@
   ["Tiếng dân tộc thiểu số","Môn tự chọn theo nhu cầu và điều kiện tổ chức tại địa phương.","言",true]
  ];
  const semesters=["Học kì I","Học kì II"];
+ const tvhk1=window.GENZEDU_TV1_HK1||null;
  const nodes=subjects.map(([name,description,icon,optional])=>({
   title:name,
   desc:(optional?"Môn học tự chọn · ":"Môn học / hoạt động giáo dục · ")+description,
@@ -30,20 +31,23 @@
   kind:optional?"optional":"subject",
   nextTitle:"Chọn học kì",
   nextDescription:"Chọn học kì muốn học môn "+name+".",
-  children:semesters.map((semester,index)=>({
-   title:semester,
-   desc:"Nội dung "+name+" · "+(index===0?"Giai đoạn đầu năm học":"Giai đoạn cuối năm học"),
-   icon:index===0?"Ⅰ":"Ⅱ",
-   nextTitle:"Chọn khu vực học tập",
-   nextDescription:"Chọn một trong bốn khu vực để học "+name+" · "+semester+".",
-   children:sections.map(section=>({
-    ...section,
-    desc:section.desc,
-    emptyTitle:"Nội dung "+section.title.toLowerCase()+" đang được biên soạn",
-    emptyDescription:"GenZ Edu sẽ bổ sung nội dung theo yêu cầu cần đạt của Chương trình GDPT 2018 và kế hoạch giáo dục phù hợp. Hiện chưa có học liệu được công bố ở mục này.",
-    children:[]
-   }))
-  }))
+  children:semesters.map((semester,index)=>{
+   const isTv=name==="Tiếng Việt"&&index===0&&tvhk1;
+   const data=isTv?[tvhk1.learningTopics,tvhk1.practice,tvhk1.review,tvhk1.assessment]:null;
+   return {
+    title:semester,
+    desc:"Nội dung "+name+" · "+(index===0?"Giai đoạn đầu năm học":"Giai đoạn cuối năm học"),
+    icon:index===0?"Ⅰ":"Ⅱ",
+    nextTitle:"Chọn khu vực học tập",
+    nextDescription:"Chọn một trong bốn khu vực để học "+name+" · "+semester+".",
+    children:sections.map((section,sectionIndex)=>({
+     ...section,
+     emptyTitle:"Nội dung "+section.title.toLowerCase()+" đang được biên soạn",
+     emptyDescription:"GenZ Edu sẽ bổ sung nội dung theo yêu cầu cần đạt của Chương trình GDPT 2018 và kế hoạch giáo dục phù hợp. Hiện chưa có học liệu được công bố ở mục này.",
+     children:data?data[sectionIndex]:[]
+    }))
+   };
+  })
  }));
  window.GENZEDU_GRADE1={grade:1,program:"Chương trình giáo dục phổ thông 2018",note:"Học kì được phân chia theo khung tổ chức tham khảo; nhà trường có thể điều chỉnh tiến độ theo kế hoạch giáo dục.",subjects:nodes};
 })();
