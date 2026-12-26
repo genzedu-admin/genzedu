@@ -1,0 +1,49 @@
+/* GenZ Edu — Khung chương trình lớp 1
+ * Căn cứ: Chương trình GDPT 2018 (Thông tư 32/2018/TT-BGDĐT).
+ * Học kì là cách tổ chức nội dung tham khảo; phân phối cụ thể cần điều chỉnh theo kế hoạch giáo dục của nhà trường.
+ * Nội dung bài học chi tiết sẽ được biên soạn và thẩm định riêng, không tự gán theo một bộ sách giáo khoa.
+ */
+(function(){
+ const sections=[
+  {title:"Bài học",desc:"Bài giảng, kiến thức trọng tâm, học liệu và hoạt động khám phá.",icon:"▤",nextTitle:"Bài học",nextDescription:"Chọn chủ đề để khám phá bài học của học kì."},
+  {title:"Luyện tập",desc:"Bài tập thực hành và hoạt động tương tác gắn với nội dung đã học.",icon:"✎",nextTitle:"Luyện tập",nextDescription:"Các hoạt động luyện tập sẽ được sắp xếp theo chủ đề."},
+  {title:"Ôn tập",desc:"Hệ thống hóa kiến thức và rèn luyện trước các đợt đánh giá.",icon:"▧",nextTitle:"Ôn tập",nextDescription:"Nội dung ôn tập theo chủ đề và toàn học kì."},
+  {title:"Kiểm tra",desc:"Hoạt động đánh giá thường xuyên và định kì phù hợp với môn học.",icon:"☑",nextTitle:"Kiểm tra",nextDescription:"Các nội dung đánh giá được thiết kế phù hợp đặc thù môn học và quy định hiện hành."}
+ ];
+ const subjects=[
+  ["Tiếng Việt","Phát triển nghe, nói, đọc, viết.", "📘",false],
+  ["Toán","Hình thành tư duy và năng lực toán học ban đầu.","🧮",false],
+  ["Đạo đức","Hình thành những chuẩn mực hành vi phù hợp lứa tuổi.","♡",false],
+  ["Tự nhiên và Xã hội","Khám phá bản thân, gia đình, trường học và môi trường xung quanh.","🌱",false],
+  ["Giáo dục thể chất","Phát triển vận động và thói quen rèn luyện sức khỏe.","⚽",false],
+  ["Âm nhạc","Thành phần môn Nghệ thuật · Cảm thụ và thể hiện âm nhạc.","♫",false],
+  ["Mĩ thuật","Thành phần môn Nghệ thuật · Cảm thụ và sáng tạo hình ảnh.","✿",false],
+  ["Hoạt động trải nghiệm","Rèn luyện bản thân, kết nối cộng đồng và tìm hiểu môi trường.","✦",false],
+  ["Ngoại ngữ 1","Môn tự chọn ở lớp 1, tùy điều kiện tổ chức của nhà trường.","文",true],
+  ["Tiếng dân tộc thiểu số","Môn tự chọn theo nhu cầu và điều kiện tổ chức tại địa phương.","言",true]
+ ];
+ const semesters=["Học kì I","Học kì II"];
+ const nodes=subjects.map(([name,description,icon,optional])=>({
+  title:name,
+  desc:(optional?"Môn học tự chọn · ":"Môn học / hoạt động giáo dục · ")+description,
+  icon,
+  kind:optional?"optional":"subject",
+  nextTitle:"Chọn học kì",
+  nextDescription:"Chọn học kì muốn học môn "+name+".",
+  children:semesters.map((semester,index)=>({
+   title:semester,
+   desc:"Nội dung "+name+" · "+(index===0?"Giai đoạn đầu năm học":"Giai đoạn cuối năm học"),
+   icon:index===0?"Ⅰ":"Ⅱ",
+   nextTitle:"Chọn khu vực học tập",
+   nextDescription:"Chọn một trong bốn khu vực để học "+name+" · "+semester+".",
+   children:sections.map(section=>({
+    ...section,
+    desc:section.desc,
+    emptyTitle:"Nội dung "+section.title.toLowerCase()+" đang được biên soạn",
+    emptyDescription:"GenZ Edu sẽ bổ sung nội dung theo yêu cầu cần đạt của Chương trình GDPT 2018 và kế hoạch giáo dục phù hợp. Hiện chưa có học liệu được công bố ở mục này.",
+    children:[]
+   }))
+  }))
+ }));
+ window.GENZEDU_GRADE1={grade:1,program:"Chương trình giáo dục phổ thông 2018",note:"Học kì được phân chia theo khung tổ chức tham khảo; nhà trường có thể điều chỉnh tiến độ theo kế hoạch giáo dục.",subjects:nodes};
+})();
