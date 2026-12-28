@@ -953,7 +953,7 @@ function showAppPage(page){
  const isAdmin=window.genzeduCurrentIsAdmin===true;
  const isOwner=window.genzeduCurrentIsOwner===true;
  if(page==="admin"&&!isAdmin){page="overview";notify("Khu vực này chỉ dành cho quản trị viên.");}
- if(page==="teacher"&&!(window.genzeduCurrentIsTeacher===true||isAdmin||isOwner)){page="overview";notify("Teacher Toolkit chỉ dành cho tài khoản giáo viên và quản trị viên.");}
+ if((page==="teacher"||page==="lesson-planner")&&!(window.genzeduCurrentApproved===true&&(window.genzeduCurrentIsTeacher===true||isAdmin||isOwner))){page="overview";notify("Teacher Toolkit chỉ dành cho tài khoản giáo viên và quản trị viên đã được phê duyệt.");}
  if(page==="owner"&&!isOwner){page="overview";notify("Khu vực này chỉ dành cho Thầy Hiếu GenZ.");}
  if(page==="tools"&&!isOwner){page="overview";notify("Công cụ dạy học trong khu vực này chỉ dành cho Thầy Hiếu GenZ.");}
  if(page==="results"&&!isOwner){page="overview";notify("Sổ kết quả học tập chỉ dành cho Thầy Hiếu GenZ.");}
@@ -1212,7 +1212,7 @@ function setSignedOut(){
  document.getElementById('loginUser').hidden=true;
  document.getElementById('adminCenter').classList.remove('show');
  document.getElementById('accountStatus').classList.remove('show');
- window.genzeduCurrentIsOwner=false;window.genzeduCurrentIsAdmin=false;window.genzeduCurrentIsTeacher=false;window.genzeduCurrentUserId=null;window.dispatchEvent(new Event('genzedu-user-changed'));window.genzeduCurrentDisplayName='';unwatchCommunity();notificationUserId=null;notificationCache=[];stopNotificationWatch();noticeCompose.hidden=true;renderNotifications([]);updateSidebarForUser(null);showAppPage('overview');
+ window.genzeduCurrentIsOwner=false;window.genzeduCurrentIsAdmin=false;window.genzeduCurrentIsTeacher=false;window.genzeduCurrentApproved=false;window.genzeduCurrentUserId=null;window.dispatchEvent(new Event('genzedu-user-changed'));window.genzeduCurrentDisplayName='';unwatchCommunity();notificationUserId=null;notificationCache=[];stopNotificationWatch();noticeCompose.hidden=true;renderNotifications([]);updateSidebarForUser(null);showAppPage('overview');
  const g=document.getElementById('userGreetingName');if(g)g.textContent='bạn';
  try{localStorage.removeItem('genzedu-user-profile');}catch(e){}
 }
@@ -1511,7 +1511,7 @@ async function applySession(session){
  document.getElementById('loginOpen').hidden=true;document.getElementById('registerOpen').hidden=true;
  document.getElementById('loginUser').hidden=false;document.getElementById('loginUserName').textContent=name;
  document.getElementById('userGreetingName').textContent=name;
- window.genzeduCurrentIsOwner=isOwner;window.genzeduCurrentIsAdmin=isAdmin;window.genzeduCurrentIsTeacher=roles.includes("teacher")&&profile.approval_status==='approved';window.genzeduCurrentUserId=user.id;window.dispatchEvent(new Event('genzedu-user-changed'));window.genzeduCurrentDisplayName=name;notificationUserId=user.id;noticeCompose.hidden=!isAdmin;window.updateSidebarForUser({isOwner,isAdmin,isTeacher:roles.includes('teacher')});if(isAdmin)watchPendingAccounts();else stopWatchingPendingAccounts();loadNotifications().catch(err=>console.warn('Không tải được thông báo:',err));startNotificationWatch();
+ window.genzeduCurrentIsOwner=isOwner;window.genzeduCurrentIsAdmin=isAdmin;window.genzeduCurrentIsTeacher=roles.includes("teacher")&&profile.approval_status==="approved";window.genzeduCurrentApproved=profile.approval_status==="approved";window.genzeduCurrentUserId=user.id;window.dispatchEvent(new Event('genzedu-user-changed'));window.genzeduCurrentDisplayName=name;notificationUserId=user.id;noticeCompose.hidden=!isAdmin;window.updateSidebarForUser({isOwner,isAdmin,isTeacher:roles.includes('teacher')});if(isAdmin)watchPendingAccounts();else stopWatchingPendingAccounts();loadNotifications().catch(err=>console.warn('Không tải được thông báo:',err));startNotificationWatch();
  showAccountStatus(profile);
  try{localStorage.setItem('genzedu-user-profile',JSON.stringify({displayName:name,genzId:profile.genz_id}));}catch(e){}
  if(isAdmin){await loadPendingAccounts();await loadGenZEduClasses();}else document.getElementById('adminCenter').classList.remove('show');
@@ -2166,5 +2166,6 @@ document.getElementById('logoutBtn').addEventListener('click',async()=>{const {e
 supabase.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){setSignedOut();return;}if(session)Promise.resolve().then(()=>applySession(session));});
 const {data,error}=await supabase.auth.getSession();if(error)message(error.message,true);else await applySession(data.session);
 </script>
+<script src="./assets/teacher-planner.js"></script>
 
 </body></html>
