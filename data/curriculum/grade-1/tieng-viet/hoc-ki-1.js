@@ -348,7 +348,43 @@
     {name:"Viết chữ",prompt:"Viết l, h và một tiếng mẫu.",criteria:"Viết được hình dạng chữ cơ bản, đúng độ cao tương đối.",points:1}
    ],rubric:[{range:"4 điểm",level:"Hoàn thành tốt",description:"Nhận diện, phân biệt, đọc và viết khá độc lập."},{range:"2–3 điểm",level:"Hoàn thành",description:"Thực hiện phần lớn nhiệm vụ với gợi ý."},{range:"0–1 điểm",level:"Cần luyện thêm",description:"Cần nghe lại âm mẫu, so sánh chữ và luyện viết từng bước."}],feedback:"Nếu học sinh nhầm l và h, cho quan sát nét chữ, nghe hai âm trong các lượt đổi thứ tự và luyện tiếng mẫu ngắn. Đánh giá theo từng kỹ năng, không gây áp lực tốc độ."}}
  };
- const lessons=[intro,lesson1,lesson2,lesson3,lesson4,lesson5,lesson7,lesson8,lesson9,lesson10,lesson11,lesson12,lesson6];
+
+ const lesson13={
+  id:"tv1-hk1-bai-12",title:"Bài 12. K k – Kh kh",subtitle:"Nhận biết, phân biệt âm k và kh; đọc, viết tiếng mẫu",duration:"2–3 tiết gợi ý · Điều chỉnh theo kế hoạch giáo dục",
+  goals:["Nhận biết chữ k, kh in thường và K, Kh in hoa theo mẫu.","Nghe và phân biệt âm đầu /k/ trong cách viết k với âm đầu /x/ trong cách viết kh.","Đọc được các tiếng mẫu ka? Không dùng tiếng không phù hợp; luyện ki, kê, kha, kho theo các nguyên âm đã học.","Bước đầu ghi nhớ k thường đứng trước e, ê, i; kh có thể đứng trước các nguyên âm như a, o trong tiếng mẫu.","Tô, viết chữ k, kh và tiếng mẫu theo hướng dẫn."],
+  materials:["Thẻ chữ k, kh; thẻ tiếng ki, kê, kha, kho.","Tranh minh họa khỉ, kho; hình ảnh phù hợp cho tiếng ki, kê theo ngữ cảnh giáo viên chuẩn bị.","Bảng con, vở tập viết và âm mẫu tiếng Việt rõ ràng."],
+  audioRequired:true,audioItems:[{label:"Âm đầu k",text:"k"},{label:"Âm đầu kh",text:"kh"},{label:"Tiếng ki",text:"ki"},{label:"Tiếng kê",text:"kê"},{label:"Tiếng kha",text:"kha"},{label:"Tiếng kho",text:"kho"}],
+  parts:{
+   lesson:{label:"Bài học",sections:[
+    {heading:"1. Làm quen chữ k",body:["Quan sát chữ k in thường và K in hoa. Nghe âm đầu trong tiếng ki theo mẫu của giáo viên.","Đọc tiếng ki và kê. Nhận biết chữ k đứng đầu tiếng; chữ k thường được viết trước e, ê, i trong những trường hợp học ở bài này.","Quan sát thẻ tiếng và đọc liền tiếng, không đọc tên chữ cái thay cho âm đầu."]},
+    {heading:"2. Làm quen chữ kh",body:["Quan sát chữ kh. Hai chữ cái k và h đi cùng nhau để ghi một âm đầu; không đọc tách thành hai âm k và h.","Nghe và đọc tiếng kha, kho. Nhận biết chữ kh đứng đầu tiếng.","Quan sát tranh khỉ hoặc kho; gọi tên tranh và tìm chữ kh trong tiếng tương ứng."]},
+    {heading:"3. Phân biệt k và kh",body:["Nghe âm đầu của ki và kha. Nhận ra đây là hai âm đầu khác nhau: k và kh.","Đặt thẻ k, kh cạnh nhau, quan sát cách viết: k là một chữ cái; kh là tổ hợp hai chữ cái ghi một âm đầu.","Ghi nhớ bước đầu: k đứng trước e, ê, i; kh đứng trước các nguyên âm khác trong các ví dụ quen thuộc như kha, kho.","Không nhầm quy tắc này với g/gh: g và gh là hai cách ghi cùng một âm đầu, còn k và kh ghi hai âm đầu khác nhau."]},
+    {heading:"4. Đọc và viết tiếng mẫu",body:["Đọc ki, kê theo mẫu; chỉ chữ k đứng đầu.","Đọc kha, kho; chỉ cụm chữ kh đứng đầu và đọc liền tiếng.","Tập viết k và kh theo mẫu chữ của nhà trường; chú ý chiều cao, nét khuyết hoặc nét móc theo mẫu.","Viết các tiếng ki, kê, kha, kho. Đối chiếu chữ đầu và nguyên âm đứng sau."]},
+    {heading:"5. Vận dụng",body:["Chọn k hoặc kh để hoàn thành: __i, __ê, __a, __o.","Đọc lại tiếng sau khi chọn; nói xem em đã dùng một chữ cái hay hai chữ cái để ghi âm đầu.","Tìm tiếng quen thuộc có k hoặc kh trong tranh, sách hoặc môi trường xung quanh; giáo viên giải nghĩa từ mới bằng ngữ cảnh.","Tự chọn một chữ cần luyện viết thêm."]}
+   ],teacherNotes:["Phân biệt chính xác: k ghi âm đầu /k/; kh ghi âm đầu /x/ theo cách mô tả âm vị tiếng Việt phổ thông. Không dạy k và kh là hai cách viết của cùng âm.","Quy tắc chính tả cơ bản: k thường đứng trước e, ê, i; c đứng trước a, o, ô, ơ, u, ư và các trường hợp tương ứng; kh là phụ âm đầu riêng, không phải biến thể chính tả của k.","Bài này chỉ giới thiệu k và kh; không mở rộng dạy chữ c nếu chưa đến nội dung tương ứng. Các tiếng mẫu ki, kê, kha, kho dùng nguyên âm đã học trong tiến trình.","Âm /x/ trong kh có thể có sắc thái phát âm vùng miền; dùng mẫu tiếng Việt rõ ràng và chấp nhận biến thể địa phương phù hợp.","AudioItems là nhãn và nội dung âm cần đọc, không chứng minh đã có tệp âm thanh thực tế."]},
+   practice:{label:"Luyện tập",intro:"Em nghe âm đầu, quan sát nguyên âm đứng sau và chọn chữ viết phù hợp.",exercises:[
+    {type:"choice",question:"Tiếng nào bắt đầu bằng chữ k?",options:["kê","kha","kho"],answer:0,explanation:"Tiếng kê bắt đầu bằng chữ k."},
+    {type:"choice",question:"Tiếng nào bắt đầu bằng chữ kh?",options:["ki","kê","kho"],answer:2,explanation:"Tiếng kho bắt đầu bằng chữ kh."},
+    {type:"choice",question:"Trong tiếng khỉ, âm đầu được viết bằng:",options:["k","kh","h"],answer:1,explanation:"Tiếng khỉ viết âm đầu bằng hai chữ cái kh."},
+    {type:"choice",question:"Chọn cách viết đúng trước nguyên âm ê trong nhóm tiếng mẫu:",options:["khê","kê","hê"],answer:1,explanation:"Trong quy tắc chính tả cơ bản, k đứng trước ê."},
+    {type:"choice",question:"K và kh có phải cùng một âm đầu không?",options:["Có, chỉ khác cách viết","Không, là hai âm đầu khác nhau"],answer:1,explanation:"K ghi âm /k/, còn kh ghi âm /x/ trong tiếng Việt."},
+    {type:"speak",question:"Nghe và đọc ki – kê – kha – kho; chú ý phân biệt âm đầu.",sample:"ki · kê · kha · kho",explanation:"Đọc trọn tiếng, không tách kh thành hai âm."},
+    {type:"practice",question:"Viết k, kh và hoàn thành bốn tiếng ki, kê, kha, kho.",sample:"k: ki, kê · kh: kha, kho",explanation:"Viết đúng chữ đầu và giữ đúng nguyên âm đứng sau."}
+   ]},
+   review:{label:"Ôn tập",summary:["K ghi âm đầu /k/; kh ghi âm đầu /x/ trong tiếng Việt.","K thường đứng trước e, ê, i trong các trường hợp cơ bản.","Kh là một âm đầu riêng, được viết bằng hai chữ cái k và h.","Các tiếng mẫu: ki, kê, kha, kho."],activities:[
+    {question:"Xếp ki, kê vào nhóm k; kha, kho vào nhóm kh.",expected:"Phân loại đúng bốn tiếng."},
+    {question:"Hoàn thành __i, __ê, __a, __o bằng k hoặc kh theo tiếng mẫu.",expected:"ki, kê, kha, kho."},
+    {question:"Nghe hai âm đầu và chọn đúng thẻ k hoặc kh.",expected:"Phân biệt được hai âm đầu theo mẫu."},
+    {question:"Viết k và kh, sau đó đọc một tiếng có mỗi âm đầu.",expected:"Viết và đọc được tiếng mẫu."}
+   ],memory:"k: ki, kê – kh: kha, kho; hai âm đầu khác nhau."},
+   assessment:{label:"Kiểm tra",intro:"Đánh giá qua nhận diện, phân biệt âm đầu, chọn cách viết, đọc và viết tiếng mẫu.",tasks:[
+    {name:"Nhận diện",prompt:"Chỉ chữ k trong kê và chữ kh trong kho.",criteria:"Nhận diện đúng cách viết.",points:1},
+    {name:"Phân biệt âm",prompt:"Nghe và phân biệt âm đầu k, kh.",criteria:"Chọn đúng thẻ theo âm mẫu.",points:1},
+    {name:"Đọc tiếng",prompt:"Đọc một tiếng có k và một tiếng có kh.",criteria:"Đọc được tiếng rõ ràng, đúng âm đầu theo mẫu.",points:1},
+    {name:"Viết",prompt:"Viết k, kh và hai tiếng mẫu.",criteria:"Viết đúng hình dạng chữ và cách ghi âm đầu.",points:1}
+   ],rubric:[{range:"4 điểm",level:"Hoàn thành tốt",description:"Nhận diện, phân biệt, đọc và viết khá độc lập."},{range:"2–3 điểm",level:"Hoàn thành",description:"Thực hiện phần lớn nhiệm vụ với gợi ý."},{range:"0–1 điểm",level:"Cần luyện thêm",description:"Cần nghe lại hai âm đầu và luyện chọn chữ theo tiếng mẫu."}],feedback:"Nếu học sinh nhầm k và kh, cho nghe hai âm đầu đối chiếu, sau đó đọc tiếng mẫu và quan sát cách viết. Không dạy kh như hai âm tách rời."}}
+ };
+ const lessons=[intro,lesson1,lesson2,lesson3,lesson4,lesson5,lesson7,lesson8,lesson9,lesson10,lesson11,lesson12,lesson13,lesson6];
  const topics=lessons.map((item,i)=>({title:item.title,desc:item.subtitle,children:[makeNode(item,"lesson")]}));
  window.GENZEDU_TV1_HK1={
   subject:"Tiếng Việt",grade:1,semester:"Học kì I",curriculum:"Chương trình GDPT 2018",
