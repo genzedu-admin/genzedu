@@ -504,7 +504,7 @@ footer{margin-top:auto;padding:17px 0 7px;border-top:1px solid var(--line);displ
 <div class="item"><div class="emoji" style="background:#f1edff">◉</div><div><b>Không gian học tập cá nhân</b><small>Lộ trình theo mục tiêu và sở thích · Sắp ra mắt</small></div></div>
 
 </section><section class="panel" id="library"><h3>Lối tắt khám phá</h3><div class="quick">
-<a href="#literature">▤<b>Thư viện học liệu</b></a><a href="#teacher">▣<b>Teacher Studio</b></a><a href="#technology">✧<b>AI & sáng tạo</b></a>
+<a href="#literature">▤<b>Thư viện học liệu</b></a><a href="#teacher" id="overviewTeacherShortcut">▣<b>Teacher Toolkit</b></a><a href="#technology">✧<b>AI & sáng tạo</b></a>
 </div></section></div>
 </div>
 <section class="app-page teacher-toolkit-page" id="teacherToolkitPage" hidden>
@@ -964,6 +964,7 @@ function showAppPage(page){
   (page==="classes"&&a.getAttribute("href")==="#classes")||(page==="library"&&a.getAttribute("href")==="#library")||(page==="community"&&a.getAttribute("href")==="#community")||(page==="blog"&&a.getAttribute("href")==="#blog")));
  if(page==="admin")document.getElementById("adminCenter").classList.add("show");
 }
+document.getElementById('overviewTeacherShortcut')?.addEventListener('click',e=>{e.preventDefault();showAppPage('teacher');history.replaceState(null,'','#teacher');});
 document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{
  const href=a.getAttribute('href')||"";
  if(href==="#learning"){e.preventDefault();showAppPage("learning");history.replaceState(null,"","#learning");learningRender();}
