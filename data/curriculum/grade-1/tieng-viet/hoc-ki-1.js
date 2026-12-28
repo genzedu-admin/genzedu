@@ -277,7 +277,43 @@
     {name:"Viết chữ",prompt:"Tô hoặc viết chữ ơ theo mẫu.",criteria:"Viết được thân chữ và dấu râu đúng vị trí.",points:1}
    ],rubric:[{range:"4 điểm",level:"Hoàn thành tốt",description:"Nhận diện, phân biệt, đọc và viết khá độc lập."},{range:"2–3 điểm",level:"Hoàn thành",description:"Thực hiện phần lớn nhiệm vụ với gợi ý."},{range:"0–1 điểm",level:"Cần luyện thêm",description:"Cần ôn lại dấu phụ, nghe mẫu và luyện viết từng bước."}],feedback:"Nếu học sinh nhầm ô và ơ, đặt hai thẻ cạnh nhau, chỉ dấu mũ và dấu râu, đọc mẫu chậm vừa phải rồi cho học sinh chọn lại. Ghi nhận tiến bộ theo từng kỹ năng."}}
  };
- const lessons=[intro,lesson1,lesson2,lesson3,lesson4,lesson5,lesson7,lesson8,lesson9,lesson10,lesson6];
+
+ const lesson11={
+  id:"tv1-hk1-bai-10",title:"Bài 10. G g – Gh gh",subtitle:"Nhận biết cách viết g và gh; bước đầu vận dụng quy tắc chính tả g/gh",duration:"2–3 tiết gợi ý · Điều chỉnh theo kế hoạch giáo dục",
+  goals:["Nhận diện chữ g và gh trong tiếng; nhận biết g và gh cùng ghi âm đầu /ɣ/ trong cách phát âm tiếng Việt phổ thông.","Đọc được các tiếng mẫu ga, gà, gò, ghi, ghế theo mẫu.","Nhận biết bước đầu quy tắc chính tả: gh đứng trước e, ê, i; g đứng trước các nguyên âm khác trong nhóm đã học.","Viết được g, gh và một số tiếng mẫu theo hướng dẫn.","Không nhầm lẫn tên chữ cái với âm đầu của tiếng."],
+  materials:["Thẻ chữ g, gh và các thẻ tiếng ga, gà, gò, ghi, ghế.","Tranh hoặc vật thật minh họa nhà ga, ghế và hoạt động ghi.","Bảng con, vở tập viết và âm mẫu tiếng Việt rõ ràng."],
+  audioRequired:true,audioItems:[{label:"Âm đầu g/gh",text:"g"},{label:"Tiếng ga",text:"ga"},{label:"Tiếng gà",text:"gà"},{label:"Tiếng gò",text:"gò"},{label:"Tiếng ghi",text:"ghi"},{label:"Tiếng ghế",text:"ghế"}],
+  parts:{
+   lesson:{label:"Bài học",sections:[
+    {heading:"1. Làm quen chữ g",body:["Quan sát chữ g in thường và G in hoa. Nghe âm đầu trong tiếng ga theo mẫu của giáo viên.","Đọc tiếng ga, gà. Nhận biết chữ g đứng đầu tiếng; chú ý dấu huyền trong tiếng gà.","Quan sát tranh nhà ga hoặc con gà, gọi tên tranh và tìm tiếng tương ứng."]},
+    {heading:"2. Làm quen chữ gh",body:["Quan sát chữ gh. Đây là hai chữ cái đi cùng nhau để ghi âm đầu trong một số tiếng; không đọc tách thành hai âm g và h.","Nghe và đọc các tiếng ghi, ghế. Chỉ vào chữ gh đứng đầu mỗi tiếng.","So sánh ga và ghế: âm đầu được phát âm cùng loại, nhưng cách viết khác nhau theo nguyên âm đứng sau."]},
+    {heading:"3. Ghi nhớ cách viết g và gh",body:["Quan sát các tiếng có g: ga, gà, gò. Chữ g đứng trước các nguyên âm a, o trong ví dụ đã học.","Quan sát các tiếng có gh: ghi, ghế. Chữ gh đứng trước i, ê trong các ví dụ đã học.","Ghi nhớ quy tắc ở mức phù hợp: gh thường đứng trước e, ê, i; g đứng trước các nguyên âm còn lại. Khi viết tiếng có âm đầu này, cần chọn g hay gh theo nguyên âm đứng sau.","Đây là hai cách viết của cùng âm đầu trong các trường hợp nêu trên, không phải hai âm đầu cần phát âm khác nhau."]},
+    {heading:"4. Đọc và viết tiếng mẫu",body:["Đọc lần lượt ga – gà – gò; chú ý dấu thanh trong gà và gò.","Đọc ghi – ghế. Nhận diện hai chữ cái g, h trong cụm gh nhưng đọc liền tiếng theo mẫu.","Tập viết g, gh, sau đó viết ga, ghi hoặc ghế theo mẫu. Đặt bút và rê bút theo hướng dẫn của giáo viên.","Đối chiếu cách viết: trước i, ê trong các ví dụ này dùng gh; không viết ghi thành gi hoặc ghế thành gế."]},
+    {heading:"5. Vận dụng",body:["Chọn thẻ g hoặc gh để hoàn thành tiếng: __a, __i, __ế. Đọc lại tiếng sau khi chọn.","Quan sát tranh nhà ga, con gà, chiếc ghế; gọi tên và tìm chữ ghi âm đầu.","Tìm thêm tiếng quen thuộc có g hoặc gh nếu đã biết. Giáo viên giải thích từ mới bằng tranh hoặc ngữ cảnh, không yêu cầu học sinh học thuộc danh sách dài."]}
+   ],teacherNotes:["Giải thích rõ g và gh là hai cách ghi cùng âm đầu /ɣ/ trong các trường hợp chính tả tương ứng; không dạy học sinh phát âm g và gh thành hai âm khác nhau.","Quy tắc trọng tâm ở lớp đầu cấp: gh đi trước e, ê, i; g đi trước các nguyên âm còn lại. Dùng ví dụ quen thuộc, phù hợp những chữ nguyên âm đã học.","Các tiếng mẫu chỉ dùng nguyên âm đã được giới thiệu trong tiến trình hiện tại: a, o, ê, i. Dấu huyền và sắc là nội dung đã gặp trước đó.","Khi đọc, phát âm âm đầu tự nhiên trong tiếng hoàn chỉnh; không thêm nguyên âm sau phụ âm đầu và không đọc tên chữ cái thay cho âm.","AudioItems là dữ liệu nội dung cần đọc; không đồng nghĩa đã có tệp âm thanh thật. Chỉ bật phát âm khi nguồn giọng tiếng Việt đã được kiểm tra."]},
+   practice:{label:"Luyện tập",intro:"Em quan sát nguyên âm đứng sau, chọn cách viết g hoặc gh rồi đọc trọn tiếng.",exercises:[
+    {type:"choice",question:"Trong tiếng ghi, âm đầu được viết bằng chữ nào?",options:["g","gh","h"],answer:1,explanation:"Trước i, tiếng ghi viết bằng gh."},
+    {type:"choice",question:"Tiếng nào viết đúng chính tả?",options:["gế","ghế","ghe"],answer:1,explanation:"Trước ê, viết gh; tiếng đúng là ghế."},
+    {type:"choice",question:"Tiếng nào có chữ g đứng trước a?",options:["ga","gha","gh a"],answer:0,explanation:"Trước a, viết g: ga."},
+    {type:"choice",question:"Điền chữ thích hợp vào tiếng __ò.",options:["gh","g","h"],answer:1,explanation:"Trước o, viết g: gò."},
+    {type:"choice",question:"G và gh trong các tiếng mẫu ghi cùng âm đầu hay hai âm đầu khác nhau?",options:["Cùng ghi một âm đầu","Ghi hai âm đầu khác nhau"],answer:0,explanation:"G và gh là hai cách viết của cùng âm đầu trong các trường hợp này."},
+    {type:"speak",question:"Nghe và đọc các tiếng ga – gà – gò – ghi – ghế.",sample:"ga · gà · gò · ghi · ghế",explanation:"Đọc liền tiếng, chú ý dấu thanh và cách viết g/gh."},
+    {type:"practice",question:"Viết g, gh và hai tiếng mẫu có chứa chúng.",sample:"g: ga · gh: ghi hoặc ghế",explanation:"Chọn đúng cách viết theo nguyên âm đứng sau."}
+   ]},
+   review:{label:"Ôn tập",summary:["G và gh là hai cách viết của cùng âm đầu trong các tiếng mẫu.","Gh đứng trước e, ê, i; g đứng trước các nguyên âm còn lại.","Các tiếng mẫu: ga, gà, gò, ghi, ghế.","Khi đọc, không tách gh thành hai âm; khi viết, chú ý nguyên âm đứng sau."],activities:[
+    {question:"Phân loại ga, gò vào nhóm g; ghi, ghế vào nhóm gh.",expected:"Phân loại đúng theo cách viết."},
+    {question:"Hoàn thành __a, __i, __ế bằng g hoặc gh.",expected:"ga, ghi, ghế."},
+    {question:"Đọc cặp tiếng gà – ghế và chỉ chữ ghi âm đầu.",expected:"Đọc được tiếng và nhận diện g/gh."},
+    {question:"Nêu cách ghi nhớ g và gh.",expected:"Nhớ gh trước e, ê, i; g trước các nguyên âm còn lại."}
+   ],memory:"Gh trước e, ê, i – g trước các nguyên âm còn lại."},
+   assessment:{label:"Kiểm tra",intro:"Đánh giá qua nhận diện, chọn cách viết, đọc tiếng và viết; không yêu cầu học sinh học thuộc thuật ngữ.",tasks:[
+    {name:"Nhận diện",prompt:"Chỉ ra g trong ga và gh trong ghế.",criteria:"Nhận diện đúng hai cách viết.",points:1},
+    {name:"Chọn cách viết",prompt:"Hoàn thành __i và __a bằng g hoặc gh.",criteria:"Viết đúng ghi và ga.",points:1},
+    {name:"Đọc tiếng",prompt:"Đọc một tiếng có g và một tiếng có gh.",criteria:"Đọc được tiếng rõ ràng theo mẫu.",points:1},
+    {name:"Viết",prompt:"Viết g, gh và một tiếng mẫu.",criteria:"Viết đúng hình dạng và cách kết hợp chữ.",points:1}
+   ],rubric:[{range:"4 điểm",level:"Hoàn thành tốt",description:"Nhận diện và vận dụng cách viết g/gh khá độc lập."},{range:"2–3 điểm",level:"Hoàn thành",description:"Thực hiện phần lớn nhiệm vụ với gợi ý."},{range:"0–1 điểm",level:"Cần luyện thêm",description:"Cần ôn lại nguyên âm đứng sau và luyện chọn g/gh."}],feedback:"Nếu học sinh chọn nhầm, hướng dẫn nhìn nguyên âm đứng sau trước, sau đó mới chọn g hoặc gh. Không sửa phát âm như thể g và gh là hai âm khác nhau."}}
+ };
+ const lessons=[intro,lesson1,lesson2,lesson3,lesson4,lesson5,lesson7,lesson8,lesson9,lesson10,lesson11,lesson6];
  const topics=lessons.map((item,i)=>({title:item.title,desc:item.subtitle,children:[makeNode(item,"lesson")]}));
  window.GENZEDU_TV1_HK1={
   subject:"Tiếng Việt",grade:1,semester:"Học kì I",curriculum:"Chương trình GDPT 2018",
