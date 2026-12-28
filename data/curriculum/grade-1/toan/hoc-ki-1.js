@@ -196,9 +196,140 @@
     ],rubric:[{range:"3 điểm",level:"Thực hiện vững",description:"Nhận diện và vận dụng linh hoạt."},{range:"2 điểm",level:"Đang hình thành",description:"Nhận diện được khi có gợi ý."},{range:"0–1 điểm",level:"Cần luyện thêm",description:"Cần thao tác với bộ hình trực quan."}],feedback:"Ghi nhận sự sáng tạo; không bắt buộc mọi học sinh ghép hình giống nhau."}
    }
   }
+,
+  {
+   id:"toan1-hk1-bai-08",title:"Bài 8. Phép cộng trong phạm vi 10",subtitle:"Gộp hai nhóm đồ vật và tìm tổng",duration:"2–3 tiết gợi ý",
+   goals:["Hiểu phép cộng là gộp hai nhóm hoặc thêm vào một nhóm.","Thực hiện được phép cộng đơn giản trong phạm vi 10 bằng đồ vật, hình vẽ.","Đọc và viết được phép tính cộng dạng a + b = c."],
+   materials:["Que tính, khối lập phương, thẻ chấm tròn.","Thẻ phép tính và tranh tình huống thêm hoặc gộp."],
+   parts:{
+    lesson:{label:"Bài học",sections:[
+     {heading:"1. Gộp hai nhóm",body:["Có 2 quả táo, thêm 3 quả táo. Gộp hai nhóm lại, ta có tất cả 5 quả táo.","Ta viết 2 + 3 = 5 và đọc: hai cộng ba bằng năm.","Dấu + cho biết ta thực hiện phép cộng; dấu = cho biết hai bên có giá trị bằng nhau."]},
+     {heading:"2. Thực hiện phép cộng bằng đồ vật",body:["Lấy 4 que tính, lấy thêm 1 que tính. Đếm tất cả được 5 que tính.","Có thể dùng ngón tay, chấm tròn hoặc hình vẽ để biểu diễn hai số hạng.","Khi đã hiểu cách gộp, em tập đọc phép tính và nêu kết quả."]},
+     {heading:"3. Tìm kết quả",body:["Đặt hai nhóm chấm tròn cạnh nhau rồi đếm tất cả.","Có thể đếm tiếp từ số thứ nhất: 5 rồi đếm thêm 2 là 6, 7.","Kiểm tra lại bằng cách xếp đủ số đồ vật tương ứng với kết quả."]}
+    ],teacherNotes:["Cho học sinh thao tác gộp nhóm trước khi giới thiệu kí hiệu phép tính.","Linh hoạt chấp nhận nhiều chiến lược đếm; không yêu cầu học thuộc máy móc."]},
+    practice:{label:"Luyện tập",intro:"Dùng hình ảnh hoặc que tính để tìm kết quả.",exercises:[
+     {type:"choice",question:"Có 2 bông hoa, thêm 2 bông hoa. Có tất cả bao nhiêu bông hoa?",options:["3","4","5"],answer:1,explanation:"Gộp 2 bông hoa với 2 bông hoa được 4 bông hoa; 2 + 2 = 4."},
+     {type:"choice",question:"5 + 1 = ?",options:["5","6","7"],answer:1,explanation:"Thêm 1 vào 5 được 6."},
+     {type:"practice",question:"Dùng que tính thực hiện 3 + 4 rồi viết phép tính.",sample:"3 + 4 = 7",explanation:"Gộp 3 que tính và 4 que tính, sau đó đếm tất cả."}
+    ]},
+    review:{label:"Ôn tập",summary:["Phép cộng dùng khi gộp hai nhóm hoặc thêm vào một nhóm.","Dấu + là dấu cộng; dấu = là dấu bằng.","Có thể tìm tổng bằng đồ vật, hình vẽ, ngón tay hoặc đếm tiếp."],activities:[
+     {question:"Nêu một tình huống có thể dùng phép cộng.",expected:"Ví dụ: Có 3 chiếc kẹo, được cho thêm 2 chiếc kẹo."},
+     {question:"Tính 4 + 3.",expected:"7."}
+    ],memory:"Gộp lại hoặc thêm vào → phép cộng."},
+    assessment:{label:"Kiểm tra",intro:"Đánh giá khả năng mô hình hóa và thực hiện phép cộng trong phạm vi 10.",tasks:[
+     {name:"Nhận biết",prompt:"Chọn tình huống thể hiện phép cộng.",criteria:"Nhận ra tình huống gộp hoặc thêm.",points:1},
+     {name:"Tính toán",prompt:"Thực hiện 3 + 5.",criteria:"Tìm đúng kết quả 8.",points:1},
+     {name:"Diễn đạt",prompt:"Nói ý nghĩa của phép tính 2 + 4 = 6.",criteria:"Nêu được gộp 2 và 4 được 6.",points:1}
+    ],rubric:[{range:"3 điểm",level:"Thực hiện vững",description:"Mô hình hóa, tính và giải thích đúng."},{range:"2 điểm",level:"Đang hình thành",description:"Tính đúng khi dùng đồ vật hoặc có gợi ý."},{range:"0–1 điểm",level:"Cần luyện thêm",description:"Cần luyện thao tác gộp hai nhóm nhỏ."}],feedback:"Ưu tiên quan sát cách học sinh tìm kết quả, không chỉ chấm đáp số."}
+   }
+  },
+  {
+   id:"toan1-hk1-bai-09",title:"Bài 9. Bảng cộng trong phạm vi 10",subtitle:"Nhận biết các cách tạo thành một số và luyện tính",duration:"2–3 tiết gợi ý",
+   goals:["Nhận biết một số có thể được tạo thành từ nhiều cặp số hạng.","Ghi nhớ dần một số phép cộng cơ bản trong phạm vi 10 thông qua thao tác và trò chơi.","Vận dụng bảng cộng để tính nhẩm đơn giản."],
+   materials:["Khung 10 ô, thẻ số, chấm tròn hai màu.","Que tính hoặc vật đếm nhỏ, bảng cộng khuyết."],
+   parts:{
+    lesson:{label:"Bài học",sections:[
+     {heading:"1. Nhiều cách tạo thành một số",body:["Số 5 có thể được tạo thành từ 1 và 4, 2 và 3, 3 và 2 hoặc 4 và 1.","Dùng hai màu chấm tròn trong khung 10 để nhìn thấy hai phần và cả nhóm.","Mỗi cách gộp có thể viết thành một phép cộng, chẳng hạn 2 + 3 = 5."]},
+     {heading:"2. Khám phá các phép cộng",body:["Lần lượt lập các phép cộng có kết quả bằng 6, 7, 8, 9 và 10.","Đọc phép tính, dùng đồ vật kiểm tra rồi mới luyện tính nhẩm.","Đổi vị trí hai nhóm, em nhận thấy tổng không thay đổi: 2 + 3 và 3 + 2 đều bằng 5."]},
+     {heading:"3. Luyện tính nhẩm",body:["Nhìn khung 10 ô để nhận ra phần còn thiếu.","Có thể đếm tiếp từ số lớn hơn khi cộng thêm số nhỏ.","Luyện tập ngắn, thường xuyên và vui vẻ giúp em nhớ các phép tính."]}
+    ],teacherNotes:["Không biến nội dung thành học thuộc bảng cộng trước khi học sinh hiểu cấu tạo số.","Có thể sử dụng khung 10 ô và trò chơi ghép cặp số."]},
+    practice:{label:"Luyện tập",intro:"Tìm số còn thiếu và luyện các phép cộng quen thuộc.",exercises:[
+     {type:"choice",question:"2 + 3 = ?",options:["4","5","6"],answer:1,explanation:"Hai gộp với ba được năm."},
+     {type:"choice",question:"4 + 4 = ?",options:["7","8","9"],answer:1,explanation:"Bốn và bốn tạo thành tám."},
+     {type:"choice",question:"3 + ? = 5. Số cần điền là:",options:["1","2","3"],answer:1,explanation:"3 thêm 2 được 5."}
+    ]},
+    review:{label:"Ôn tập",summary:["Một số có thể được tạo thành từ nhiều cặp số.","Đổi vị trí hai số hạng thì tổng không thay đổi.","Dùng khung 10 ô và đồ vật giúp hiểu, nhớ phép cộng."],activities:[
+     {question:"Nêu hai cách tạo thành số 6.",expected:"Ví dụ: 1 + 5 = 6 và 2 + 4 = 6."},
+     {question:"Điền số: 5 + … = 7.",expected:"2."}
+    ],memory:"Tách – gộp – đọc phép tính – luyện tính nhẩm."},
+    assessment:{label:"Kiểm tra",intro:"Đánh giá khả năng nhận ra cấu tạo số và tính cộng.",tasks:[
+     {name:"Cấu tạo số",prompt:"Nêu một cặp số có tổng bằng 8.",criteria:"Nêu đúng một cặp phù hợp.",points:1},
+     {name:"Tính nhẩm",prompt:"Tính 6 + 2.",criteria:"Kết quả bằng 8.",points:1},
+     {name:"Tìm số còn thiếu",prompt:"Điền số vào 4 + … = 7.",criteria:"Điền đúng số 3.",points:1}
+    ],rubric:[{range:"3 điểm",level:"Thực hiện vững",description:"Tìm được cặp số và tính chính xác."},{range:"2 điểm",level:"Đang hình thành",description:"Làm đúng khi có khung 10 ô hoặc thẻ số."},{range:"0–1 điểm",level:"Cần luyện thêm",description:"Cần củng cố thao tác tách và gộp."}],feedback:"Khuyến khích học sinh giải thích cách nghĩ thay vì chỉ đọc đáp án."}
+   }
+  },
+  {
+   id:"toan1-hk1-bai-10",title:"Bài 10. Phép trừ trong phạm vi 10",subtitle:"Bớt đi, lấy ra và tìm phần còn lại",duration:"2–3 tiết gợi ý",
+   goals:["Hiểu phép trừ qua tình huống bớt đi hoặc lấy ra khỏi một nhóm.","Thực hiện được phép trừ đơn giản trong phạm vi 10 bằng đồ vật và hình vẽ.","Đọc, viết phép tính dạng a − b = c."],
+   materials:["Que tính, thẻ chấm tròn, khung 10 ô.","Tranh tình huống có đồ vật được lấy đi."],
+   parts:{
+    lesson:{label:"Bài học",sections:[
+     {heading:"1. Bớt đi một số đồ vật",body:["Có 5 quả bóng, lấy ra 2 quả. Đếm phần còn lại được 3 quả.","Ta viết 5 − 2 = 3 và đọc: năm trừ hai bằng ba.","Dấu − là dấu trừ. Phép trừ có thể diễn tả việc bớt đi hoặc lấy ra."]},
+     {heading:"2. Thực hiện phép trừ",body:["Xếp 6 que tính, cất đi 1 que. Đếm số que còn lại.","Có thể gạch bớt hình vẽ hoặc úp đi số chấm được lấy ra.","Khi đã hiểu tình huống, em đọc và viết phép tính tương ứng."]},
+     {heading:"3. Kiểm tra kết quả",body:["Đếm phần còn lại để tìm hiệu.","Có thể dùng phép cộng để kiểm tra: nếu 5 − 2 = 3 thì 3 + 2 = 5.","Luôn gắn phép tính với câu chuyện và đồ vật cụ thể."]}
+    ],teacherNotes:["Làm rõ số lượng ban đầu, số bị lấy đi và số còn lại bằng thao tác trực quan.","Phân biệt tình huống bớt đi với tình huống gộp thêm."]},
+    practice:{label:"Luyện tập",intro:"Quan sát, bớt đi rồi chọn kết quả.",exercises:[
+     {type:"choice",question:"Có 5 chiếc lá, 2 chiếc rơi xuống. Còn lại bao nhiêu chiếc?",options:["2","3","4"],answer:1,explanation:"5 bớt 2 còn 3; 5 − 2 = 3."},
+     {type:"choice",question:"7 − 1 = ?",options:["5","6","7"],answer:1,explanation:"Bảy bớt một còn sáu."},
+     {type:"practice",question:"Dùng 8 que tính, lấy đi 3 que và viết phép tính.",sample:"8 − 3 = 5",explanation:"Đếm số que còn lại sau khi lấy đi 3 que."}
+    ]},
+    review:{label:"Ôn tập",summary:["Phép trừ dùng khi bớt đi hoặc lấy ra khỏi một nhóm.","Số ban đầu trừ số lấy đi bằng số còn lại.","Có thể kiểm tra phép trừ bằng phép cộng."],activities:[
+     {question:"Có 9 quả cam, ăn 2 quả. Viết phép tính.",expected:"9 − 2 = 7."},
+     {question:"Tính 6 − 4.",expected:"2."}
+    ],memory:"Có tất cả – lấy đi – còn lại → phép trừ."},
+    assessment:{label:"Kiểm tra",intro:"Đánh giá khả năng hiểu tình huống và thực hiện phép trừ.",tasks:[
+     {name:"Nhận biết",prompt:"Chọn tình huống thể hiện phép trừ.",criteria:"Nhận ra tình huống bớt hoặc lấy đi.",points:1},
+     {name:"Tính toán",prompt:"Tính 8 − 3.",criteria:"Tìm đúng kết quả 5.",points:1},
+     {name:"Diễn đạt",prompt:"Giải thích phép tính 6 − 2 = 4.",criteria:"Nêu được 6 bớt 2 còn 4.",points:1}
+    ],rubric:[{range:"3 điểm",level:"Thực hiện vững",description:"Mô hình hóa, tính và giải thích đúng."},{range:"2 điểm",level:"Đang hình thành",description:"Tính đúng khi thao tác với đồ vật."},{range:"0–1 điểm",level:"Cần luyện thêm",description:"Cần thực hành bớt đi từng bước."}],feedback:"Cho học sinh dùng vật thật để kiểm chứng trước khi chuyển sang tính nhẩm."}
+   }
+  },
+  {
+   id:"toan1-hk1-bai-11",title:"Bài 11. Bảng trừ trong phạm vi 10",subtitle:"Tìm phần còn thiếu và luyện tính trừ",duration:"2–3 tiết gợi ý",
+   goals:["Nhận biết mối liên hệ giữa phép cộng và phép trừ trong các tình huống đơn giản.","Thực hiện được các phép trừ cơ bản trong phạm vi 10.","Tìm được số còn thiếu trong phép tính đơn giản."],
+   materials:["Khung 10 ô, thẻ số và thẻ phép tính.","Que tính, chấm tròn hai màu."],
+   parts:{
+    lesson:{label:"Bài học",sections:[
+     {heading:"1. Từ phép cộng nghĩ đến phép trừ",body:["Có 3 chấm đỏ và 2 chấm xanh, tất cả là 5 chấm.","Từ 3 + 2 = 5, ta có thể nghĩ: 5 − 2 = 3 và 5 − 3 = 2.","Phép cộng và phép trừ có mối liên hệ: cộng để gộp, trừ để tìm phần còn lại hoặc phần đã biết."]},
+     {heading:"2. Luyện các phép trừ",body:["Dùng khung 10 ô, che một phần chấm để tìm số còn lại.","Đếm lùi hoặc bớt từng đồ vật để tìm hiệu.","Luyện các phép trừ có kết quả từ 0 đến 10 bằng nhiều cách biểu diễn."]},
+     {heading:"3. Tìm số chưa biết",body:["Nếu 4 + 2 = 6 thì 6 − 4 = 2.","Với phép tính 7 − … = 5, em nghĩ 5 thêm mấy thì được 7.","Dùng đồ vật và phép cộng để kiểm tra số vừa tìm."]}
+    ],teacherNotes:["Giới thiệu mối liên hệ cộng – trừ qua cùng một bộ đồ vật, tránh dạy quy tắc trừu tượng.","Cho phép học sinh đếm lùi hoặc thao tác lấy bớt tùy mức độ thành thạo."]},
+    practice:{label:"Luyện tập",intro:"Luyện tính và tìm số còn thiếu.",exercises:[
+     {type:"choice",question:"9 − 4 = ?",options:["4","5","6"],answer:1,explanation:"Chín bớt bốn còn năm."},
+     {type:"choice",question:"6 − ? = 2. Số cần điền là:",options:["3","4","5"],answer:1,explanation:"6 bớt 4 còn 2."},
+     {type:"choice",question:"Biết 3 + 4 = 7. Phép trừ nào đúng?",options:["7 − 4 = 3","7 − 4 = 4","7 − 3 = 3"],answer:0,explanation:"Từ 3 + 4 = 7 suy ra 7 − 4 = 3."}
+    ]},
+    review:{label:"Ôn tập",summary:["Phép cộng và phép trừ có mối liên hệ.","Có thể dùng phép cộng để kiểm tra phép trừ.","Khung 10 ô, đồ vật và đếm lùi hỗ trợ tính toán."],activities:[
+     {question:"Từ 2 + 5 = 7, viết một phép trừ đúng.",expected:"7 − 5 = 2 hoặc 7 − 2 = 5."},
+     {question:"Điền số: 8 − … = 6.",expected:"2."}
+    ],memory:"Biết tổng và một phần → dùng phép trừ để tìm phần còn lại."},
+    assessment:{label:"Kiểm tra",intro:"Đánh giá tính trừ và khả năng sử dụng quan hệ cộng – trừ.",tasks:[
+     {name:"Tính trừ",prompt:"Tính 10 − 3.",criteria:"Kết quả bằng 7.",points:1},
+     {name:"Tìm số",prompt:"Điền số vào 9 − … = 6.",criteria:"Điền đúng số 3.",points:1},
+     {name:"Liên hệ",prompt:"Từ 4 + 3 = 7, viết một phép trừ.",criteria:"Viết đúng 7 − 4 = 3 hoặc 7 − 3 = 4.",points:1}
+    ],rubric:[{range:"3 điểm",level:"Thực hiện vững",description:"Tính đúng và vận dụng được quan hệ cộng – trừ."},{range:"2 điểm",level:"Đang hình thành",description:"Làm đúng khi có khung hình hoặc gợi ý."},{range:"0–1 điểm",level:"Cần luyện thêm",description:"Cần củng cố ý nghĩa phần còn lại."}],feedback:"Đánh giá bằng cả thao tác, lời nói và kí hiệu toán học."}
+   }
+  },
+  {
+   id:"toan1-hk1-bai-12",title:"Bài 12. Ôn tập phép cộng và phép trừ trong phạm vi 10",subtitle:"Lựa chọn phép tính và giải quyết tình huống gần gũi",duration:"2 tiết gợi ý",
+   goals:["Củng cố ý nghĩa và cách thực hiện phép cộng, phép trừ trong phạm vi 10.","Lựa chọn phép tính phù hợp với tình huống thực tế đơn giản.","Trình bày được cách làm bằng lời nói, đồ vật, hình vẽ hoặc phép tính."],
+   materials:["Thẻ tranh tình huống, que tính, khung 10 ô.","Phiếu bài tập tổng hợp và thẻ phép tính."],
+   parts:{
+    lesson:{label:"Bài học",sections:[
+     {heading:"1. Nhận biết nên cộng hay trừ",body:["Nếu câu chuyện nói thêm vào hoặc gộp hai nhóm, em nghĩ đến phép cộng.","Nếu câu chuyện nói bớt đi, lấy ra hoặc tìm phần còn lại, em nghĩ đến phép trừ.","Hãy quan sát điều đã xảy ra, không chỉ dựa vào một từ riêng lẻ trong câu chuyện."]},
+     {heading:"2. Giải quyết tình huống",body:["Có 4 bạn đang chơi, thêm 3 bạn đến. Hỏi có tất cả bao nhiêu bạn? Ta dùng 4 + 3 = 7.","Có 8 chiếc bánh, cả nhà ăn 2 chiếc. Hỏi còn lại bao nhiêu chiếc? Ta dùng 8 − 2 = 6.","Em có thể vẽ hình, dùng que tính hoặc kể lại câu chuyện để giải thích."]},
+     {heading:"3. Tự kiểm tra",body:["Đọc lại câu hỏi để xem kết quả có trả lời đúng điều cần tìm không.","Dùng đồ vật hoặc phép tính ngược để kiểm tra.","Viết câu trả lời ngắn gọn, rõ ý."]}
+    ],teacherNotes:["Không ép học sinh trình bày theo một khuôn mẫu duy nhất ở giai đoạn đầu.","Chú ý khả năng hiểu tình huống và lựa chọn phép tính hơn tốc độ tính."]},
+    practice:{label:"Luyện tập",intro:"Đọc tình huống, chọn phép tính rồi tìm kết quả.",exercises:[
+     {type:"choice",question:"Có 3 con chim, 2 con bay đến. Phép tính phù hợp là:",options:["3 + 2","3 − 2","2 − 3"],answer:0,explanation:"Có thêm chim bay đến nên ta dùng phép cộng."},
+     {type:"choice",question:"Có 7 quả bóng, cho bạn 3 quả. Phép tính phù hợp là:",options:["7 + 3","7 − 3","3 − 7"],answer:1,explanation:"Cho đi 3 quả nghĩa là bớt đi, dùng phép trừ."},
+     {type:"choice",question:"Trong rổ có 4 quả đỏ và 5 quả xanh. Có tất cả bao nhiêu quả?",options:["8","9","10"],answer:1,explanation:"Gộp hai nhóm: 4 + 5 = 9."}
+    ]},
+    review:{label:"Ôn tập",summary:["Thêm vào hoặc gộp nhóm thường dùng phép cộng.","Bớt đi hoặc tìm phần còn lại thường dùng phép trừ.","Đọc kĩ câu hỏi và kiểm tra kết quả có hợp lí không."],activities:[
+     {question:"Tạo một câu chuyện dùng phép tính 5 − 2 = 3.",expected:"Ví dụ: Có 5 quả lê, ăn 2 quả, còn 3 quả."},
+     {question:"Tạo một câu chuyện dùng phép tính 3 + 4 = 7.",expected:"Ví dụ: Có 3 bạn, thêm 4 bạn đến, có 7 bạn."}
+    ],memory:"Đọc tình huống – chọn phép tính – tính – kiểm tra."},
+    assessment:{label:"Kiểm tra",intro:"Bài đánh giá tổng hợp qua tình huống và phép tính.",tasks:[
+     {name:"Chọn phép tính",prompt:"Có 6 quyển vở, mua thêm 2 quyển. Chọn phép tính.",criteria:"Chọn phép cộng 6 + 2.",points:1},
+     {name:"Tính toán",prompt:"Tính 9 − 5.",criteria:"Kết quả bằng 4.",points:1},
+     {name:"Vận dụng",prompt:"Có 2 quả bóng đỏ và 6 quả bóng xanh. Viết phép tính tìm tất cả.",criteria:"Viết 2 + 6 = 8.",points:1}
+    ],rubric:[{range:"3 điểm",level:"Thực hiện vững",description:"Chọn phép tính, tính và giải thích hợp lí."},{range:"2 điểm",level:"Đang hình thành",description:"Làm đúng phần lớn nhiệm vụ khi có hỗ trợ."},{range:"0–1 điểm",level:"Cần luyện thêm",description:"Cần luyện phân tích tình huống bằng tranh và vật thật."}],feedback:"Tạo cơ hội cho học sinh tự kể tình huống toán học từ đời sống."}
+   }
+  }
  ];
  const groups=[
-  {title:"Làm quen với Toán học và các số",subtitle:"Quan sát, đếm và biểu diễn số lượng",ids:["toan1-hk1-bai-01","toan1-hk1-bai-02","toan1-hk1-bai-03","toan1-hk1-bai-04"]},
+  {title:"Làm quen với Toán học và các số",subtitle:"Quan sát, đếm và biểu diễn số lượng",ids:["toan1-hk1-bai-01","toan1-hk1-bai-02","toan1-hk1-bai-03","toan1-hk1-bai-04","toan1-hk1-bai-08","toan1-hk1-bai-09","toan1-hk1-bai-10","toan1-hk1-bai-11","toan1-hk1-bai-12"]},
   {title:"So sánh và sắp xếp số",subtitle:"So sánh số lượng và nhận biết thứ tự",ids:["toan1-hk1-bai-05","toan1-hk1-bai-06"]},
   {title:"Hình học trực quan",subtitle:"Nhận biết và vận dụng các hình phẳng",ids:["toan1-hk1-bai-07"]}
  ];
