@@ -326,6 +326,25 @@
      {name:"Vận dụng",prompt:"Có 2 quả bóng đỏ và 6 quả bóng xanh. Viết phép tính tìm tất cả.",criteria:"Viết 2 + 6 = 8.",points:1}
     ],rubric:[{range:"3 điểm",level:"Thực hiện vững",description:"Chọn phép tính, tính và giải thích hợp lí."},{range:"2 điểm",level:"Đang hình thành",description:"Làm đúng phần lớn nhiệm vụ khi có hỗ trợ."},{range:"0–1 điểm",level:"Cần luyện thêm",description:"Cần luyện phân tích tình huống bằng tranh và vật thật."}],feedback:"Tạo cơ hội cho học sinh tự kể tình huống toán học từ đời sống."}
    }
+  }  ,
+  {
+   id:"toan1-hk1-bai-13",title:"Bài 13. So sánh độ dài và chiều cao",subtitle:"Dài hơn, ngắn hơn, cao hơn và thấp hơn",duration:"2 tiết gợi ý",
+   goals:["So sánh trực tiếp độ dài và chiều cao của hai đối tượng.","Dùng đúng các từ dài hơn, ngắn hơn, cao hơn, thấp hơn và bằng nhau.","Biết đặt hai vật cùng điểm đầu để so sánh."],
+   materials:["Dải giấy, bút chì, que tính và các vật có độ dài khác nhau."],
+   parts:{
+    lesson:{label:"Bài học",sections:[
+     {heading:"1. So sánh độ dài",body:["Đặt hai chiếc bút cạnh nhau sao cho hai đầu bút cùng nằm trên một đường thẳng.","Vật vươn xa hơn là dài hơn; vật còn lại ngắn hơn. Nếu hai đầu trùng nhau, hai vật dài bằng nhau.","Khi so sánh, cần đặt hai vật cùng điểm đầu."]},
+     {heading:"2. So sánh chiều cao",body:["Đặt hai khối hộp trên cùng một mặt phẳng rồi quan sát độ cao.","Vật vươn cao hơn là cao hơn; vật còn lại thấp hơn.","Có thể so sánh chiều cao của hai cây, hai hộp hoặc hai tháp khối."]},
+     {heading:"3. Em vận dụng",body:["Tìm hai đồ vật an toàn và nói vật nào dài hơn hoặc ngắn hơn.","Xếp ba dải giấy từ ngắn đến dài bằng cách đặt chúng cùng điểm đầu.","Giải thích cách em so sánh bằng lời nói hoặc thao tác."]}
+    ],teacherNotes:["Ưu tiên so sánh trực tiếp; chưa yêu cầu dùng đơn vị đo chuẩn nếu chưa học.","Nhắc học sinh đặt cùng điểm đầu và cùng mặt phẳng."]},
+    practice:{label:"Luyện tập",intro:"Quan sát và so sánh bằng thao tác trực tiếp.",exercises:[
+     {type:"choice",question:"Muốn so sánh độ dài hai chiếc bút, em nên làm gì?",options:["Đặt hai đầu bút cùng điểm đầu","Đặt hai bút cách xa nhau","Chỉ nhìn màu sắc"],answer:0,explanation:"Đặt cùng điểm đầu giúp so sánh chính xác."},
+     {type:"choice",question:"Một dải giấy dài hơn dải giấy khác. Dải còn lại là gì?",options:["Dài hơn","Ngắn hơn","Cao hơn"],answer:1,explanation:"Nếu một dải dài hơn thì dải kia ngắn hơn."},
+     {type:"practice",question:"Chọn hai đồ vật, đặt cùng điểm đầu và nói vật nào dài hơn.",sample:"Nêu đúng kết quả sau khi đặt hai vật cùng điểm đầu.",explanation:"Có thể đổi vị trí hai vật để tự kiểm tra."}
+    ]},
+    review:{label:"Ôn tập",summary:["Đặt hai vật cùng điểm đầu để so sánh độ dài.","Dùng các từ dài hơn, ngắn hơn hoặc dài bằng nhau.","So sánh chiều cao khi các vật cùng đứng trên một mặt phẳng."],activities:[{question:"Vì sao cần đặt hai vật cùng điểm đầu?",expected:"Để nhìn rõ phần chênh lệch và so sánh chính xác."},{question:"Xếp ba dải giấy từ ngắn đến dài.",expected:"Xếp đúng thứ tự dựa trên việc đặt cùng điểm đầu."}],memory:"Cùng điểm đầu – Quan sát – Nói kết quả."},
+    assessment:{label:"Kiểm tra",intro:"Đánh giá qua thao tác và diễn đạt.",tasks:[{name:"So sánh độ dài",prompt:"So sánh hai dải giấy.",criteria:"Đặt cùng điểm đầu và nói đúng dải dài hơn.",points:1},{name:"So sánh chiều cao",prompt:"Chọn vật cao hơn trong hai khối hộp.",criteria:"Quan sát trên cùng mặt phẳng và chọn đúng.",points:1},{name:"Diễn đạt",prompt:"Dùng đúng cặp từ dài hơn – ngắn hơn hoặc cao hơn – thấp hơn.",criteria:"Nói đúng quan hệ giữa hai vật.",points:1}],rubric:[{range:"3 điểm",level:"Thực hiện vững",description:"So sánh chính xác và giải thích được."},{range:"2 điểm",level:"Đang hình thành",description:"Làm đúng khi được nhắc cách đặt vật."},{range:"0–1 điểm",level:"Cần luyện thêm",description:"Cần thực hành với hai vật khác biệt rõ."}],feedback:"Ưu tiên thao tác đúng và cách diễn đạt; không đánh giá tốc độ."}
+   }
   }
  ];
  const groups=[
