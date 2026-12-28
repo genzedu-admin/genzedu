@@ -313,7 +313,42 @@
     {name:"Viết",prompt:"Viết g, gh và một tiếng mẫu.",criteria:"Viết đúng hình dạng và cách kết hợp chữ.",points:1}
    ],rubric:[{range:"4 điểm",level:"Hoàn thành tốt",description:"Nhận diện và vận dụng cách viết g/gh khá độc lập."},{range:"2–3 điểm",level:"Hoàn thành",description:"Thực hiện phần lớn nhiệm vụ với gợi ý."},{range:"0–1 điểm",level:"Cần luyện thêm",description:"Cần ôn lại nguyên âm đứng sau và luyện chọn g/gh."}],feedback:"Nếu học sinh chọn nhầm, hướng dẫn nhìn nguyên âm đứng sau trước, sau đó mới chọn g hoặc gh. Không sửa phát âm như thể g và gh là hai âm khác nhau."}}
  };
- const lessons=[intro,lesson1,lesson2,lesson3,lesson4,lesson5,lesson7,lesson8,lesson9,lesson10,lesson11,lesson6];
+
+ const lesson12={
+  id:"tv1-hk1-bai-11",title:"Bài 11. L l – H h",subtitle:"Nhận biết âm l, h; đọc và viết chữ l, h trong tiếng quen thuộc",duration:"2–3 tiết gợi ý · Điều chỉnh theo kế hoạch giáo dục",
+  goals:["Nhận biết chữ l, h in thường và L, H in hoa.","Nghe và phát âm đúng âm đầu l, h theo mẫu tiếng Việt.","Đọc được các tiếng mẫu la, lá, lo, ha, hồ theo tiến trình âm và dấu thanh đã học.","Phân biệt chữ l và h qua hình dạng, âm đọc và tiếng mẫu.","Tô, viết chữ l, h và một số tiếng mẫu theo hướng dẫn."],
+  materials:["Thẻ chữ l, h và L, H.","Thẻ tiếng la, lá, lo, ha, hồ; tranh lá, hồ hoặc hình minh họa phù hợp.","Bảng con, vở tập viết và âm mẫu tiếng Việt rõ ràng."],
+  audioRequired:true,audioItems:[{label:"Âm l",text:"l"},{label:"Âm h",text:"h"},{label:"Tiếng la",text:"la"},{label:"Tiếng lá",text:"lá"},{label:"Tiếng lo",text:"lo"},{label:"Tiếng ha",text:"ha"},{label:"Tiếng hồ",text:"hồ"}],
+  parts:{
+   lesson:{label:"Bài học",sections:[
+    {heading:"1. Làm quen âm l và chữ l",body:["Quan sát chữ l in thường và L in hoa. Nghe âm đầu l trong tiếng la theo mẫu.","Đọc tiếng la, lá. Nhận biết chữ l đứng đầu tiếng; chú ý dấu sắc trong tiếng lá.","Quan sát tranh chiếc lá, nói từ lá và tìm chữ l trong tiếng lá."]},
+    {heading:"2. Làm quen âm h và chữ h",body:["Quan sát chữ h in thường và H in hoa. Nghe âm đầu h trong tiếng ha theo mẫu.","Đọc tiếng ha và hồ. Nhận biết chữ h đứng đầu tiếng; chú ý dấu huyền trong tiếng hồ.","Quan sát hình hồ nước hoặc tranh phù hợp, nói từ hồ và tìm chữ h trong tiếng hồ."]},
+    {heading:"3. Phân biệt l và h",body:["Đặt hai thẻ l, h cạnh nhau. Quan sát hình dạng: chữ l có nét thẳng cao; chữ h có nét thẳng và nét móc tạo phần vai.","Nghe âm l và h theo thứ tự thay đổi. Chọn thẻ chữ tương ứng rồi đọc lại.","Đọc các tiếng la – ha, lá – hồ theo mẫu. Chú ý âm đầu khác nhau; không đọc tên chữ cái thay cho âm.","Giáo viên hướng dẫn khẩu hình và vị trí cấu âm bằng cách làm mẫu tự nhiên, tránh yêu cầu trẻ mô tả thuật ngữ khó."]},
+    {heading:"4. Đọc và viết tiếng mẫu",body:["Đọc la, lá, lo; chỉ chữ l đứng đầu mỗi tiếng.","Đọc ha, hồ; chỉ chữ h đứng đầu mỗi tiếng.","Tập viết l và h theo mẫu chữ của nhà trường. Chú ý độ cao và điểm đặt bút.","Viết một hoặc hai tiếng mẫu: la, lá, ha hoặc hồ. Đọc lại tiếng sau khi viết."]},
+    {heading:"5. Vận dụng",body:["Nghe âm đầu l hoặc h rồi chọn đúng thẻ chữ.","Quan sát tranh lá và hồ, gọi tên tranh, tìm chữ đầu tiếng tương ứng.","Tìm một tiếng quen thuộc có l hoặc h nếu em biết; giáo viên hỗ trợ giải nghĩa từ mới.","Tự chọn chữ mình viết tốt và chữ cần luyện thêm."]}
+   ],teacherNotes:["Dạy âm l và h bằng âm mẫu tiếng Việt rõ ràng, tự nhiên; tránh thêm nguyên âm sau âm đầu khi luyện đọc.","Tiếng mẫu dùng các nguyên âm a, o, ô và dấu sắc, huyền đã xuất hiện trong tiến trình trước đó.","Từ hồ dùng chữ ô và dấu huyền; không đưa vào bài một nguyên âm mới ngoài mục tiêu.","Không đánh giá sự khác biệt giọng vùng miền như lỗi nếu cách phát âm vẫn phù hợp tiếng Việt địa phương; ưu tiên nhận diện và phân biệt âm đầu trong mẫu học.","AudioItems chỉ là nhãn và nội dung âm cần đọc; chưa khẳng định có tệp âm thanh thực tế."]},
+   practice:{label:"Luyện tập",intro:"Em nghe âm mẫu, nhìn chữ và đọc tiếng. Người lớn có thể đọc mẫu nếu thiết bị chưa có âm thanh tiếng Việt.",exercises:[
+    {type:"choice",question:"Chữ nào ghi âm đầu trong tiếng lá?",options:["h","l","b"],answer:1,explanation:"Tiếng lá bắt đầu bằng âm l, viết bằng chữ l."},
+    {type:"choice",question:"Tiếng nào bắt đầu bằng âm h?",options:["la","ha","lo"],answer:1,explanation:"Tiếng ha bắt đầu bằng âm h."},
+    {type:"choice",question:"Trong tiếng hồ, chữ nào đứng đầu?",options:["h","l","ô"],answer:0,explanation:"Chữ h đứng đầu tiếng hồ."},
+    {type:"choice",question:"Chữ nào có nét thẳng cao và không có nét móc tạo vai?",options:["h","l","b"],answer:1,explanation:"Chữ l có nét thẳng cao; chữ h có thêm nét móc tạo vai."},
+    {type:"speak",question:"Nghe và đọc lại l – h; sau đó đọc la – lá – ha – hồ.",sample:"l · h / la · lá · ha · hồ",explanation:"Đọc trọn tiếng và nhận biết đúng âm đầu."},
+    {type:"practice",question:"Viết chữ l, h và hai tiếng mẫu có chứa các chữ đó.",sample:"l: lá · h: hồ",explanation:"Chú ý độ cao, nét chữ và vị trí chữ đầu tiếng."}
+   ]},
+   review:{label:"Ôn tập",summary:["Chữ l ghi âm đầu l; chữ h ghi âm đầu h.","Hai chữ có hình dạng và âm đầu khác nhau.","Các tiếng mẫu: la, lá, lo, ha, hồ.","Em đọc tiếng trọn vẹn và viết l, h theo mẫu."],activities:[
+    {question:"Phân loại tiếng la, lá, lo và ha, hồ theo chữ đầu.",expected:"Nhóm l: la, lá, lo; nhóm h: ha, hồ."},
+    {question:"Nghe âm l hoặc h rồi chọn thẻ chữ.",expected:"Chọn đúng chữ tương ứng."},
+    {question:"Tìm chữ l trong lá và chữ h trong hồ.",expected:"Chỉ đúng chữ đầu tiếng."},
+    {question:"Viết l và h cạnh nhau, chỉ ra điểm khác biệt.",expected:"Nhận ra nét móc tạo vai ở chữ h."}
+   ],memory:"l trong lá – h trong hồ; nghe âm, nhìn chữ, đọc trọn tiếng."},
+   assessment:{label:"Kiểm tra",intro:"Đánh giá ngắn qua nhận diện, nghe, đọc và viết; cho học sinh thực hiện theo nhịp độ phù hợp.",tasks:[
+    {name:"Nhận diện chữ",prompt:"Chọn đúng l và h trong nhóm thẻ chữ.",criteria:"Nhận diện được cả hai chữ.",points:1},
+    {name:"Phân biệt âm",prompt:"Nghe âm l hoặc h và chọn chữ tương ứng.",criteria:"Phân biệt được hai âm theo mẫu.",points:1},
+    {name:"Đọc tiếng",prompt:"Đọc một tiếng bắt đầu bằng l và một tiếng bắt đầu bằng h.",criteria:"Đọc được tiếng rõ ràng theo mẫu.",points:1},
+    {name:"Viết chữ",prompt:"Viết l, h và một tiếng mẫu.",criteria:"Viết được hình dạng chữ cơ bản, đúng độ cao tương đối.",points:1}
+   ],rubric:[{range:"4 điểm",level:"Hoàn thành tốt",description:"Nhận diện, phân biệt, đọc và viết khá độc lập."},{range:"2–3 điểm",level:"Hoàn thành",description:"Thực hiện phần lớn nhiệm vụ với gợi ý."},{range:"0–1 điểm",level:"Cần luyện thêm",description:"Cần nghe lại âm mẫu, so sánh chữ và luyện viết từng bước."}],feedback:"Nếu học sinh nhầm l và h, cho quan sát nét chữ, nghe hai âm trong các lượt đổi thứ tự và luyện tiếng mẫu ngắn. Đánh giá theo từng kỹ năng, không gây áp lực tốc độ."}}
+ };
+ const lessons=[intro,lesson1,lesson2,lesson3,lesson4,lesson5,lesson7,lesson8,lesson9,lesson10,lesson11,lesson12,lesson6];
  const topics=lessons.map((item,i)=>({title:item.title,desc:item.subtitle,children:[makeNode(item,"lesson")]}));
  window.GENZEDU_TV1_HK1={
   subject:"Tiếng Việt",grade:1,semester:"Học kì I",curriculum:"Chương trình GDPT 2018",
