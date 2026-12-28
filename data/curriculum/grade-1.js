@@ -24,6 +24,7 @@
  ];
  const semesters=["Học kì I","Học kì II"];
  const tvhk1=window.GENZEDU_TV1_HK1||null;
+ const mathhk1=window.GENZEDU_TOAN1_HK1||null;
  const nodes=subjects.map(([name,description,icon,optional])=>({
   title:name,
   desc:(optional?"Môn học tự chọn · ":"Môn học / hoạt động giáo dục · ")+description,
@@ -33,7 +34,9 @@
   nextDescription:"Chọn học kì muốn học môn "+name+".",
   children:semesters.map((semester,index)=>{
    const isTv=name==="Tiếng Việt"&&index===0&&tvhk1;
-   const data=isTv?[tvhk1.learningTopics,tvhk1.practice,tvhk1.review,tvhk1.assessment]:null;
+   const isMath=name==="Toán"&&index===0&&mathhk1;
+   const activeData=isTv?tvhk1:(isMath?mathhk1:null);
+   const data=activeData?[activeData.learningTopics,activeData.practice,activeData.review,activeData.assessment]:null;
    return {
     title:semester,
     desc:"Nội dung "+name+" · "+(index===0?"Giai đoạn đầu năm học":"Giai đoạn cuối năm học"),
