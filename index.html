@@ -8,6 +8,7 @@
 <title>GenZ Edu – Thành phố tri thức</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/teacher-toolkit.css">
 <style>
 :root{--navy:#174477;--blue:#347fc8;--ink:#30445d;--muted:#8496aa;--line:#e4edf6;--paper:#f4f8fc;--blue-soft:#eaf3fb;--blue-pale:#f0f6fc}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:18px "Mali",system-ui,sans-serif}
@@ -480,7 +481,7 @@ footer{margin-top:auto;padding:17px 0 7px;border-top:1px solid var(--line);displ
 <div class="nav-group"><div class="label">KHÔNG GIAN HỌC TẬP</div><nav class="nav" aria-label="Không gian học tập">
 <a href="#learning"><span class="nav-icon">▣</span>Không gian học tập</a><a href="#library"><span class="nav-icon">▤</span>Thư viện học liệu</a><a href="#classes"><span class="nav-icon">▣</span>Lớp học của tôi</a>
 </nav></div>
-<div class="nav-group"><div class="label">KHU VỰC GIÁO VIÊN</div><nav class="nav" aria-label="Khu vực giáo viên"><a href="#teacher"><span class="nav-icon">▧</span>Teacher Studio</a></nav></div>
+<div class="nav-group" id="teacherNav" hidden><div class="label">KHU VỰC GIÁO VIÊN</div><nav class="nav" aria-label="Khu vực giáo viên"><a href="#teacher"><span class="nav-icon">▧</span>Teacher Toolkit</a></nav></div>
 <div class="nav-group" id="adminNav" hidden><div class="label">KHU VỰC QUẢN TRỊ VIÊN</div><nav class="nav" aria-label="Khu vực quản trị viên"><a href="#admin"><span class="nav-icon">▦</span><span class="nav-link-text">Trung tâm quản trị</span><span class="nav-count" id="pendingCountBadge" hidden>0</span></a></nav></div>
 <div class="nav-group owner-space" id="ownerSpace" hidden><div class="label">KHÔNG GIAN RIÊNG</div><nav class="nav" aria-label="Không gian riêng của chủ sở hữu"><a href="#owner-settings"><span class="nav-icon">✦</span>Thầy Hiếu GenZ</a></nav></div>
 <div class="nav-group"><div class="label">CÁ NHÂN</div><nav class="nav" aria-label="Cài đặt cá nhân"><a href="#settings"><span class="nav-icon">⚙</span>Cài đặt</a></nav></div>
@@ -506,6 +507,23 @@ footer{margin-top:auto;padding:17px 0 7px;border-top:1px solid var(--line);displ
 <a href="#literature">▤<b>Thư viện học liệu</b></a><a href="#teacher">▣<b>Teacher Studio</b></a><a href="#technology">✧<b>AI & sáng tạo</b></a>
 </div></section></div>
 </div>
+<section class="app-page teacher-toolkit-page" id="teacherToolkitPage" hidden>
+ <div class="teacher-toolkit">
+  <section class="teacher-toolkit-hero"><span class="teacher-toolkit-kicker">GENZ EDU · TEACHER TOOLKIT</span><h1>Bộ công cụ giáo viên</h1><p>Một không gian làm việc tập trung dành cho giáo viên: chuẩn bị bài dạy, tổ chức lớp học, kiểm tra đánh giá, phát triển học liệu và theo dõi hoạt động chuyên môn.</p><div class="teacher-toolkit-meta"><span>Không gian dành cho giáo viên</span><span>Tích hợp trong GenZ Edu</span><span>Phát triển theo từng phân hệ</span></div></section>
+  <section class="teacher-toolkit-section"><div class="teacher-toolkit-section-head"><div><h2>Không gian làm việc</h2><p>Các nhóm chức năng chính của Teacher Toolkit.</p></div></div><div class="teacher-toolkit-grid">
+   <article class="teacher-toolkit-card"><span class="teacher-toolkit-card-icon">▦</span><div><h3>Trung tâm điều hành</h3><p>Tổng hợp lối tắt, thông tin lớp học và hoạt động giảng dạy.</p><span class="teacher-toolkit-status ready">Không gian khởi tạo</span></div></article>
+   <article class="teacher-toolkit-card"><span class="teacher-toolkit-card-icon">✎</span><div><h3>Soạn giảng</h3><p>Xây dựng kế hoạch bài dạy, mục tiêu, hoạt động và học liệu.</p><span class="teacher-toolkit-status">Sẽ phát triển</span></div></article>
+   <article class="teacher-toolkit-card"><span class="teacher-toolkit-card-icon">✓</span><div><h3>Kiểm tra và đánh giá</h3><p>Thiết kế đề, ngân hàng câu hỏi, bài kiểm tra và công cụ đánh giá.</p><span class="teacher-toolkit-status">Sẽ phát triển</span></div></article>
+   <article class="teacher-toolkit-card"><span class="teacher-toolkit-card-icon">♙</span><div><h3>Quản lý lớp học</h3><p>Hỗ trợ tổ chức lớp, theo dõi hoạt động và quản lý học sinh.</p><span class="teacher-toolkit-status">Sẽ tích hợp</span></div></article>
+   <article class="teacher-toolkit-card"><span class="teacher-toolkit-card-icon">▤</span><div><h3>Hồ sơ chuyên môn</h3><p>Lưu trữ kế hoạch, minh chứng, hồ sơ và sản phẩm chuyên môn.</p><span class="teacher-toolkit-status">Sẽ phát triển</span></div></article>
+   <article class="teacher-toolkit-card"><span class="teacher-toolkit-card-icon">◇</span><div><h3>Game Center</h3><p>Tập hợp trò chơi học tập và hoạt động tương tác trong lớp.</p><span class="teacher-toolkit-status">Sẽ tích hợp</span></div></article>
+   <article class="teacher-toolkit-card"><span class="teacher-toolkit-card-icon">✧</span><div><h3>Trợ lý AI giáo viên</h3><p>Hỗ trợ lên ý tưởng, biên soạn nội dung và xử lý công việc dạy học.</p><span class="teacher-toolkit-status">Sẽ phát triển</span></div></article>
+   <article class="teacher-toolkit-card"><span class="teacher-toolkit-card-icon">▧</span><div><h3>Thư viện học liệu</h3><p>Truy cập và chia sẻ tài liệu, giáo án, đề kiểm tra và học liệu.</p><span class="teacher-toolkit-status">Đã có thư viện GenZ Edu</span></div></article>
+   <article class="teacher-toolkit-card"><span class="teacher-toolkit-card-icon">⚙</span><div><h3>Tiện ích giáo viên</h3><p>Các tiện ích hỗ trợ công việc thường ngày và hoạt động trên lớp.</p><span class="teacher-toolkit-status">Sẽ tích hợp</span></div></article>
+  </div></section>
+  <div class="teacher-toolkit-notice">Đây là cấu trúc nền tảng của Teacher Toolkit. Các phân hệ sẽ được kết nối lần lượt với công cụ và dữ liệu hiện có; những mục chưa hoàn thiện chưa được trình bày như tính năng đã hoạt động.</div>
+ </div>
+</section>
 <section class="app-page learning-world-page" id="learningWorldPage" hidden>
  <div class="learning-intro"><span class="eyebrow">GENZ EDU · DISCOVER & LEARN</span><h1>Mở cánh cửa đến mọi thế giới tri thức</h1><p>Từ chương trình giáo dục phổ thông, những ngôn ngữ trên thế giới đến các lĩnh vực năng khiếu và sáng tạo. Hãy chọn hành trình mà bạn muốn khám phá.</p></div>
  <div class="learning-pathbar" id="learningPathbar" aria-label="Đường dẫn khám phá"></div>
@@ -785,6 +803,8 @@ function closeMenu(){side.classList.remove('open');overlay.classList.remove('sho
 function updateSidebarForUser(user){
  const ownerSpace=document.getElementById('ownerSpace');
  if(ownerSpace) ownerSpace.hidden=!(user && user.isOwner===true);
+ const teacherNav=document.getElementById("teacherNav");
+ if(teacherNav) teacherNav.hidden=!(user && (user.isTeacher===true||user.isAdmin===true||user.isOwner===true));
  const ownerPage=document.getElementById("ownerPage");
  if(ownerPage && !(user && user.isOwner===true)) ownerPage.hidden=true;
  const adminNav=document.getElementById("adminNav");
@@ -901,6 +921,7 @@ function showAppPage(page){
  const isAdmin=window.genzeduCurrentIsAdmin===true;
  const isOwner=window.genzeduCurrentIsOwner===true;
  if(page==="admin"&&!isAdmin){page="overview";notify("Khu vực này chỉ dành cho quản trị viên.");}
+ if(page==="teacher"&&!(window.genzeduCurrentIsTeacher===true||isAdmin||isOwner)){page="overview";notify("Teacher Toolkit chỉ dành cho tài khoản giáo viên và quản trị viên.");}
  if(page==="owner"&&!isOwner){page="overview";notify("Khu vực này chỉ dành cho Thầy Hiếu GenZ.");}
  if(page==="tools"&&!isOwner){page="overview";notify("Công cụ dạy học trong khu vực này chỉ dành cho Thầy Hiếu GenZ.");}
  if(page==="results"&&!isOwner){page="overview";notify("Sổ kết quả học tập chỉ dành cho Thầy Hiếu GenZ.");}
@@ -929,23 +950,24 @@ function showAppPage(page){
  }else if(communityPage){
   ["display","width","max-width","margin","padding"].forEach(k=>communityPage.style.removeProperty(k));
  }
- const pages={overview:"overviewPage",learning:"learningWorldPage",admin:"adminCenter",owner:"ownerPage",tools:"teachingToolsPage",results:"learningResultsPage",students:"studentManagementPage",kingdom:"literatureKingdomPage",library:"personalLibraryPage",classes:"myClassroomPage",community:"communityPage",blog:"blogPage"};
+ const pages={overview:"overviewPage",learning:"learningWorldPage",teacher:"teacherToolkitPage",admin:"adminCenter",owner:"ownerPage",tools:"teachingToolsPage",results:"learningResultsPage",students:"studentManagementPage",kingdom:"literatureKingdomPage",library:"personalLibraryPage",classes:"myClassroomPage",community:"communityPage",blog:"blogPage"};
  Object.entries(pages).forEach(([key,id])=>{
   const el=document.getElementById(id);
   if(el){el.hidden=key!==page;el.classList.toggle("active",key===page);}
  });
- const labels={overview:"Tổng quan",learning:"Không gian học tập",admin:"Trung tâm quản trị",owner:"Thầy Hiếu GenZ",tools:"Công cụ dạy học",results:"Kết quả học tập",students:"Quản lý học sinh",kingdom:"Vương quốc văn học",library:"Thư viện học liệu",classes:"Lớp học của tôi",community:"Cộng đồng",blog:"Blog GenZ"};
+ const labels={overview:"Tổng quan",learning:"Không gian học tập",teacher:"Teacher Toolkit",admin:"Trung tâm quản trị",owner:"Thầy Hiếu GenZ",tools:"Công cụ dạy học",results:"Kết quả học tập",students:"Quản lý học sinh",kingdom:"Vương quốc văn học",library:"Thư viện học liệu",classes:"Lớp học của tôi",community:"Cộng đồng",blog:"Blog GenZ"};
  const crumb=document.querySelector(".crumb b");if(crumb)crumb.textContent=labels[page];
  document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("active",
   (page==="admin"&&a.getAttribute("href")==="#admin")||
   (page==="owner"&&a.getAttribute("href")==="#owner-settings")||
-  (page==="overview"&&a.getAttribute("href")==="#home")||(page==="learning"&&a.getAttribute("href")==="#learning")||
+  (page==="overview"&&a.getAttribute("href")==="#home")||(page==="learning"&&a.getAttribute("href")==="#learning")||(page==="teacher"&&a.getAttribute("href")==="#teacher")||
   (page==="classes"&&a.getAttribute("href")==="#classes")||(page==="library"&&a.getAttribute("href")==="#library")||(page==="community"&&a.getAttribute("href")==="#community")||(page==="blog"&&a.getAttribute("href")==="#blog")));
  if(page==="admin")document.getElementById("adminCenter").classList.add("show");
 }
 document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{
  const href=a.getAttribute('href')||"";
  if(href==="#learning"){e.preventDefault();showAppPage("learning");history.replaceState(null,"","#learning");learningRender();}
+ else if(href==="#teacher"){e.preventDefault();showAppPage("teacher");history.replaceState(null,"","#teacher");}
   else if(href==="#admin"){e.preventDefault();showAppPage("admin");history.replaceState(null,"","#admin");}
  else if(href==="#owner-settings"){e.preventDefault();showAppPage("owner");history.replaceState(null,"","#owner-settings");}
  else if(href==="#home"){e.preventDefault();showAppPage("overview");history.replaceState(null,"","#home");}
@@ -1155,7 +1177,7 @@ function setSignedOut(){
  document.getElementById('loginUser').hidden=true;
  document.getElementById('adminCenter').classList.remove('show');
  document.getElementById('accountStatus').classList.remove('show');
- window.genzeduCurrentIsOwner=false;window.genzeduCurrentIsAdmin=false;window.genzeduCurrentUserId=null;window.genzeduCurrentDisplayName='';unwatchCommunity();notificationUserId=null;notificationCache=[];stopNotificationWatch();noticeCompose.hidden=true;renderNotifications([]);updateSidebarForUser(null);showAppPage('overview');
+ window.genzeduCurrentIsOwner=false;window.genzeduCurrentIsAdmin=false;window.genzeduCurrentIsTeacher=false;window.genzeduCurrentUserId=null;window.genzeduCurrentDisplayName='';unwatchCommunity();notificationUserId=null;notificationCache=[];stopNotificationWatch();noticeCompose.hidden=true;renderNotifications([]);updateSidebarForUser(null);showAppPage('overview');
  const g=document.getElementById('userGreetingName');if(g)g.textContent='bạn';
  try{localStorage.removeItem('genzedu-user-profile');}catch(e){}
 }
@@ -1454,7 +1476,7 @@ async function applySession(session){
  document.getElementById('loginOpen').hidden=true;document.getElementById('registerOpen').hidden=true;
  document.getElementById('loginUser').hidden=false;document.getElementById('loginUserName').textContent=name;
  document.getElementById('userGreetingName').textContent=name;
- window.genzeduCurrentIsOwner=isOwner;window.genzeduCurrentIsAdmin=isAdmin;window.genzeduCurrentUserId=user.id;window.genzeduCurrentDisplayName=name;notificationUserId=user.id;noticeCompose.hidden=!isAdmin;window.updateSidebarForUser({isOwner,isAdmin});if(isAdmin)watchPendingAccounts();else stopWatchingPendingAccounts();loadNotifications().catch(err=>console.warn('Không tải được thông báo:',err));startNotificationWatch();
+ window.genzeduCurrentIsOwner=isOwner;window.genzeduCurrentIsAdmin=isAdmin;window.genzeduCurrentIsTeacher=roles.includes("teacher");window.genzeduCurrentUserId=user.id;window.genzeduCurrentDisplayName=name;notificationUserId=user.id;noticeCompose.hidden=!isAdmin;window.updateSidebarForUser({isOwner,isAdmin});if(isAdmin)watchPendingAccounts();else stopWatchingPendingAccounts();loadNotifications().catch(err=>console.warn('Không tải được thông báo:',err));startNotificationWatch();
  showAccountStatus(profile);
  try{localStorage.setItem('genzedu-user-profile',JSON.stringify({displayName:name,genzId:profile.genz_id}));}catch(e){}
  if(isAdmin){await loadPendingAccounts();await loadGenZEduClasses();}else document.getElementById('adminCenter').classList.remove('show');
