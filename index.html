@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./assets/teacher-toolkit.css">
+<link rel="stylesheet" href="./assets/teacher-planner.css">
 <style>
 :root{--navy:#174477;--blue:#347fc8;--ink:#30445d;--muted:#8496aa;--line:#e4edf6;--paper:#f4f8fc;--blue-soft:#eaf3fb;--blue-pale:#f0f6fc}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:18px "Mali",system-ui,sans-serif}
@@ -512,7 +513,7 @@ footer{margin-top:auto;padding:17px 0 7px;border-top:1px solid var(--line);displ
   <section class="teacher-toolkit-hero"><span class="teacher-toolkit-kicker">GENZ EDU · TEACHER TOOLKIT</span><h1>Bộ công cụ giáo viên</h1><p>Một không gian làm việc tập trung dành cho giáo viên: chuẩn bị bài dạy, tổ chức lớp học, kiểm tra đánh giá, phát triển học liệu và theo dõi hoạt động chuyên môn.</p><div class="teacher-toolkit-meta"><span>Không gian dành cho giáo viên</span><span>Tích hợp trong GenZ Edu</span><span>Phát triển theo từng phân hệ</span></div></section>
   <section class="teacher-toolkit-section"><div class="teacher-toolkit-section-head"><div><h2>Không gian làm việc</h2><p>Các nhóm chức năng chính của Teacher Toolkit.</p></div></div><div class="teacher-toolkit-grid">
    <article class="teacher-toolkit-card"><span class="teacher-toolkit-card-icon">▦</span><div><h3>Trung tâm điều hành</h3><p>Tổng hợp lối tắt, thông tin lớp học và hoạt động giảng dạy.</p><span class="teacher-toolkit-status ready">Không gian khởi tạo</span></div></article>
-   <article class="teacher-toolkit-card"><span class="teacher-toolkit-card-icon">✎</span><div><h3>Soạn giảng</h3><p>Xây dựng kế hoạch bài dạy, mục tiêu, hoạt động và học liệu.</p><span class="teacher-toolkit-status">Sẽ phát triển</span></div></article>
+   <article class="teacher-toolkit-card"><span class="teacher-toolkit-card-icon">✎</span><div><h3>Soạn giảng</h3><p>Xây dựng kế hoạch bài dạy, mục tiêu, hoạt động và học liệu.</p><span class="teacher-toolkit-status ready">Đã mở phân hệ</span><div style="margin-top:10px"><button type="button" class="tp-btn" id="openLessonPlanner">Mở Soạn giảng</button></div></div></article>
    <article class="teacher-toolkit-card"><span class="teacher-toolkit-card-icon">✓</span><div><h3>Kiểm tra và đánh giá</h3><p>Thiết kế đề, ngân hàng câu hỏi, bài kiểm tra và công cụ đánh giá.</p><span class="teacher-toolkit-status">Sẽ phát triển</span></div></article>
    <article class="teacher-toolkit-card"><span class="teacher-toolkit-card-icon">♙</span><div><h3>Quản lý lớp học</h3><p>Hỗ trợ tổ chức lớp, theo dõi hoạt động và quản lý học sinh.</p><span class="teacher-toolkit-status">Sẽ tích hợp</span></div></article>
    <article class="teacher-toolkit-card"><span class="teacher-toolkit-card-icon">▤</span><div><h3>Hồ sơ chuyên môn</h3><p>Lưu trữ kế hoạch, minh chứng, hồ sơ và sản phẩm chuyên môn.</p><span class="teacher-toolkit-status">Sẽ phát triển</span></div></article>
@@ -522,6 +523,37 @@ footer{margin-top:auto;padding:17px 0 7px;border-top:1px solid var(--line);displ
    <article class="teacher-toolkit-card"><span class="teacher-toolkit-card-icon">⚙</span><div><h3>Tiện ích giáo viên</h3><p>Các tiện ích hỗ trợ công việc thường ngày và hoạt động trên lớp.</p><span class="teacher-toolkit-status">Sẽ tích hợp</span></div></article>
   </div></section>
   <div class="teacher-toolkit-notice">Đây là cấu trúc nền tảng của Teacher Toolkit. Các phân hệ sẽ được kết nối lần lượt với công cụ và dữ liệu hiện có; những mục chưa hoàn thiện chưa được trình bày như tính năng đã hoạt động.</div>
+ </div>
+</section>
+<section class="app-page teacher-planner-page" id="teacherPlannerPage" hidden>
+ <div class="teacher-planner">
+  <div class="tp-top"><button type="button" class="tp-back" id="tpBack">← Teacher Toolkit</button><div class="tp-heading"><h1>Soạn giảng</h1><p>Thiết kế kế hoạch bài dạy và lưu các bản nháp chuyên môn.</p></div></div>
+  <div class="tp-layout">
+   <section class="tp-panel">
+    <h2 id="tpFormHeading">Tạo kế hoạch bài dạy</h2>
+    <form id="tpForm" onsubmit="return false">
+     <div class="tp-grid">
+      <div class="tp-field full"><label for="tpTitle">Tên kế hoạch *</label><input id="tpTitle" maxlength="180" placeholder="Ví dụ: Kế hoạch bài dạy – Bài 1"></div>
+      <div class="tp-field"><label for="tpSubject">Môn học</label><select id="tpSubject"><option>Ngữ văn</option><option>Toán</option><option>Tiếng Việt</option><option>Tiếng Anh</option><option>Khoa học tự nhiên</option><option>Lịch sử và Địa lí</option><option>Giáo dục công dân</option><option>Tin học</option><option>Công nghệ</option><option>Khác</option></select></div>
+      <div class="tp-field"><label for="tpGrade">Khối lớp</label><select id="tpGrade"><option>Lớp 1</option><option>Lớp 2</option><option>Lớp 3</option><option>Lớp 4</option><option>Lớp 5</option><option>Lớp 6</option><option>Lớp 7</option><option>Lớp 8</option><option>Lớp 9</option><option>Lớp 10</option><option>Lớp 11</option><option>Lớp 12</option></select></div>
+      <div class="tp-field"><label for="tpSemester">Học kì</label><select id="tpSemester"><option>Học kì 1</option><option>Học kì 2</option><option>Cả năm</option></select></div>
+      <div class="tp-field"><label for="tpDuration">Thời lượng (phút)</label><input id="tpDuration" type="number" min="1" max="500" value="45"></div>
+      <div class="tp-field full"><label for="tpLesson">Tên bài học *</label><input id="tpLesson" maxlength="180" placeholder="Nhập tên bài học / chủ đề"></div>
+      <div class="tp-field"><label for="tpDate">Ngày thực hiện dự kiến</label><input id="tpDate" type="date"></div>
+      <div class="tp-field full"><label for="tpObjectives">Mục tiêu / yêu cầu cần đạt</label><textarea id="tpObjectives" placeholder="Kiến thức, năng lực, phẩm chất..."></textarea></div>
+      <div class="tp-field full"><label for="tpMaterials">Thiết bị dạy học và học liệu</label><textarea id="tpMaterials" placeholder="Sách giáo khoa, phiếu học tập, thiết bị, học liệu số..."></textarea></div>
+     </div>
+     <div class="tp-section-label">Tiến trình tổ chức hoạt động dạy học</div>
+     <div id="tpActivities"></div>
+     <div class="tp-actions"><button type="button" class="tp-btn secondary" id="tpAddActivity">+ Thêm hoạt động</button></div>
+     <div class="tp-actions"><button type="button" class="tp-btn" id="tpSave">Lưu bản nháp</button><button type="button" class="tp-btn ghost" id="tpNew">Tạo mới</button><button type="button" class="tp-btn ghost" id="tpPrint">In / Lưu PDF</button></div>
+     <div class="tp-feedback" id="tpFeedback" aria-live="polite"></div>
+    </form>
+    <p class="tp-note">Bản nháp hiện được lưu trong bộ nhớ trình duyệt trên thiết bị này. Chưa đồng bộ giữa các thiết bị hoặc tài khoản khác.</p>
+   </section>
+   <aside class="tp-panel"><h2>Bản nháp đã lưu <span id="tpDraftCount" style="float:right;font:700 10px Nunito,sans-serif;color:#8a9bad"></span></h2><div id="tpDrafts"></div></aside>
+  </div>
+  <div id="teacherPlannerPrint"></div>
  </div>
 </section>
 <section class="app-page learning-world-page" id="learningWorldPage" hidden>
@@ -950,20 +982,22 @@ function showAppPage(page){
  }else if(communityPage){
   ["display","width","max-width","margin","padding"].forEach(k=>communityPage.style.removeProperty(k));
  }
- const pages={overview:"overviewPage",learning:"learningWorldPage",teacher:"teacherToolkitPage",admin:"adminCenter",owner:"ownerPage",tools:"teachingToolsPage",results:"learningResultsPage",students:"studentManagementPage",kingdom:"literatureKingdomPage",library:"personalLibraryPage",classes:"myClassroomPage",community:"communityPage",blog:"blogPage"};
+ const pages={overview:"overviewPage",learning:"learningWorldPage",teacher:"teacherToolkitPage","lesson-planner":"teacherPlannerPage",admin:"adminCenter",owner:"ownerPage",tools:"teachingToolsPage",results:"learningResultsPage",students:"studentManagementPage",kingdom:"literatureKingdomPage",library:"personalLibraryPage",classes:"myClassroomPage",community:"communityPage",blog:"blogPage"};
  Object.entries(pages).forEach(([key,id])=>{
   const el=document.getElementById(id);
   if(el){el.hidden=key!==page;el.classList.toggle("active",key===page);}
  });
- const labels={overview:"Tổng quan",learning:"Không gian học tập",teacher:"Teacher Toolkit",admin:"Trung tâm quản trị",owner:"Thầy Hiếu GenZ",tools:"Công cụ dạy học",results:"Kết quả học tập",students:"Quản lý học sinh",kingdom:"Vương quốc văn học",library:"Thư viện học liệu",classes:"Lớp học của tôi",community:"Cộng đồng",blog:"Blog GenZ"};
+ const labels={overview:"Tổng quan",learning:"Không gian học tập",teacher:"Teacher Toolkit","lesson-planner":"Soạn giảng",admin:"Trung tâm quản trị",owner:"Thầy Hiếu GenZ",tools:"Công cụ dạy học",results:"Kết quả học tập",students:"Quản lý học sinh",kingdom:"Vương quốc văn học",library:"Thư viện học liệu",classes:"Lớp học của tôi",community:"Cộng đồng",blog:"Blog GenZ"};
  const crumb=document.querySelector(".crumb b");if(crumb)crumb.textContent=labels[page];
  document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("active",
   (page==="admin"&&a.getAttribute("href")==="#admin")||
   (page==="owner"&&a.getAttribute("href")==="#owner-settings")||
-  (page==="overview"&&a.getAttribute("href")==="#home")||(page==="learning"&&a.getAttribute("href")==="#learning")||(page==="teacher"&&a.getAttribute("href")==="#teacher")||
+  (page==="overview"&&a.getAttribute("href")==="#home")||(page==="learning"&&a.getAttribute("href")==="#learning")||((page==="teacher"||page==="lesson-planner")&&a.getAttribute("href")==="#teacher")||
   (page==="classes"&&a.getAttribute("href")==="#classes")||(page==="library"&&a.getAttribute("href")==="#library")||(page==="community"&&a.getAttribute("href")==="#community")||(page==="blog"&&a.getAttribute("href")==="#blog")));
  if(page==="admin")document.getElementById("adminCenter").classList.add("show");
 }
+document.getElementById('openLessonPlanner')?.addEventListener('click',()=>{showAppPage('lesson-planner');history.replaceState(null,'','#lesson-planner');});
+document.getElementById('tpBack')?.addEventListener('click',()=>{showAppPage('teacher');history.replaceState(null,'','#teacher');});
 document.getElementById('overviewTeacherShortcut')?.addEventListener('click',e=>{e.preventDefault();showAppPage('teacher');history.replaceState(null,'','#teacher');});
 document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{
  const href=a.getAttribute('href')||"";
@@ -1178,7 +1212,7 @@ function setSignedOut(){
  document.getElementById('loginUser').hidden=true;
  document.getElementById('adminCenter').classList.remove('show');
  document.getElementById('accountStatus').classList.remove('show');
- window.genzeduCurrentIsOwner=false;window.genzeduCurrentIsAdmin=false;window.genzeduCurrentIsTeacher=false;window.genzeduCurrentUserId=null;window.genzeduCurrentDisplayName='';unwatchCommunity();notificationUserId=null;notificationCache=[];stopNotificationWatch();noticeCompose.hidden=true;renderNotifications([]);updateSidebarForUser(null);showAppPage('overview');
+ window.genzeduCurrentIsOwner=false;window.genzeduCurrentIsAdmin=false;window.genzeduCurrentIsTeacher=false;window.genzeduCurrentUserId=null;window.dispatchEvent(new Event('genzedu-user-changed'));window.genzeduCurrentDisplayName='';unwatchCommunity();notificationUserId=null;notificationCache=[];stopNotificationWatch();noticeCompose.hidden=true;renderNotifications([]);updateSidebarForUser(null);showAppPage('overview');
  const g=document.getElementById('userGreetingName');if(g)g.textContent='bạn';
  try{localStorage.removeItem('genzedu-user-profile');}catch(e){}
 }
@@ -1477,7 +1511,7 @@ async function applySession(session){
  document.getElementById('loginOpen').hidden=true;document.getElementById('registerOpen').hidden=true;
  document.getElementById('loginUser').hidden=false;document.getElementById('loginUserName').textContent=name;
  document.getElementById('userGreetingName').textContent=name;
- window.genzeduCurrentIsOwner=isOwner;window.genzeduCurrentIsAdmin=isAdmin;window.genzeduCurrentIsTeacher=roles.includes("teacher");window.genzeduCurrentUserId=user.id;window.genzeduCurrentDisplayName=name;notificationUserId=user.id;noticeCompose.hidden=!isAdmin;window.updateSidebarForUser({isOwner,isAdmin,isTeacher:roles.includes('teacher')});if(isAdmin)watchPendingAccounts();else stopWatchingPendingAccounts();loadNotifications().catch(err=>console.warn('Không tải được thông báo:',err));startNotificationWatch();
+ window.genzeduCurrentIsOwner=isOwner;window.genzeduCurrentIsAdmin=isAdmin;window.genzeduCurrentIsTeacher=roles.includes("teacher")&&profile.approval_status==='approved';window.genzeduCurrentUserId=user.id;window.dispatchEvent(new Event('genzedu-user-changed'));window.genzeduCurrentDisplayName=name;notificationUserId=user.id;noticeCompose.hidden=!isAdmin;window.updateSidebarForUser({isOwner,isAdmin,isTeacher:roles.includes('teacher')});if(isAdmin)watchPendingAccounts();else stopWatchingPendingAccounts();loadNotifications().catch(err=>console.warn('Không tải được thông báo:',err));startNotificationWatch();
  showAccountStatus(profile);
  try{localStorage.setItem('genzedu-user-profile',JSON.stringify({displayName:name,genzId:profile.genz_id}));}catch(e){}
  if(isAdmin){await loadPendingAccounts();await loadGenZEduClasses();}else document.getElementById('adminCenter').classList.remove('show');
