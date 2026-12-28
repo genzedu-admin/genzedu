@@ -345,12 +345,35 @@
     review:{label:"Ôn tập",summary:["Đặt hai vật cùng điểm đầu để so sánh độ dài.","Dùng các từ dài hơn, ngắn hơn hoặc dài bằng nhau.","So sánh chiều cao khi các vật cùng đứng trên một mặt phẳng."],activities:[{question:"Vì sao cần đặt hai vật cùng điểm đầu?",expected:"Để nhìn rõ phần chênh lệch và so sánh chính xác."},{question:"Xếp ba dải giấy từ ngắn đến dài.",expected:"Xếp đúng thứ tự dựa trên việc đặt cùng điểm đầu."}],memory:"Cùng điểm đầu – Quan sát – Nói kết quả."},
     assessment:{label:"Kiểm tra",intro:"Đánh giá qua thao tác và diễn đạt.",tasks:[{name:"So sánh độ dài",prompt:"So sánh hai dải giấy.",criteria:"Đặt cùng điểm đầu và nói đúng dải dài hơn.",points:1},{name:"So sánh chiều cao",prompt:"Chọn vật cao hơn trong hai khối hộp.",criteria:"Quan sát trên cùng mặt phẳng và chọn đúng.",points:1},{name:"Diễn đạt",prompt:"Dùng đúng cặp từ dài hơn – ngắn hơn hoặc cao hơn – thấp hơn.",criteria:"Nói đúng quan hệ giữa hai vật.",points:1}],rubric:[{range:"3 điểm",level:"Thực hiện vững",description:"So sánh chính xác và giải thích được."},{range:"2 điểm",level:"Đang hình thành",description:"Làm đúng khi được nhắc cách đặt vật."},{range:"0–1 điểm",level:"Cần luyện thêm",description:"Cần thực hành với hai vật khác biệt rõ."}],feedback:"Ưu tiên thao tác đúng và cách diễn đạt; không đánh giá tốc độ."}
    }
+  }  ,
+  {
+   id:"toan1-hk1-bai-14",title:"Bài 14. Vị trí và định hướng trong không gian",subtitle:"Nhận biết trên – dưới, trước – sau, trái – phải",duration:"2 tiết gợi ý",
+   goals:["Nhận biết và mô tả vị trí bằng các từ trên, dưới, trước, sau.","Bước đầu xác định trái và phải theo cơ thể của bản thân.","Sử dụng từ chỉ vị trí để làm theo và hướng dẫn yêu cầu đơn giản."],
+   materials:["Đồ chơi, hộp, bàn, ghế và các thẻ hình.","Sơ đồ đơn giản hoặc tranh minh họa vị trí đồ vật."],
+   parts:{
+    lesson:{label:"Bài học",sections:[
+     {heading:"1. Ở trên và ở dưới",body:["Đặt quyển sách trên mặt bàn: quyển sách ở trên bàn.","Đặt quả bóng dưới gầm bàn: quả bóng ở dưới bàn.","Nói rõ vật nào ở trên hoặc ở dưới vật nào."]},
+     {heading:"2. Ở trước và ở sau",body:["Đặt hộp phía trước quyển sách. Hộp ở trước sách; sách ở phía sau hộp.","Thay đổi vị trí hai đồ vật và nói lại quan hệ mới.","Có thể mô tả bạn đứng trước hoặc đứng sau em."]},
+     {heading:"3. Bên trái và bên phải",body:["Làm quen với bên trái và bên phải của chính mình bằng hoạt động giơ tay.","Khi nói vị trí, cần xác định rõ đang xét theo hướng nhìn của ai.","Thực hành đặt bút bên phải quyển vở, đặt tẩy bên trái quyển vở."]},
+     {heading:"4. Em vận dụng",body:["Nghe hướng dẫn và đặt đồ vật đúng vị trí.","Tự nói một câu chỉ vị trí của đồ vật trong lớp.","Chơi trò tìm đồ vật theo lời mô tả; di chuyển nhẹ nhàng, không chen lấn."]}
+    ],teacherNotes:["Dạy trái – phải trước hết theo cơ thể học sinh; khi chuyển sang góc nhìn người đối diện cần làm mẫu rõ.","Dùng đồ vật thật, thao tác và ngôn ngữ ngắn gọn."]},
+    practice:{label:"Luyện tập",intro:"Nghe hoặc đọc yêu cầu rồi xác định vị trí đồ vật.",exercises:[
+     {type:"choice",question:"Quyển vở nằm trên mặt bàn. Quyển vở ở đâu so với mặt bàn?",options:["Ở trên","Ở dưới","Ở phía sau"],answer:0,explanation:"Quyển vở được đặt trên mặt bàn."},
+     {type:"choice",question:"Hộp ở phía trước quyển sách. Quyển sách ở phía nào so với hộp?",options:["Phía trước","Phía sau","Ở trên"],answer:1,explanation:"Nếu hộp ở trước sách thì sách ở phía sau hộp."},
+     {type:"practice",question:"Đặt bút bên phải và cục tẩy bên trái quyển vở của em.",sample:"Bút và tẩy được đặt đúng hai phía theo cơ thể học sinh.",explanation:"Xác định tay trái, tay phải của mình trước khi đặt."},
+     {type:"speak",question:"Nói một câu mô tả vị trí của đồ vật trong lớp.",sample:"Ví dụ: Cặp sách ở dưới bàn.",explanation:"Câu nói cần nêu rõ đồ vật và vị trí."}
+    ]},
+    review:{label:"Ôn tập",summary:["Trên và dưới mô tả vị trí theo chiều cao.","Trước và sau mô tả vị trí theo hướng quan sát đã xác định.","Trái và phải cần xác định theo cơ thể hoặc góc nhìn được nói rõ."],activities:[{question:"Đặt một đồ vật ở dưới ghế rồi nói vị trí của nó.",expected:"Nêu được đồ vật ở dưới ghế."},{question:"Đặt bút bên trái quyển vở theo phía của em.",expected:"Xác định đúng bên trái của bản thân."}],memory:"Xác định người quan sát – Quan sát vị trí – Nói đúng từ chỉ hướng."},
+    assessment:{label:"Kiểm tra",intro:"Đánh giá khả năng nhận biết và diễn đạt vị trí trong không gian.",tasks:[{name:"Trên – dưới",prompt:"Đặt một đồ vật lên trên chiếc hộp.",criteria:"Đặt đúng vị trí trên hộp.",points:1},{name:"Trước – sau",prompt:"Đặt đồ vật phía sau quyển sách.",criteria:"Thực hiện đúng theo hướng quan sát đã thống nhất.",points:1},{name:"Trái – phải",prompt:"Đặt bút bên phải quyển vở theo phía của em.",criteria:"Xác định đúng bên phải của bản thân.",points:1},{name:"Diễn đạt",prompt:"Nói một câu mô tả vị trí vừa tạo.",criteria:"Dùng đúng từ chỉ vị trí và nêu rõ vật được so sánh.",points:1}],rubric:[{range:"4 điểm",level:"Thực hiện vững",description:"Xác định và diễn đạt đúng các vị trí."},{range:"2–3 điểm",level:"Đang hình thành",description:"Thực hiện phần lớn yêu cầu khi có nhắc hướng nhìn."},{range:"0–1 điểm",level:"Cần luyện thêm",description:"Cần luyện bằng hoạt động và đồ vật thật."}],feedback:"Khi học sinh nhầm trái – phải, hãy quay lại xác định theo cơ thể của chính em rồi thực hành lại."}
+   }
   }
  ];
  const groups=[
-  {title:"Làm quen với Toán học và các số",subtitle:"Quan sát, đếm và biểu diễn số lượng",ids:["toan1-hk1-bai-01","toan1-hk1-bai-02","toan1-hk1-bai-03","toan1-hk1-bai-04","toan1-hk1-bai-08","toan1-hk1-bai-09","toan1-hk1-bai-10","toan1-hk1-bai-11","toan1-hk1-bai-12"]},
+  {title:"Làm quen với số và đếm",subtitle:"Nhận biết, đọc, viết và biểu diễn các số",ids:["toan1-hk1-bai-01","toan1-hk1-bai-02","toan1-hk1-bai-03","toan1-hk1-bai-04"]},
   {title:"So sánh và sắp xếp số",subtitle:"So sánh số lượng và nhận biết thứ tự",ids:["toan1-hk1-bai-05","toan1-hk1-bai-06"]},
-  {title:"Hình học trực quan",subtitle:"Nhận biết và vận dụng các hình phẳng",ids:["toan1-hk1-bai-07"]}
+  {title:"Hình học và định hướng không gian",subtitle:"Nhận biết hình phẳng và vị trí trong không gian",ids:["toan1-hk1-bai-07","toan1-hk1-bai-14"]},
+  {title:"Phép cộng và phép trừ",subtitle:"Hiểu ý nghĩa, thực hiện và vận dụng phép tính trong phạm vi 10",ids:["toan1-hk1-bai-08","toan1-hk1-bai-09","toan1-hk1-bai-10","toan1-hk1-bai-11","toan1-hk1-bai-12"]},
+  {title:"Đo lường trực quan",subtitle:"So sánh độ dài và chiều cao bằng thao tác trực tiếp",ids:["toan1-hk1-bai-13"]}
  ];
  const find=id=>lessons.find(x=>x.id===id);
  window.GENZEDU_TOAN1_HK1={
