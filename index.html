@@ -555,7 +555,7 @@ footer{margin-top:auto;padding:17px 0 7px;border-top:1px solid var(--line);displ
 <div class="item"><div class="emoji" style="background:#f1edff">◉</div><div><b>Không gian học tập cá nhân</b><small>Lộ trình theo mục tiêu và sở thích · Sắp ra mắt</small></div></div>
 
 </section><section class="panel" id="library"><h3>Lối tắt khám phá</h3><div class="quick">
-<a href="#literature">▤<b>Thư viện học liệu</b></a><a href="#teacher" id="overviewTeacherShortcut">▣<b>Teacher Toolkit</b></a><a href="#technology">✧<b>AI & sáng tạo</b></a>
+<a href="#literature">▤<b>Thư viện học liệu</b></a><a href="#test" id="overviewGenZTestShortcut">✓<b>GenZ Test</b></a><a href="#teacher" id="overviewTeacherShortcut">▣<b>Teacher Toolkit</b></a><a href="#technology">✧<b>AI & sáng tạo</b></a>
 </div></section></div>
 </div>
 <section class="app-page teacher-toolkit-page" id="teacherToolkitPage" hidden>
@@ -1064,6 +1064,7 @@ function showAppPage(page){
 }
 window.showAppPage=showAppPage;
 if(new URLSearchParams(location.search).has("exam")){showAppPage("test");}
+document.getElementById('overviewGenZTestShortcut')?.addEventListener('click',e=>{e.preventDefault();showAppPage('test');history.replaceState(null,'','#test');window.showGenZTestTab?.('student');});
 document.getElementById('openLessonPlanner')?.addEventListener('click',()=>{showAppPage('lesson-planner');history.replaceState(null,'','#lesson-planner');});
 document.getElementById('tpBack')?.addEventListener('click',()=>{showAppPage('teacher');history.replaceState(null,'','#teacher');});
 document.getElementById('overviewTeacherShortcut')?.addEventListener('click',e=>{e.preventDefault();showAppPage('teacher');history.replaceState(null,'','#teacher');});
