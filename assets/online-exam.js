@@ -87,7 +87,7 @@
       await loadResults();openAttempt(id);
     });
   }
-  $("#oeRows").addEventListener("click",e=>{const b=e.target.closest("[data-oe-open]");if(b)openAttempt(b.dataset.oeOpen);});
+  document.addEventListener("click",e=>{const b=e.target.closest("#oeRows [data-oe-open]");if(b)openAttempt(b.dataset.oeOpen);});
   document.addEventListener("genzedu-user-changed",()=>{if(!initialized)init();});
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
