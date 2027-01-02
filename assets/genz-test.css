@@ -42,3 +42,11 @@
 .genztest-page .online-card button.danger{background:#fff5f4!important;color:#b42318!important;border:1px solid #f1c5c1!important}
 .genztest-page .online-card button:disabled,.genztest-page .oe-assign-panel button:disabled{opacity:.48;cursor:not-allowed;transform:none;box-shadow:none}
 @media(max-width:650px){.genztest-page .oe-assigned-item{align-items:flex-start;flex-direction:column}.genztest-page .oe-section-head{align-items:flex-start}.genztest-page .oe-actions button{flex:1 1 auto}}
+
+/* Assigned GenZ Test items inside My Classroom */
+#myClassGenZAssigned .oe-assigned-item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid #e7eef6}
+#myClassGenZAssigned .oe-assigned-item:last-child{border-bottom:0}
+#myClassGenZAssigned .oe-assigned-item p{margin:4px 0;color:#71869d;font-size:12px}
+#myClassGenZAssigned .oe-assigned-item small{color:#8799ad;font-size:11px}
+#myClassGenZAssigned .oe-assigned-item button{padding:9px 13px;border-radius:10px}
+@media(max-width:650px){#myClassGenZAssigned .oe-assigned-item{align-items:flex-start;flex-direction:column}}
