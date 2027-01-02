@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./assets/teacher-toolkit.css">
 <link rel="stylesheet" href="./assets/teacher-planner.css">
+<link rel="stylesheet" href="./assets/genz-test.css">
 <style>
 :root{--navy:#174477;--blue:#347fc8;--ink:#30445d;--muted:#8496aa;--line:#e4edf6;--paper:#f4f8fc;--blue-soft:#eaf3fb;--blue-pale:#f0f6fc}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:18px "Mali",system-ui,sans-serif}
@@ -529,7 +530,7 @@ footer{margin-top:auto;padding:17px 0 7px;border-top:1px solid var(--line);displ
 <a class="active" href="#home"><span class="nav-icon">▦</span>Tổng quan</a><a href="#welcome"><span class="nav-icon">▤</span>Thành phố tri thức</a><a href="#blog"><span class="nav-icon">✎</span>Blog GenZ</a>
 </nav></div>
 <div class="nav-group"><div class="label">KHÔNG GIAN HỌC TẬP</div><nav class="nav" aria-label="Không gian học tập">
-<a href="#learning"><span class="nav-icon">▣</span>Không gian học tập</a><a href="#library"><span class="nav-icon">▤</span>Thư viện học liệu</a><a href="#classes"><span class="nav-icon">▣</span>Lớp học của tôi</a>
+<a href="#learning"><span class="nav-icon">▣</span>Không gian học tập</a><a href="#test"><span class="nav-icon">✓</span>GenZ Test</a><a href="#library"><span class="nav-icon">▤</span>Thư viện học liệu</a><a href="#classes"><span class="nav-icon">▣</span>Lớp học của tôi</a>
 </nav></div>
 <div class="nav-group" id="teacherNav" hidden><div class="label">KHU VỰC GIÁO VIÊN</div><nav class="nav" aria-label="Khu vực giáo viên"><a href="#teacher"><span class="nav-icon">▧</span>Teacher Toolkit</a></nav></div>
 <div class="nav-group" id="adminNav" hidden><div class="label">KHU VỰC QUẢN TRỊ VIÊN</div><nav class="nav" aria-label="Khu vực quản trị viên"><a href="#admin"><span class="nav-icon">▦</span><span class="nav-link-text">Trung tâm quản trị</span><span class="nav-count" id="pendingCountBadge" hidden>0</span></a></nav></div>
@@ -628,6 +629,21 @@ footer{margin-top:auto;padding:17px 0 7px;border-top:1px solid var(--line);displ
  <div id="accountDirectoryGroups"></div>
 </div></details>
 <details class="admin-section" id="bulkCreateSection" open><summary>Tạo tài khoản hàng loạt</summary><div class="bulk-create"><h3>Quản lý tài khoản · Tạo tài khoản hàng loạt</h3><p>Chỉ cần dán 2 cột: Họ tên · Lớp (có thể bỏ trống cột Lớp để dùng lớp mặc định). Mỗi dòng một tài khoản, tối đa 200 tài khoản/lần. Mật khẩu mặc định: 123456.</p><label>Loại tài khoản<select id="bulkAccountType"><option value="learner">Học sinh</option><option value="teacher">Giáo viên</option><option value="admin">Quản trị viên (chỉ Founder)</option></select></label><label>Năm học<select id="bulkAcademicYear"><option value="2026-2027">2026-2027</option></select></label><label>Lớp mặc định<select id="bulkDefaultClass"><option value="">Đang tải danh sách lớp…</option></select></label><p class="class-manager-note">Nếu cột Lớp trong Excel để trống, hệ thống sẽ tự dùng lớp mặc định đã chọn. Nếu có ghi lớp riêng, lớp trong Excel được ưu tiên.</p><label>Danh sách Excel<textarea id="bulkRows" rows="7" placeholder="Nguyễn Văn An&#9;6/10&#10;Trần Thị Bình"></textarea></label><button type="button" id="bulkCreateBtn">Tạo tài khoản</button><div id="bulkResult" aria-live="polite"></div></div></details></div></section>
+
+<section class="app-page genztest-page" id="genzTestPage" hidden>
+ <div class="genztest-shell">
+  <header class="genztest-hero"><div class="genztest-mark">ZT</div><div><span class="genztest-kicker">GENZ EDU · KIỂM TRA VÀ ĐÁNH GIÁ</span><h1>GenZ Test</h1><p>Tạo bài kiểm tra, chia sẻ bằng mã QR và đánh giá kết quả học tập.</p></div></header>
+  <nav class="genztest-tabs" aria-label="Điều hướng GenZ Test">
+   <button type="button" data-genztest-tab="student" class="active">Tham gia bài thi</button>
+   <button type="button" data-genztest-tab="exams" data-genztest-staff hidden>Quản lý đề thi</button>
+   <button type="button" data-genztest-tab="teacher" data-genztest-staff hidden>Kết quả và chấm bài</button>
+  </nav>
+  <section class="genztest-view" id="view-student"><div class="genztest-intro"><h2>Vào phòng kiểm tra</h2><p>Người học có thể làm bài bằng mã đề hoặc đường dẫn/QR được giáo viên chia sẻ. Không cần tài khoản GenZ Edu.</p></div></section>
+  <section class="genztest-view" id="view-exams" hidden><div class="genztest-intro"><h2>Quản lý đề kiểm tra</h2><p>Dành cho giáo viên và quản trị viên đã được phê duyệt.</p></div></section>
+  <section class="genztest-view" id="view-teacher" hidden><div class="genztest-intro"><h2>Kết quả và chấm bài</h2><p>Theo dõi lượt dự thi, xem câu trả lời và chấm phần tự luận.</p></div></section>
+ </div>
+</section>
+
 <div class="app-page" id="ownerPage" hidden><section class="owner-workspace" id="owner-settings">
  <div class="owner-intro"><h2>Thầy Hiếu GenZ</h2><p>Không gian làm việc và sáng tạo cá nhân của Founder. Các khu vực được phân nhóm để Thầy dễ truy cập, quản lý và phát triển từng phần trong hệ sinh thái GenZ Edu.</p></div>
  <details class="owner-area" open><summary>Trung tâm điều hành cá nhân</summary><p class="owner-area-desc">Không gian tổng hợp công việc, dự án, thông tin cá nhân và các thiết lập hệ thống.</p><div class="owner-module-grid">
@@ -1032,20 +1048,22 @@ function showAppPage(page){
  }else if(communityPage){
   ["display","width","max-width","margin","padding"].forEach(k=>communityPage.style.removeProperty(k));
  }
- const pages={overview:"overviewPage",learning:"learningWorldPage",teacher:"teacherToolkitPage","lesson-planner":"teacherPlannerPage",admin:"adminCenter",owner:"ownerPage",tools:"teachingToolsPage",results:"learningResultsPage",students:"studentManagementPage",kingdom:"literatureKingdomPage",library:"personalLibraryPage",classes:"myClassroomPage",community:"communityPage",blog:"blogPage"};
+ const pages={overview:"overviewPage",learning:"learningWorldPage",teacher:"teacherToolkitPage","lesson-planner":"teacherPlannerPage",admin:"adminCenter",owner:"ownerPage",tools:"teachingToolsPage",results:"learningResultsPage",students:"studentManagementPage",kingdom:"literatureKingdomPage",library:"personalLibraryPage",test:"genzTestPage",classes:"myClassroomPage",community:"communityPage",blog:"blogPage"};
  Object.entries(pages).forEach(([key,id])=>{
   const el=document.getElementById(id);
   if(el){el.hidden=key!==page;el.classList.toggle("active",key===page);}
  });
- const labels={overview:"Tổng quan",learning:"Không gian học tập",teacher:"Teacher Toolkit","lesson-planner":"Soạn giảng",admin:"Trung tâm quản trị",owner:"Thầy Hiếu GenZ",tools:"Công cụ dạy học",results:"Kết quả học tập",students:"Quản lý học sinh",kingdom:"Vương quốc văn học",library:"Thư viện học liệu",classes:"Lớp học của tôi",community:"Cộng đồng",blog:"Blog GenZ"};
+ const labels={overview:"Tổng quan",learning:"Không gian học tập",teacher:"Teacher Toolkit","lesson-planner":"Soạn giảng",admin:"Trung tâm quản trị",owner:"Thầy Hiếu GenZ",tools:"Công cụ dạy học",results:"Kết quả học tập",students:"Quản lý học sinh",kingdom:"Vương quốc văn học",library:"Thư viện học liệu",test:"GenZ Test",classes:"Lớp học của tôi",community:"Cộng đồng",blog:"Blog GenZ"};
  const crumb=document.querySelector(".crumb b");if(crumb)crumb.textContent=labels[page];
  document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("active",
   (page==="admin"&&a.getAttribute("href")==="#admin")||
   (page==="owner"&&a.getAttribute("href")==="#owner-settings")||
   (page==="overview"&&a.getAttribute("href")==="#home")||(page==="learning"&&a.getAttribute("href")==="#learning")||((page==="teacher"||page==="lesson-planner")&&a.getAttribute("href")==="#teacher")||
-  (page==="classes"&&a.getAttribute("href")==="#classes")||(page==="library"&&a.getAttribute("href")==="#library")||(page==="community"&&a.getAttribute("href")==="#community")||(page==="blog"&&a.getAttribute("href")==="#blog")));
+  (page==="test"&&a.getAttribute("href")==="#test")||(page==="classes"&&a.getAttribute("href")==="#classes")||(page==="library"&&a.getAttribute("href")==="#library")||(page==="community"&&a.getAttribute("href")==="#community")||(page==="blog"&&a.getAttribute("href")==="#blog")));
  if(page==="admin")document.getElementById("adminCenter").classList.add("show");
 }
+window.showAppPage=showAppPage;
+if(new URLSearchParams(location.search).has("exam")){showAppPage("test");}
 document.getElementById('openLessonPlanner')?.addEventListener('click',()=>{showAppPage('lesson-planner');history.replaceState(null,'','#lesson-planner');});
 document.getElementById('tpBack')?.addEventListener('click',()=>{showAppPage('teacher');history.replaceState(null,'','#teacher');});
 document.getElementById('overviewTeacherShortcut')?.addEventListener('click',e=>{e.preventDefault();showAppPage('teacher');history.replaceState(null,'','#teacher');});
@@ -1056,6 +1074,7 @@ document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{
   else if(href==="#admin"){e.preventDefault();showAppPage("admin");history.replaceState(null,"","#admin");}
  else if(href==="#owner-settings"){e.preventDefault();showAppPage("owner");history.replaceState(null,"","#owner-settings");}
  else if(href==="#home"){e.preventDefault();showAppPage("overview");history.replaceState(null,"","#home");}
+ else if(href==="#test"){e.preventDefault();showAppPage("test");history.replaceState(null,"","#test");window.showGenZTestTab?.("student");}
  else if(href==="#classes"){e.preventDefault();showAppPage("classes");history.replaceState(null,"","#classes");window.loadMyClassroom?.();}
  else if(href==="#community"){e.preventDefault();showAppPage("community");history.replaceState(null,"","#community");window.loadCommunity?.();}
  else if(href==="#library"){e.preventDefault();showAppPage("library");history.replaceState(null,"","#library");window.loadPersonalLibrary?.();}
@@ -2217,5 +2236,7 @@ supabase.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){setSi
 const {data,error}=await supabase.auth.getSession();if(error)message(error.message,true);else await applySession(data.session);
 </script>
 <script src="./assets/teacher-planner.js"></script>
+<script src="./assets/online-exam.js"></script>
+<script src="./assets/genz-test.js"></script>
 
 </body></html>
