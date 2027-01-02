@@ -45,20 +45,20 @@
     return window._genzMammothPromise;
   }
   function parseWordExam(raw){
-    const lines=String(raw||"").replace(/\\u00a0/g," ").split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
+    const lines=String(raw||"").replace(/\u00a0/g," ").split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
     const answerStart=lines.findIndex(x=>/^ĐÁP ÁN(?: VÀ HƯỚNG DẪN CHẤM)?$/i.test(x));
     const paperLines=answerStart>=0?lines.slice(0,answerStart):lines;
     const answerLines=answerStart>=0?lines.slice(answerStart+1):[];
-    const questionRx=/^Câu\\s+(\\d+)\\s*[.:)]?\\s*(?:\\(([0-9]+(?:[.,][0-9]+)?)\\s*điểm\\))?/i;
-    const isEnd=x=>/^—+\\s*HẾT\\s*—*$/i.test(x)||/^HẾT$/i.test(x);
+    const questionRx=/^Câu\s+(\d+)\s*[.:)]?\s*(?:\(([0-9]+(?:[.,][0-9]+)?)\s*điểm\))?/i;
+    const isEnd=x=>/^—+\s*HẾT\s*—*$/i.test(x)||/^HẾT$/i.test(x);
     const titleLine=paperLines.find(x=>/^(KIỂM TRA|ĐỀ KIỂM TRA|BÀI KIỂM TRA)/i.test(x));
     const durationLine=paperLines.find(x=>/Thời gian làm bài/i.test(x))||"";
-    const gradeMatch=durationLine.match(/LỚP\\s*(\\d{1,2})/i);
-    const durationMatch=durationLine.match(/(\\d+)\\s*phút/i);
-    const subjectMatch=(paperLines.find(x=>/^ĐỀ KIỂM TRA MÔN/i.test(x))||"").match(/MÔN\\s+(.+)/i);
+    const gradeMatch=durationLine.match(/LỚP\s*(\d{1,2})/i);
+    const durationMatch=durationLine.match(/(\d+)\s*phút/i);
+    const subjectMatch=(paperLines.find(x=>/^ĐỀ KIỂM TRA MÔN/i.test(x))||"").match(/MÔN\s+(.+)/i);
     const commonStart=paperLines.findIndex(x=>/^NGỮ LIỆU$/i.test(x));
     const firstQ=paperLines.findIndex(x=>questionRx.test(x));
-    const passage=commonStart>=0&&firstQ>commonStart?paperLines.slice(commonStart+1,firstQ).filter(x=>!/^—+\\s*HẾT\\s*—*$/i.test(x)).join("\\n").trim():"";
+    const passage=commonStart>=0&&firstQ>commonStart?paperLines.slice(commonStart+1,firstQ).filter(x=>!/^—+\s*HẾT\s*—*$/i.test(x)).join("\n").trim():"";
     const questions=[];
     if(firstQ>=0){
       let i=firstQ;
@@ -68,23 +68,23 @@
         const number=m[1],points=Number((m[2]||"").replace(",","."));
         const start=++i;while(i<paperLines.length&&!questionRx.test(paperLines[i])&&!isEnd(paperLines[i]))i++;
         const body=paperLines.slice(start,i);
-        const optionRx=/^([A-D])[.)]\\s*(.*)$/i;
+        const optionRx=/^([A-D])[.)]\s*(.*)$/i;
         const options=body.map(x=>{const o=x.match(optionRx);return o?{letter:o[1].toUpperCase(),text:o[2].trim()}:null;}).filter(Boolean);
-        const promptLines=body.filter(x=>!optionRx.test(x)&&!/^Dạng câu\\s*:/i.test(x));
-        const kindLine=body.find(x=>/^Dạng câu\\s*:/i.test(x))||"";
+        const promptLines=body.filter(x=>!optionRx.test(x)&&!/^Dạng câu\s*:/i.test(x));
+        const kindLine=body.find(x=>/^Dạng câu\s*:/i.test(x))||"";
         const kind=kindLine.toLocaleUpperCase("vi");
         const type=kind.includes("NHIỀU")?"multiple_choice":kind.includes("TRẮC NGHIỆM")||options.length>=2?"single_choice":kind.includes("TRẢ LỜI NGẮN")?"short_answer":"essay";
-        questions.push({number,type,prompt:promptLines.join("\\n").trim(),options:options.map(x=>x.text),points,answer:"",passage,rubric:""});
+        questions.push({number,type,prompt:promptLines.join("\n").trim(),options:options.map(x=>x.text),points,answer:"",passage,rubric:""});
       }
     }
-    const answerRx=/^Câu\\s+(\\d+)\\s*[.:)]?\\s*(?:\\(([0-9]+(?:[.,][0-9]+)?)\\s*điểm\\))?/i;
+    const answerRx=/^Câu\s+(\d+)\s*[.:)]?\s*(?:\(([0-9]+(?:[.,][0-9]+)?)\s*điểm\))?/i;
     let current=null,answerMap={};
     for(const line of answerLines){
       const m=line.match(answerRx);
       if(m){current=m[1];answerMap[current]=[];continue;}
       if(current&&!isEnd(line))answerMap[current].push(line);
     }
-    questions.forEach(q=>{q.answer= (answerMap[q.number]||[]).join("\\n").trim();});
+    questions.forEach(q=>{q.answer= (answerMap[q.number]||[]).join("\n").trim();});
     const sum=questions.reduce((s,q)=>s+(Number.isFinite(q.points)?q.points:0),0);
     return {title:titleLine||"Đề kiểm tra",subject:subjectMatch?.[1]?.trim()||"Ngữ văn",grade:Number(gradeMatch?.[1])||8,duration:Number(durationMatch?.[1])||90,total:sum||10,questions,passages:passage?{"1":passage}:{}};
   }
@@ -92,7 +92,7 @@
     const file=event.target.files?.[0];event.target.value="";if(!file)return;
     const status=$("#oeImportMsg");status.textContent="Đang đọc và phân tích file Word...";
     try{
-      if(!/\\.docx$/i.test(file.name))throw new Error("Hiện tại chỉ hỗ trợ file .docx. Mở mẫu Word và chọn Save As → .docx.");
+      if(!/\.docx$/i.test(file.name))throw new Error("Hiện tại chỉ hỗ trợ file .docx. Mở mẫu Word và chọn Save As → .docx.");
       const mammoth=await loadMammoth(),arrayBuffer=await file.arrayBuffer(),result=await mammoth.extractRawText({arrayBuffer});
       const parsed=parseWordExam(result.value);
       if(!parsed.questions.length)throw new Error("Không tìm thấy câu hỏi theo dạng “Câu 1. (0,5 điểm)”. Hãy kiểm tra lại tiêu đề câu trong Word.");
@@ -100,7 +100,7 @@
       const bad=parsed.questions.find(q=>!q.prompt||!Number.isFinite(q.points)||q.points<=0);if(bad)throw new Error("Câu "+bad.number+" thiếu nội dung hoặc điểm tối đa hợp lệ.");
       const invalid=parsed.questions.find(q=>(q.type==="single_choice"||q.type==="multiple_choice")&&(q.options.length<2||!q.answer));if(invalid)throw new Error("Câu "+invalid.number+" được nhận diện là trắc nghiệm nhưng thiếu ít nhất 2 phương án hoặc đáp án ở phần hướng dẫn chấm.");
       const sum=parsed.questions.reduce((s,q)=>s+q.points,0);if(parsed.total>0&&Math.abs(sum-parsed.total)>0.0001)throw new Error("Tổng điểm câu hỏi ("+sum+") chưa khớp tổng điểm suy ra ("+parsed.total+").");
-      $("#oeTitle").value=parsed.title||file.name.replace(/\\.docx$/i,"");$("#oeSubject").value=parsed.subject||"Ngữ văn";$("#oeGrade").value=String(Math.min(12,Math.max(1,parsed.grade)));$("#oeDuration").value=parsed.duration;$("#oeTotalPoints").value=parsed.total||10;$("#oePassage").value=parsed.questions.every(q=>q.passage)?parsed.questions[0].passage:"";
+      $("#oeTitle").value=parsed.title||file.name.replace(/\.docx$/i,"");$("#oeSubject").value=parsed.subject||"Ngữ văn";$("#oeGrade").value=String(Math.min(12,Math.max(1,parsed.grade)));$("#oeDuration").value=parsed.duration;$("#oeTotalPoints").value=parsed.total||10;$("#oePassage").value=parsed.questions.every(q=>q.passage)?parsed.questions[0].passage:"";
       const host=$("#oeQuestionBuilder");host.innerHTML="";
       parsed.questions.forEach(q=>{let answerKey=q.answer;if(q.type==="multiple_choice")answerKey=q.answer.split(/[;,]/).map(x=>x.trim().toUpperCase());const cardData={type:q.type,prompt:q.prompt,points:q.points,options:q.options,answer_key:q.type==="essay"||q.type==="short_answer"?q.answer:answerKey,passage:q.passage};addQuestionCard(cardData);});
       status.textContent="Đã đọc "+parsed.questions.length+" câu · "+(parsed.questions[0]?.passage?"1 ngữ liệu chung":"không có ngữ liệu chung")+" · tổng "+sum+" điểm. Nội dung đáp án đã được đưa vào trường đáp án/hướng dẫn chấm. Hãy xem trước và chỉnh sửa trước khi tạo đề.";
