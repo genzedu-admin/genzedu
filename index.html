@@ -521,6 +521,36 @@ footer{margin-top:auto;padding:17px 0 7px;border-top:1px solid var(--line);displ
 }
 
 </style>
+<style id="genzedu-unified-buttons">
+/* Shared button language across GenZ Edu */
+button,.btn,input[type="button"],input[type="submit"]{
+  font-family:"Mali",system-ui,sans-serif;
+  font-weight:800;
+  border-radius:12px;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease;
+}
+button:not(:disabled):hover,.btn:not(:disabled):hover,input[type="button"]:not(:disabled):hover,input[type="submit"]:not(:disabled):hover{
+  transform:translateY(-1px);
+  box-shadow:0 6px 16px #246fc122;
+}
+button:focus-visible,.btn:focus-visible,input[type="button"]:focus-visible,input[type="submit"]:focus-visible{
+  outline:3px solid #8fc3f2;
+  outline-offset:2px;
+}
+button:disabled,.btn:disabled,input[type="button"]:disabled,input[type="submit"]:disabled{
+  opacity:.52;cursor:not-allowed;transform:none;box-shadow:none;
+}
+button.primary,.primary,.btn-primary{
+  background:linear-gradient(135deg,#347fc8,#2469b3)!important;
+  border:1px solid #2469b3!important;color:#fff!important;
+}
+button.secondary,.secondary,.btn-outline{
+  background:#fff!important;border:1px solid #cfe0f0!important;color:#286db1!important;
+}
+button.danger,.btn-danger{
+  background:#fff5f4!important;border:1px solid #f1c5c1!important;color:#b42318!important;
+}
+</style>
 </head>
 <body>
 <div class="app">
