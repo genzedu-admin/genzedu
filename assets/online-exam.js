@@ -21,6 +21,12 @@
     const examManager=document.createElement("div");examManager.className="online-card";examManager.innerHTML='<h2>Đề kiểm tra đã tạo</h2><button type="button" class="secondary" id="oeReloadExams">Làm mới danh sách</button><div id="oeExamList"></div>';exam.after(examManager);
     const entry=document.createElement("div");entry.className="online-card";entry.innerHTML='<span class="eyebrow">DỰ THI BẰNG MÃ</span><h2>Vào phòng kiểm tra</h2><div class="online-grid"><label>Mã đề<input id="oeAccessCode" maxlength="8" placeholder="Mã đề"></label><label>Họ và tên<input id="oeStudentName" maxlength="120" placeholder="Họ tên đầy đủ"></label></div><button class="primary" id="oeStart">Bắt đầu làm bài</button><p id="oeStartMsg"></p>';student.prepend(entry);student.querySelector(".student-panel")?.classList.add("hidden");
     const assigned=document.createElement("div");assigned.className="online-card oe-assigned-panel";assigned.id="oeAssignedPanel";assigned.innerHTML='<div class="oe-section-head"><div><span class="eyebrow">DÀNH CHO HỌC SINH GENZ EDU</span><h2>Bài kiểm tra được giao</h2><p>Đăng nhập tài khoản GenZ Edu để xem và làm bài giáo viên đã chuyển.</p></div><button type="button" class="secondary" id="oeReloadAssigned">Làm mới</button></div><div id="oeAssignedList"><p class="oe-muted">Đăng nhập để xem bài được giao.</p></div>';student.prepend(assigned);
+    const myTests=document.getElementById("myClassTests");
+    if(myTests&&!document.getElementById("myClassGenZAssigned")){
+      const classroomSection=document.createElement("section");classroomSection.className="my-class-section";classroomSection.id="myClassGenZAssigned";
+      classroomSection.innerHTML='<div class="my-class-toolbar"><h3 style="margin:0">Bài kiểm tra GenZ Test được giao</h3><span class="my-class-tag">Trực tuyến</span></div><div id="myClassGenZAssignedList" class="my-class-list"><div class="my-class-empty">Đang tải bài kiểm tra…</div></div>';
+      myTests.closest(".my-class-section")?.after(classroomSection);
+    }
     const work=document.createElement("div");work.className="online-card hidden";work.id="oeWorkspace";work.innerHTML='<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><span class="eyebrow">BÀI KIỂM TRA</span><h2 id="oeExamTitle"></h2><p id="oeStudentLabel"></p></div><div><small>THỜI GIAN CÒN LẠI</small><div class="online-timer" id="oeTimer">--:--</div></div></div><div id="oeQuestions"></div><button class="primary" id="oeSubmit">Nộp bài</button><p id="oeSaveState">Đang lưu tự động</p>';student.prepend(work);
     if(!$("#oeRows")){const results=document.createElement("div");results.className="online-card";results.innerHTML='<h2>Bài làm và kết quả học sinh</h2><button class="secondary" id="oeRefresh">Làm mới</button><div class="table-wrap"><table class="online-table"><thead><tr><th>HỌC SINH</th><th>ĐỀ</th><th>MÃ</th><th>BẮT ĐẦU</th><th>TRẠNG THÁI</th><th>TRẮC NGHIỆM</th><th>TỰ LUẬN</th><th>CHI TIẾT</th></tr></thead><tbody id="oeRows"></tbody></table></div><p id="oeResultsMsg"></p>';teacher.append(results);}
     $("#oeCreate").onclick=createExam;$("#oeAddQuestion").onclick=()=>addQuestionCard();$("#oeReloadExams").onclick=loadExamList;$("#oeReloadAssigned").onclick=loadAssignedExams;addQuestionCard();$("#oeStart").onclick=startExam;$("#oeSubmit").onclick=()=>{if(confirm("Em chắc chắn muốn nộp bài?"))submit(false);};$("#oeRefresh")?.addEventListener("click",loadResults);
@@ -50,15 +56,18 @@
     host.querySelector("[data-oe-download]").onclick=()=>{const canvas=qr.querySelector("canvas"),img=qr.querySelector("img"),a=document.createElement("a");a.download="GenZTest-"+data.code+".png";a.href=canvas?canvas.toDataURL("image/png"):img?.src||"";if(a.href)a.click();};
   }
   async function loadAssignedExams(){
-    const host=$("#oeAssignedList");if(!host)return;
-    if(!window.genzeduCurrentUserId){host.innerHTML='<p class="oe-muted">Đăng nhập GenZ Edu để xem bài kiểm tra được giáo viên chuyển.</p>';return;}
-    host.textContent="Đang tải bài kiểm tra được giao...";
+    const hosts=[$("#oeAssignedList"),$("#myClassGenZAssignedList")].filter(Boolean);
+    if(!hosts.length)return;
+    const paint=html=>hosts.forEach(host=>host.innerHTML=html);
+    if(!window.genzeduCurrentUserId){paint('<p class="oe-muted">Đăng nhập GenZ Edu để xem bài kiểm tra được giáo viên chuyển.</p>');return;}
+    paint('<p class="oe-muted">Đang tải bài kiểm tra được giao...</p>');
     const {data,error}=await db().rpc("student_list_assigned_exams");
-    if(error){host.textContent="Chưa tải được danh sách: "+error.message;return;}
-    host.innerHTML=(data||[]).map(a=>'<article class="oe-assigned-item"><div><b>'+esc(a.title)+'</b><p>'+esc(a.subject||"")+' · Khối '+a.grade+' · '+a.duration_minutes+' phút</p><small>Được giao: '+new Date(a.assigned_at).toLocaleString("vi-VN")+' · '+(a.status==="submitted"?"Đã nộp":a.status==="in_progress"?"Đang làm":"Chưa làm")+'</small></div>'+(a.status==="assigned"?'<button type="button" class="primary" data-oe-start-assigned="'+a.assignment_id+'">Bắt đầu làm bài</button>':a.status==="in_progress"?'<span class="oe-muted">Đang làm trên thiết bị đã bắt đầu</span>':'<span class="oe-status-done">Đã nộp bài</span>')+'</article>').join("")||'<p class="oe-muted">Hiện chưa có bài kiểm tra nào được giao cho tài khoản này.</p>';
-    host.querySelectorAll("[data-oe-start-assigned]").forEach(b=>b.onclick=()=>startAssignedExam(b.dataset.oeStartAssigned));
+    if(error){paint('<p class="oe-muted">Chưa tải được danh sách: '+esc(error.message)+'</p>');return;}
+    const html=(data||[]).map(a=>'<article class="oe-assigned-item"><div><b>'+esc(a.title)+'</b><p>'+esc(a.subject||"")+' · Khối '+a.grade+' · '+a.duration_minutes+' phút</p><small>Được giao: '+new Date(a.assigned_at).toLocaleString("vi-VN")+' · '+(a.status==="submitted"?"Đã nộp":a.status==="in_progress"?"Đang làm":"Chưa làm")+'</small></div>'+(a.status==="assigned"?'<button type="button" class="primary" data-oe-start-assigned="'+a.assignment_id+'">Bắt đầu làm bài</button>':a.status==="in_progress"?'<span class="oe-muted">Đang làm trên thiết bị đã bắt đầu</span>':'<span class="oe-status-done">Đã nộp bài</span>')+'</article>').join("")||'<p class="oe-muted">Hiện chưa có bài kiểm tra nào được giao cho tài khoản này.</p>';
+    paint(html);
+    hosts.forEach(host=>host.querySelectorAll("[data-oe-start-assigned]").forEach(b=>b.onclick=()=>startAssignedExam(b.dataset.oeStartAssigned)));
   }
-  async function openAssignPanel(examId){
+    async function openAssignPanel(examId){
     const host=document.querySelector('[data-oe-assign-host="'+examId+'"]');if(!host)return;
     if(host.dataset.open==="1"){host.innerHTML="";host.dataset.open="";return;}
     host.dataset.open="1";host.textContent="Đang tải danh sách học sinh...";
