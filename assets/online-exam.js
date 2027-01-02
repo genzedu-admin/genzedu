@@ -124,10 +124,11 @@
     if(!host)return;
     const url=new URL(window.location.href);url.search="";url.hash="";url.searchParams.set("exam",data.code);
     const safe=url.href,qrId="oeQr-"+String(data.code).replace(/[^a-z0-9]/gi,"");
-    host.innerHTML='<div class="oe-share-panel"><span class="eyebrow">DÀNH CHO HỌC SINH CHƯA CÓ TÀI KHOẢN</span><h3>Chia sẻ bằng link hoặc mã QR</h3><p><b>'+esc(data.title)+'</b> · '+Number(data.question_count||0)+' câu hỏi</p><p>Mã dự thi: <span class="online-code">'+esc(data.code)+'</span></p><p class="oe-share-url"><a href="'+esc(safe)+'" target="_blank" rel="noopener">'+esc(safe)+'</a></p><div id="'+qrId+'" class="oe-qr"></div><div class="oe-actions"><button type="button" class="secondary" data-oe-copy> Sao chép link </button><button type="button" class="secondary" data-oe-download> Tải mã QR </button></div></div>';
+    host.innerHTML='<div class="oe-share-panel"><span class="eyebrow">DÀNH CHO HỌC SINH CHƯA CÓ TÀI KHOẢN</span><h3>Chia sẻ bằng link hoặc mã QR</h3><p><b>'+esc(data.title)+'</b> · '+Number(data.question_count||0)+' câu hỏi</p><p>Mã dự thi: <span class="online-code">'+esc(data.code)+'</span></p><p class="oe-share-url"><a href="'+esc(safe)+'" target="_blank" rel="noopener">'+esc(safe)+'</a></p><div id="'+qrId+'" class="oe-qr"></div><div class="oe-actions"><button type="button" class="secondary" data-oe-copy>Sao chép link</button><button type="button" class="secondary" data-oe-download>Tải QR GenZ Test</button><button type="button" class="secondary" data-oe-arman>Mở QR Arman</button></div><p class="oe-muted">Link dự thi sẽ được sao chép trước khi mở QR Arman. Thầy dán link vào công cụ để tạo mã QR theo mẫu riêng.</p></div>';
     const qr=host.querySelector("#"+qrId);if(window.QRCode)new QRCode(qr,{text:safe,width:190,height:190});else qr.textContent="Không tải được thư viện QR.";
     host.querySelector("[data-oe-copy]").onclick=async()=>{try{await navigator.clipboard.writeText(safe);msg("oeCreateMsg","Đã sao chép link dự thi.");}catch(_){msg("oeCreateMsg","Không thể sao chép tự động. Thầy hãy sao chép link hiển thị.");}};
     host.querySelector("[data-oe-download]").onclick=()=>{const canvas=qr.querySelector("canvas"),img=qr.querySelector("img"),a=document.createElement("a");a.download="GenZTest-"+data.code+".png";a.href=canvas?canvas.toDataURL("image/png"):img?.src||"";if(a.href)a.click();};
+    host.querySelector("[data-oe-arman]").onclick=async()=>{try{await navigator.clipboard.writeText(safe);}catch(_){}window.open("https://qr.arman.wtf/","_blank","noopener");};
   }
   async function loadAssignedExams(){
     const hosts=[$("#oeAssignedList"),$("#myClassGenZAssignedList")].filter(Boolean);
@@ -176,13 +177,13 @@
   function tick(){if(!active)return;const ms=new Date(active.deadline_at).getTime()-Date.now(),s=Math.max(0,Math.ceil(ms/1000));$("#oeTimer").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");if(ms<=0){clearInterval(timer);document.querySelectorAll("#oeQuestions input,#oeQuestions textarea").forEach(x=>x.disabled=true);submit(true);}}
   async function submit(auto){if(!active)return;await pending;const {data,error}=await db().rpc("public_exam_submit",{p_attempt_id:active.attempt_id,p_token:active.token});if(error){alert("Chưa nộp được bài: "+error.message);return;}clearInterval(timer);localStorage.removeItem("genz_online_attempt_v1");$("#oeWorkspace").classList.add("hidden");$("#oeStartMsg").textContent=(auto?"Hệ thống đã tự động nộp bài. ":"Đã nộp bài thành công. ")+"Điểm trắc nghiệm: "+data.auto_score+"/"+data.max_auto_score+". "+(data.max_manual_score>0?"Phần tự luận đang chờ giáo viên chấm.":"");active=null;}
   function restore(){try{const a=JSON.parse(localStorage.getItem("genz_online_attempt_v1"));if(a?.attempt_id&&a?.token){active=a;renderAttempt();}}catch{}}
-  async function loadResults(){if(!isStaff())return;msg("oeResultsMsg","Đang tải...");const {data,error}=await db().rpc("teacher_list_online_attempts");if(error){msg("oeResultsMsg",error.message);return;}$("#oeRows").innerHTML=(data||[]).map(a=>'<tr><td>'+esc(a.student_name)+'</td><td>'+esc(a.exam_title)+'</td><td>'+esc(a.exam_code)+'</td><td>'+new Date(a.started_at).toLocaleString("vi-VN")+'</td><td>'+esc(a.status)+'</td><td>'+a.auto_score+'/'+a.max_auto_score+'</td><td>'+a.manual_score+'/'+a.max_manual_score+'</td><td><button class="secondary" data-oe-open="'+a.attempt_id+'">Xem / chấm</button></td></tr>').join("")||'<tr><td colspan="7">Chưa có lượt dự thi.</td></tr>';msg("oeResultsMsg","Có "+(data||[]).length+" lượt dự thi.");}
+  async function loadResults(){if(!isStaff())return;msg("oeResultsMsg","Đang tải...");const {data,error}=await db().rpc("teacher_list_online_attempts");if(error){msg("oeResultsMsg",error.message);return;}$("#oeRows").innerHTML=(data||[]).map(a=>'<tr><td>'+esc(a.student_name)+'</td><td>'+esc(a.exam_title)+'</td><td>'+esc(a.exam_code)+'</td><td>'+new Date(a.started_at).toLocaleString("vi-VN")+'</td><td>'+esc(a.status)+'</td><td>'+a.auto_score+'/'+a.max_auto_score+'</td><td>'+a.manual_score+'/'+a.max_manual_score+'</td><td><div class="oe-actions"><button class="secondary" data-oe-open="'+a.attempt_id+'">Xem / chấm</button><button class="secondary oe-danger" data-oe-delete="'+a.attempt_id+'">Xóa bài làm</button></div></td></tr>').join("")||'<tr><td colspan="7">Chưa có lượt dự thi.</td></tr>';msg("oeResultsMsg","Có "+(data||[]).length+" lượt dự thi.");}
   async function openAttempt(id){
     const old=$("#oeDetail");if(old)old.remove();
     const box=document.createElement("div");box.id="oeDetail";box.className="online-card";$("#view-teacher").append(box);box.textContent="Đang tải bài làm...";
     const {data,error}=await db().rpc("teacher_get_online_attempt",{p_attempt_id:id});
     if(error){box.textContent=error.message;return;}
-    box.innerHTML="<h2>"+esc(data.student_name)+" · "+esc(data.exam_title)+"</h2>"+(data.questions||[]).map((q,i)=>{
+    box.innerHTML="<div class=\"oe-section-head\"><h2>"+esc(data.student_name)+" · "+esc(data.exam_title)+"</h2><button type=\"button\" class=\"secondary oe-danger\" data-oe-delete-detail=\""+id+"\">Xóa bài làm này</button></div>"+(data.questions||[]).map((q,i)=>{
       const raw=q.answer,ans=raw===null||raw===undefined?"(Chưa trả lời)":(typeof raw==="object"?(raw.text||""):(typeof raw==="string"?raw:JSON.stringify(raw)));
       const pointEditor='<div class="online-grid"><label>Điểm tối đa câu hỏi<input type="number" min="0" max="1000" step="0.25" id="oeMaxPoints-'+q.id+'" value="'+q.points+'"></label><div style="align-self:end"><button class="secondary" data-oe-points="'+q.id+'">Lưu điểm tối đa</button></div></div>';
       if(q.type==="essay"||q.type==="short_answer")return '<article class="online-q"><b>Câu '+(i+1)+'. '+esc(q.prompt?.text||q.prompt||"")+"</b><p>"+esc(ans)+'</p>'+pointEditor+'<label>Điểm học sinh đạt (tối đa '+q.points+')<input type="number" min="0" max="'+q.points+'" step="0.25" id="oeScore-'+q.id+'" value="'+(q.points_awarded??0)+'"></label><button class="primary" data-oe-grade="'+q.id+'">Lưu điểm chấm bài</button></article>';
@@ -194,6 +195,7 @@
       const {error}=await db().rpc("teacher_grade_online_answer",{p_attempt_id:id,p_question_id:qid,p_points:points});
       if(error)alert(error.message);else{alert("Đã lưu điểm.");loadResults();}
     });
+    box.querySelector("[data-oe-delete-detail]")?.addEventListener("click",()=>deleteAttempt(id));
     box.querySelectorAll("[data-oe-points]").forEach(b=>b.onclick=async()=>{
       const qid=b.dataset.oePoints,input=box.querySelector("#oeMaxPoints-"+qid),points=Number(input.value);
       if(!Number.isFinite(points)||points<0||points>1000){alert("Điểm tối đa phải từ 0 đến 1000.");return;}
@@ -204,7 +206,18 @@
       await loadResults();openAttempt(id);
     });
   }
-  document.addEventListener("click",e=>{const b=e.target.closest("#oeRows [data-oe-open]");if(b)openAttempt(b.dataset.oeOpen);});
+  async function deleteAttempt(id){
+    if(!isStaff()||!confirm("Xóa bài làm này? Thao tác không thể hoàn tác. Nếu là bài được giao, học sinh sẽ được phép làm lại."))return;
+    const {data,error:readError}=await db().rpc("teacher_get_online_attempt",{p_attempt_id:id});
+    if(readError){alert("Không tải được bài làm để kiểm tra tệp đính kèm: "+readError.message);return;}
+    const paths=[];
+    for(const q of (data.questions||[])){const files=q.answer?.files?.length?q.answer.files:(q.answer?.file_path?[{file_path:q.answer.file_path}]:[]);for(const f of files)if(f.file_path)paths.push(f.file_path);}
+    if(paths.length){const {error:fileError}=await db().storage.from("genz-test-answers").remove(paths);if(fileError){alert("Chưa xóa bài làm vì không thể xóa tệp đính kèm: "+fileError.message);return;}}
+    const {error}=await db().rpc("teacher_delete_online_attempt",{p_attempt_id:id});
+    if(error){alert("Không thể xóa bài làm: "+error.message+(paths.length?" (Các tệp đính kèm có thể đã được xóa.)":""));return;}
+    $("#oeDetail")?.remove();await loadResults();alert("Đã xóa bài làm. Nếu bài được giao cho học sinh GenZ Edu, trạng thái đã được đặt lại để học sinh có thể làm lại.");
+  }
+  document.addEventListener("click",e=>{const b=e.target.closest("#oeRows [data-oe-open]");if(b)openAttempt(b.dataset.oeOpen);const d=e.target.closest("#oeRows [data-oe-delete]");if(d)deleteAttempt(d.dataset.oeDelete);});
   document.addEventListener("genzedu-user-changed",()=>{if(!initialized)init();});
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
