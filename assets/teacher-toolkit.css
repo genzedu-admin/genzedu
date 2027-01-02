@@ -1,5 +1,5 @@
 
-.teacher-toolkit{max-width:1500px;margin:0 auto;padding:8px 0 30px}
+.teacher-toolkit{width:100%;max-width:none;margin:0;padding:8px 0 30px}
 .teacher-toolkit-hero{position:relative;overflow:hidden;padding:30px 34px;border-radius:20px;background:linear-gradient(115deg,#174477,#286ba8 65%,#4a91c9);color:#fff;box-shadow:0 14px 35px #1c477c18}
 .teacher-toolkit-hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff25;border-radius:50%;right:7%;top:-170px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06}
 .teacher-toolkit-kicker{font-size:10px;letter-spacing:1.5px;font-weight:900;color:#cfe4f8}
