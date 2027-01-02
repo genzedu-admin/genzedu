@@ -135,7 +135,7 @@ begin
  if length(trim(coalesce(p_student_name,''))) not between 2 and 120 then raise exception 'Vui lòng nhập họ tên hợp lệ.'; end if;
  insert into public_exam_attempts(exam_id,student_name,deadline_at) values(v_exam.id,trim(p_student_name),now()+make_interval(mins=>v_exam.duration_minutes)) returning * into v_attempt;
  select jsonb_agg(jsonb_build_object('id',q.id,'type',q.question_type,'prompt',q.prompt,'options',q.options,'points',q.points) order by q.position) into v_questions from genztest_questions q where q.exam_id=v_exam.id;
- return jsonb_build_object('attempt_id',v_attempt.id,'token',v_attempt.access_token,'title',v_exam.title,'subject',v_exam.subject,'grade',v_exam.grade,'duration_minutes',v_exam.duration_minutes,'started_at',v_attempt.started_at,'deadline_at',v_attempt.deadline_at,'genztest_questions',coalesce(v_questions,'[]'::jsonb));
+ return jsonb_build_object('attempt_id',v_attempt.id,'token',v_attempt.access_token,'title',v_exam.title,'subject',v_exam.subject,'grade',v_exam.grade,'duration_minutes',v_exam.duration_minutes,'started_at',v_attempt.started_at,'deadline_at',v_attempt.deadline_at,'questions',coalesce(v_questions,'[]'::jsonb));
 end $$;
 
 create or replace function public.public_exam_save_answer(p_attempt_id uuid,p_token uuid,p_question_id uuid,p_answer jsonb)
@@ -217,7 +217,7 @@ begin
  select jsonb_build_object(
   'student_name',(select student_name from public_exam_attempts where id=p_attempt_id),
   'exam_title',(select title from genztest_exams where id=v_exam_id),
-  'genztest_questions',coalesce((select jsonb_agg(jsonb_build_object('id',q.id,'type',q.question_type,'prompt',q.prompt,'options',q.options,'points',q.points,'answer',a.answer,'points_awarded',a.points_awarded,'answer_key',q.answer_key) order by q.position)
+  'questions',coalesce((select jsonb_agg(jsonb_build_object('id',q.id,'type',q.question_type,'prompt',q.prompt,'options',q.options,'points',q.points,'answer',a.answer,'points_awarded',a.points_awarded,'answer_key',q.answer_key) order by q.position)
    from genztest_questions q left join public_exam_answers a on a.question_id=q.id and a.attempt_id=p_attempt_id where q.exam_id=v_exam_id),'[]'::jsonb))
  into v_result;
  return v_result;
@@ -248,7 +248,7 @@ begin
  into v_questions from genztest_questions q where q.exam_id=v_exam.id and q.is_active;
  insert into public_exam_attempts(exam_id,student_name,deadline_at,questions_snapshot)
  values(v_exam.id,trim(p_student_name),now()+make_interval(mins=>v_exam.duration_minutes),v_questions) returning * into v_attempt;
- return jsonb_build_object('attempt_id',v_attempt.id,'token',v_attempt.access_token,'title',v_exam.title,'subject',v_exam.subject,'grade',v_exam.grade,'duration_minutes',v_exam.duration_minutes,'started_at',v_attempt.started_at,'deadline_at',v_attempt.deadline_at,'genztest_questions',v_questions);
+ return jsonb_build_object('attempt_id',v_attempt.id,'token',v_attempt.access_token,'title',v_exam.title,'subject',v_exam.subject,'grade',v_exam.grade,'duration_minutes',v_exam.duration_minutes,'started_at',v_attempt.started_at,'deadline_at',v_attempt.deadline_at,'questions',v_questions);
 end $$;
 
 create or replace function public.teacher_list_online_exams()
@@ -256,7 +256,7 @@ returns jsonb language plpgsql security definer set search_path=public as $$
 declare v_uid uuid:=auth.uid(); v_result jsonb;
 begin
  if v_uid is null or not public.genztest_is_staff() then raise exception 'Không có quyền xem danh sách đề.'; end if;
- select coalesce(jsonb_agg(jsonb_build_object('id',e.id,'title',e.title,'subject',e.subject,'grade',e.grade,'duration_minutes',e.duration_minutes,'code',e.access_code,'created_at',e.created_at,'attempt_count',(select count(*) from public_exam_attempts a where a.exam_id=e.id),'genztest_questions',coalesce((select jsonb_agg(jsonb_build_object('id',q.id,'type',q.question_type,'prompt',q.prompt,'options',q.options,'points',q.points,'answer_key',q.answer_key,'allow_image',coalesce((q.prompt->>'allow_image')::boolean,false),'allow_text',coalesce((q.prompt->>'allow_text')::boolean,true)) order by q.position) from genztest_questions q where q.exam_id=e.id and q.is_active),'[]'::jsonb)) order by e.created_at desc),'[]'::jsonb)
+ select coalesce(jsonb_agg(jsonb_build_object('id',e.id,'title',e.title,'subject',e.subject,'grade',e.grade,'duration_minutes',e.duration_minutes,'code',e.access_code,'created_at',e.created_at,'attempt_count',(select count(*) from public_exam_attempts a where a.exam_id=e.id),'questions',coalesce((select jsonb_agg(jsonb_build_object('id',q.id,'type',q.question_type,'prompt',q.prompt,'options',q.options,'points',q.points,'answer_key',q.answer_key,'allow_image',coalesce((q.prompt->>'allow_image')::boolean,false),'allow_text',coalesce((q.prompt->>'allow_text')::boolean,true)) order by q.position) from genztest_questions q where q.exam_id=e.id and q.is_active),'[]'::jsonb)) order by e.created_at desc),'[]'::jsonb)
  into v_result from genztest_exams e where e.owner_id=v_uid or public.genztest_is_admin();
  return v_result;
 end $$;
@@ -306,7 +306,7 @@ begin
  select jsonb_build_object(
   'student_name',(select student_name from public_exam_attempts where id=p_attempt_id),
   'exam_title',(select title from genztest_exams where id=v_exam_id),
-  'genztest_questions',coalesce((select jsonb_agg(s.q || jsonb_build_object('answer',a.answer,'points_awarded',a.points_awarded) order by s.ord)
+  'questions',coalesce((select jsonb_agg(s.q || jsonb_build_object('answer',a.answer,'points_awarded',a.points_awarded) order by s.ord)
    from public_exam_attempts att
    cross join lateral jsonb_array_elements(coalesce(att.questions_snapshot,'[]'::jsonb)) with ordinality as s(q,ord)
    left join public_exam_answers a on a.attempt_id=att.id and a.question_id=(s.q->>'id')::uuid
@@ -364,7 +364,7 @@ returns jsonb language plpgsql security definer set search_path=public as $$
 declare v_uid uuid:=auth.uid(); v_result jsonb;
 begin
  if v_uid is null or not public.genztest_is_staff() then raise exception 'Không có quyền xem danh sách đề.'; end if;
- select coalesce(jsonb_agg(jsonb_build_object('id',e.id,'title',e.title,'subject',e.subject,'grade',e.grade,'duration_minutes',e.duration_minutes,'code',e.access_code,'created_at',e.created_at,'attempt_count',(select count(*) from public_exam_attempts a where a.exam_id=e.id),'genztest_questions',coalesce((select jsonb_agg(jsonb_build_object('id',q.id,'type',q.question_type,'prompt',q.prompt,'options',q.options,'points',q.points,'answer_key',q.answer_key,'allow_image',coalesce((q.prompt->>'allow_image')::boolean,false),'allow_text',coalesce((q.prompt->>'allow_text')::boolean,true)) order by q.position) from genztest_questions q where q.exam_id=e.id and q.is_active),'[]'::jsonb)) order by e.created_at desc),'[]'::jsonb)
+ select coalesce(jsonb_agg(jsonb_build_object('id',e.id,'title',e.title,'subject',e.subject,'grade',e.grade,'duration_minutes',e.duration_minutes,'code',e.access_code,'created_at',e.created_at,'attempt_count',(select count(*) from public_exam_attempts a where a.exam_id=e.id),'questions',coalesce((select jsonb_agg(jsonb_build_object('id',q.id,'type',q.question_type,'prompt',q.prompt,'options',q.options,'points',q.points,'answer_key',q.answer_key,'allow_image',coalesce((q.prompt->>'allow_image')::boolean,false),'allow_text',coalesce((q.prompt->>'allow_text')::boolean,true)) order by q.position) from genztest_questions q where q.exam_id=e.id and q.is_active),'[]'::jsonb)) order by e.created_at desc),'[]'::jsonb)
  into v_result from genztest_exams e where e.deleted_at is null and (e.owner_id=v_uid or public.genztest_is_admin());
  return v_result;
 end $$;
