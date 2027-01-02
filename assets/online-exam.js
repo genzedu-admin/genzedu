@@ -35,8 +35,8 @@
     initialized=true;
   }
   function downloadWordTemplate(){
-    const html='<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Mẫu đề GenZ Test</title><style>body{font-family:Arial,sans-serif;font-size:12pt}h1,h2{color:#1749a2}.note{color:#555;font-style:italic}.section{border:1px solid #7aa7e8;padding:10px;margin:12px 0}.q{margin-top:14px}</style></head><body><h1>MẪU TẠO ĐỀ KIỂM TRA – GENZ TEST</h1><p class="note">Giữ nguyên các dòng nhãn trong ngoặc vuông và các nhãn “Nội dung”, “Đáp án”, “Điểm tối đa”. Điền nội dung sau dấu hai chấm. Sau khi hoàn thành, chọn Save As và lưu thành DOCX để import.</p><p>Tên đề: Kiểm tra mẫu</p><p>Môn học: Ngữ văn</p><p>Khối lớp: 6</p><p>Thời lượng (phút): 45</p><p>Tổng điểm tối đa: 10</p><div class="section"><h2>[NGỮ LIỆU: 1]</h2><p>Tiêu đề: Đoạn văn mùa xuân</p><p>Nội dung:</p><p>Mùa xuân đến, cây cối đâm chồi nảy lộc. Những cánh chim én bay lượn trên bầu trời, báo hiệu một mùa mới tràn đầy sức sống.</p></div><div class="q"><h2>[CÂU: 1 | TRẮC NGHIỆM MỘT ĐÁP ÁN]</h2><p>Ngữ liệu: 1</p><p>Nội dung:</p><p>Đoạn văn miêu tả mùa nào trong năm?</p><p>A. Mùa hạ</p><p>B. Mùa xuân</p><p>C. Mùa thu</p><p>D. Mùa đông</p><p>Đáp án: B</p><p>Điểm tối đa: 0.5</p><p>Mức độ: Nhận biết</p></div><div class="q"><h2>[CÂU: 2 | TỰ LUẬN]</h2><p>Ngữ liệu: 1</p><p>Nội dung:</p><p>Hãy nêu hai dấu hiệu báo hiệu mùa xuân trong đoạn văn.</p><p>Hướng dẫn chấm:</p><p>- Nêu được cây cối đâm chồi nảy lộc: 0.5 điểm</p><p>- Nêu được chim én xuất hiện: 0.5 điểm</p><p>Điểm tối đa: 1</p><p>Mức độ: Thông hiểu</p></div><div class="q"><h2>[CÂU: 3 | TRẮC NGHIỆM NHIỀU ĐÁP ÁN]</h2><p>Nội dung:</p><p>Chọn các hình ảnh xuất hiện trong đoạn văn.</p><p>A. Cây cối đâm chồi nảy lộc</p><p>B. Chim én bay lượn</p><p>C. Tuyết rơi</p><p>D. Lá vàng rụng</p><p>Đáp án: A,B</p><p>Điểm tối đa: 0.5</p><p>Mức độ: Nhận biết</p></div><h2>Ghi chú về cấu trúc</h2><ul><li>Mỗi ngữ liệu có mã riêng: [NGỮ LIỆU: 1], [NGỮ LIỆU: 2]...</li><li>Các câu hỏi liên quan ghi “Ngữ liệu: 1” và đặt ngay sau ngữ liệu đó.</li><li>Loại câu: TRẮC NGHIỆM MỘT ĐÁP ÁN, TRẮC NGHIỆM NHIỀU ĐÁP ÁN, TỰ LUẬN hoặc TRẢ LỜI NGẮN.</li><li>Câu tự luận ghi hướng dẫn chấm và điểm tối đa.</li><li>Tổng điểm các câu không được vượt tổng điểm tối đa của đề.</li></ul></body></html>';
-    const blob=new Blob(["\ufeff",html],{type:"application/msword"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Mau-de-GenZ-Test.doc";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    const html='<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Mẫu đề kiểm tra GenZ Test</title><style>body{font-family:"Times New Roman",serif;font-size:13pt;line-height:1.45;color:#111}h1,h2{text-align:center}h1{font-size:16pt}h2{font-size:14pt}.center{text-align:center}.muted{color:#555;font-style:italic}.passage{margin:16px 0}.question{margin:14px 0}.answer{page-break-before:always;margin-top:24px}.line{margin:7px 0}</style></head><body><p class="center">TRƯỜNG: ........................................................</p><h1>ĐỀ KIỂM TRA MÔN NGỮ VĂN</h1><p class="center">LỚP 8 · Thời gian làm bài: 90 phút</p><p>Họ và tên: ............................................................ Lớp: ............</p><h2>KIỂM TRA THỬ NGỮ VĂN 8</h2><p class="muted">Giáo viên thay nội dung mẫu bằng đề của mình. Giữ tiêu đề NGỮ LIỆU, các dòng Câu n. (điểm) và phần ĐÁP ÁN VÀ HƯỚNG DẪN CHẤM để hệ thống nhận diện.</p><div class="passage"><h2>NGỮ LIỆU</h2><p><b>Tên văn bản / nhan đề</b></p><p class="center">Tên tác giả (nếu có)</p><p>[Dán hoặc nhập toàn bộ ngữ liệu chung tại đây. Có thể gồm văn bản, thơ, đoạn trích và chú thích.]</p><p>Chú thích: [Giải thích từ ngữ, xuất xứ hoặc thông tin cần thiết.]</p></div><div class="question"><p><b>Câu 1. (0,5 điểm)</b></p><p>[Nhập nội dung câu hỏi.]</p></div><div class="question"><p><b>Câu 2. (0,5 điểm)</b></p><p>[Nhập câu hỏi trắc nghiệm một đáp án.]</p><p>A. Phương án A</p><p>B. Phương án B</p><p>C. Phương án C</p><p>D. Phương án D</p></div><div class="question"><p><b>Câu 3. (1 điểm)</b></p><p>[Nhập câu hỏi tự luận / viết đoạn văn / bài văn.]</p></div><p class="center">— HẾT —</p><div class="answer"><h2>ĐÁP ÁN VÀ HƯỚNG DẪN CHẤM</h2><p><b>Câu 1. (0,5 điểm)</b></p><p>[Đáp án và hướng dẫn chấm; có thể chia thành các ý nhỏ và ghi điểm từng ý.]</p><p><b>Câu 2. (0,5 điểm)</b></p><p>Đáp án: B</p><p><b>Câu 3. (1 điểm)</b></p><p>- Ý 1: ... (0,5 điểm)</p><p>- Ý 2: ... (0,5 điểm)</p></div><p class="muted">Lưu ý: Câu trắc nghiệm cần có các phương án A, B, C, D và đáp án tương ứng ở phần hướng dẫn chấm. Câu không có phương án được nhận diện là tự luận. Điểm từng câu ghi ngay tại tiêu đề câu. Tổng điểm câu hỏi không vượt quá tổng điểm đề.</p></body></html>';
+    const blob=new Blob(["\\ufeff",html],{type:"application/msword"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Mau-de-GenZ-Test.doc";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
   function loadMammoth(){
     if(window.mammoth)return Promise.resolve(window.mammoth);
@@ -45,43 +45,65 @@
     return window._genzMammothPromise;
   }
   function parseWordExam(raw){
-    const lines=String(raw||"").replace(/\u00a0/g," ").split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-    const sections=[];let current=null,meta=[];
-    for(const line of lines){const m=line.match(/^\[(NGỮ LIỆU|CÂU)\s*:\s*(.*?)\]$/i);if(m){current={kind:m[1].toUpperCase(),head:m[2],lines:[]};sections.push(current);}else if(current)current.lines.push(line);else meta.push(line);}
-    const getMeta=(name)=>{const prefix=name.toLocaleLowerCase("vi")+":";const line=meta.find(x=>x.toLocaleLowerCase("vi").startsWith(prefix));return line?line.slice(line.indexOf(":")+1).trim():"";};
-    const passages={};
-    sections.filter(s=>s.kind==="NGỮ LIỆU").forEach(s=>{const id=s.head.trim();let started=false;const body=[];for(const line of s.lines){if(/^Nội dung\s*:/i.test(line)){started=true;const v=line.replace(/^Nội dung\s*:\s*/i,"");if(v)body.push(v);continue;}if(started)body.push(line);}passages[id]=body.join("\n").trim();});
-    const questions=sections.filter(s=>s.kind==="CÂU").map(s=>{
-      const parts=s.head.split("|"),number=(parts[0]||"").trim(),kind=(parts[1]||"TRẮC NGHIỆM MỘT ĐÁP ÁN").trim().toLocaleUpperCase("vi");
-      const type=kind.includes("NHIỀU")?"multiple_choice":kind.includes("TỰ LUẬN")?"essay":kind.includes("NGẮN")?"short_answer":"single_choice";
-      const options=s.lines.map(x=>{const m=x.match(/^([A-D])[.)]\s*(.*)$/i);return m?{letter:m[1].toUpperCase(),text:m[2].trim()}:null;}).filter(Boolean);
-      const findLine=(prefix)=>s.lines.findIndex(x=>new RegExp("^"+prefix+"\\s*:","i").test(x));
-      const field=(prefix)=>{const i=findLine(prefix);return i<0?"":s.lines[i].replace(new RegExp("^"+prefix+"\\s*:\\s*","i"),"").trim();};
-      const pIndex=findLine("Nội dung"),pEnd=s.lines.findIndex((x,i)=>i>(pIndex<0?-1:pIndex)&&(/^[A-D][.)]\s/i.test(x)||/^(Đáp án|Điểm tối đa|Mức độ|Ngữ liệu|Hướng dẫn chấm)\s*:/i.test(x)));
-      const prompt=pIndex<0?"":[s.lines[pIndex].replace(/^Nội dung\s*:\s*/i,""),...s.lines.slice(pIndex+1,pEnd<0?s.lines.length:pEnd)].filter(Boolean).join("\n").trim();
-      const answer=field("Đáp án"),pointsText=field("Điểm tối đa").replace(",", "."),points=Number(pointsText),passageId=field("Ngữ liệu");
-      const rubricIndex=findLine("Hướng dẫn chấm"),rubric=rubricIndex<0?"":s.lines.slice(rubricIndex+1).filter(x=>!/^Điểm tối đa\s*:/i.test(x)&&!/^Mức độ\s*:/i.test(x)).join("\n").trim();
-      return {number,type,prompt,options:options.map(x=>x.text),answer,points,passage:passageId?passages[passageId]||"": "",passageId,rubric};
-    });
-    return {title:getMeta("Tên đề"),subject:getMeta("Môn học"),grade:Number(getMeta("Khối lớp"))||6,duration:Number(getMeta("Thời lượng (phút)"))||45,total:Number((getMeta("Tổng điểm tối đa")||"10").replace(",",".")),questions,passages};
+    const lines=String(raw||"").replace(/\\u00a0/g," ").split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
+    const answerStart=lines.findIndex(x=>/^ĐÁP ÁN(?: VÀ HƯỚNG DẪN CHẤM)?$/i.test(x));
+    const paperLines=answerStart>=0?lines.slice(0,answerStart):lines;
+    const answerLines=answerStart>=0?lines.slice(answerStart+1):[];
+    const questionRx=/^Câu\\s+(\\d+)\\s*[.:)]?\\s*(?:\\(([0-9]+(?:[.,][0-9]+)?)\\s*điểm\\))?/i;
+    const isEnd=x=>/^—+\\s*HẾT\\s*—*$/i.test(x)||/^HẾT$/i.test(x);
+    const titleLine=paperLines.find(x=>/^(KIỂM TRA|ĐỀ KIỂM TRA|BÀI KIỂM TRA)/i.test(x));
+    const durationLine=paperLines.find(x=>/Thời gian làm bài/i.test(x))||"";
+    const gradeMatch=durationLine.match(/LỚP\\s*(\\d{1,2})/i);
+    const durationMatch=durationLine.match(/(\\d+)\\s*phút/i);
+    const subjectMatch=(paperLines.find(x=>/^ĐỀ KIỂM TRA MÔN/i.test(x))||"").match(/MÔN\\s+(.+)/i);
+    const commonStart=paperLines.findIndex(x=>/^NGỮ LIỆU$/i.test(x));
+    const firstQ=paperLines.findIndex(x=>questionRx.test(x));
+    const passage=commonStart>=0&&firstQ>commonStart?paperLines.slice(commonStart+1,firstQ).filter(x=>!/^—+\\s*HẾT\\s*—*$/i.test(x)).join("\\n").trim():"";
+    const questions=[];
+    if(firstQ>=0){
+      let i=firstQ;
+      while(i<paperLines.length){
+        const m=paperLines[i].match(questionRx);
+        if(!m){i++;continue;}
+        const number=m[1],points=Number((m[2]||"").replace(",","."));
+        const start=++i;while(i<paperLines.length&&!questionRx.test(paperLines[i])&&!isEnd(paperLines[i]))i++;
+        const body=paperLines.slice(start,i);
+        const optionRx=/^([A-D])[.)]\\s*(.*)$/i;
+        const options=body.map(x=>{const o=x.match(optionRx);return o?{letter:o[1].toUpperCase(),text:o[2].trim()}:null;}).filter(Boolean);
+        const promptLines=body.filter(x=>!optionRx.test(x)&&!/^Dạng câu\\s*:/i.test(x));
+        const kindLine=body.find(x=>/^Dạng câu\\s*:/i.test(x))||"";
+        const kind=kindLine.toLocaleUpperCase("vi");
+        const type=kind.includes("NHIỀU")?"multiple_choice":kind.includes("TRẮC NGHIỆM")||options.length>=2?"single_choice":kind.includes("TRẢ LỜI NGẮN")?"short_answer":"essay";
+        questions.push({number,type,prompt:promptLines.join("\\n").trim(),options:options.map(x=>x.text),points,answer:"",passage,rubric:""});
+      }
+    }
+    const answerRx=/^Câu\\s+(\\d+)\\s*[.:)]?\\s*(?:\\(([0-9]+(?:[.,][0-9]+)?)\\s*điểm\\))?/i;
+    let current=null,answerMap={};
+    for(const line of answerLines){
+      const m=line.match(answerRx);
+      if(m){current=m[1];answerMap[current]=[];continue;}
+      if(current&&!isEnd(line))answerMap[current].push(line);
+    }
+    questions.forEach(q=>{q.answer= (answerMap[q.number]||[]).join("\\n").trim();});
+    const sum=questions.reduce((s,q)=>s+(Number.isFinite(q.points)?q.points:0),0);
+    return {title:titleLine||"Đề kiểm tra",subject:subjectMatch?.[1]?.trim()||"Ngữ văn",grade:Number(gradeMatch?.[1])||8,duration:Number(durationMatch?.[1])||90,total:sum||10,questions,passages:passage?{"1":passage}:{}};
   }
   async function importWordFile(event){
     const file=event.target.files?.[0];event.target.value="";if(!file)return;
     const status=$("#oeImportMsg");status.textContent="Đang đọc và phân tích file Word...";
     try{
-      if(!/\.docx$/i.test(file.name))throw new Error("Hiện tại chỉ hỗ trợ file .docx. Mở mẫu .doc bằng Word và chọn Save As → .docx.");
+      if(!/\\.docx$/i.test(file.name))throw new Error("Hiện tại chỉ hỗ trợ file .docx. Mở mẫu Word và chọn Save As → .docx.");
       const mammoth=await loadMammoth(),arrayBuffer=await file.arrayBuffer(),result=await mammoth.extractRawText({arrayBuffer});
       const parsed=parseWordExam(result.value);
-      if(!parsed.questions.length)throw new Error("Không tìm thấy câu hỏi. Hãy giữ nguyên nhãn [CÂU: ...] trong mẫu Word.");
+      if(!parsed.questions.length)throw new Error("Không tìm thấy câu hỏi theo dạng “Câu 1. (0,5 điểm)”. Hãy kiểm tra lại tiêu đề câu trong Word.");
       const nums=parsed.questions.map(q=>q.number);if(new Set(nums).size!==nums.length)throw new Error("Phát hiện số câu bị trùng.");
       const bad=parsed.questions.find(q=>!q.prompt||!Number.isFinite(q.points)||q.points<=0);if(bad)throw new Error("Câu "+bad.number+" thiếu nội dung hoặc điểm tối đa hợp lệ.");
-      const invalid=parsed.questions.find(q=>(q.type==="single_choice"||q.type==="multiple_choice")&&(q.options.length<2||!q.answer));if(invalid)throw new Error("Câu "+invalid.number+" cần ít nhất 2 phương án và có dòng Đáp án.");
-      const missing=parsed.questions.find(q=>q.passageId&&!parsed.passages[q.passageId]);if(missing)throw new Error("Câu "+missing.number+" tham chiếu ngữ liệu "+missing.passageId+" chưa được khai báo.");
-      const sum=parsed.questions.reduce((s,q)=>s+q.points,0);if(parsed.total>0&&sum>parsed.total+0.0001)throw new Error("Tổng điểm các câu ("+sum+") vượt điểm tối đa của đề ("+parsed.total+").");
-      $("#oeTitle").value=parsed.title||file.name.replace(/\.docx$/i,"");$("#oeSubject").value=parsed.subject||$("#oeSubject").value;$("#oeGrade").value=String(Math.min(12,Math.max(1,parsed.grade)));$("#oeDuration").value=parsed.duration;$("#oeTotalPoints").value=parsed.total||10;$("#oePassage").value="";
+      const invalid=parsed.questions.find(q=>(q.type==="single_choice"||q.type==="multiple_choice")&&(q.options.length<2||!q.answer));if(invalid)throw new Error("Câu "+invalid.number+" được nhận diện là trắc nghiệm nhưng thiếu ít nhất 2 phương án hoặc đáp án ở phần hướng dẫn chấm.");
+      const sum=parsed.questions.reduce((s,q)=>s+q.points,0);if(parsed.total>0&&Math.abs(sum-parsed.total)>0.0001)throw new Error("Tổng điểm câu hỏi ("+sum+") chưa khớp tổng điểm suy ra ("+parsed.total+").");
+      $("#oeTitle").value=parsed.title||file.name.replace(/\\.docx$/i,"");$("#oeSubject").value=parsed.subject||"Ngữ văn";$("#oeGrade").value=String(Math.min(12,Math.max(1,parsed.grade)));$("#oeDuration").value=parsed.duration;$("#oeTotalPoints").value=parsed.total||10;$("#oePassage").value=parsed.questions.every(q=>q.passage)?parsed.questions[0].passage:"";
       const host=$("#oeQuestionBuilder");host.innerHTML="";
-      parsed.questions.forEach(q=>{let answerKey=q.answer;if(q.type==="multiple_choice")answerKey=q.answer.split(/[;,]/).map(x=>x.trim().toUpperCase());const cardData={type:q.type,prompt:q.prompt,points:q.points,options:q.options,answer_key:q.type==="essay"?(q.rubric||""):answerKey,passage:q.passage};addQuestionCard(cardData);});
-      status.textContent="Đã đọc "+parsed.questions.length+" câu · "+Object.keys(parsed.passages).length+" ngữ liệu · tổng "+sum+" điểm. Hãy kiểm tra và chỉnh sửa từng câu trước khi bấm Tạo đề.";
+      parsed.questions.forEach(q=>{let answerKey=q.answer;if(q.type==="multiple_choice")answerKey=q.answer.split(/[;,]/).map(x=>x.trim().toUpperCase());const cardData={type:q.type,prompt:q.prompt,points:q.points,options:q.options,answer_key:q.type==="essay"||q.type==="short_answer"?q.answer:answerKey,passage:q.passage};addQuestionCard(cardData);});
+      status.textContent="Đã đọc "+parsed.questions.length+" câu · "+(parsed.questions[0]?.passage?"1 ngữ liệu chung":"không có ngữ liệu chung")+" · tổng "+sum+" điểm. Nội dung đáp án đã được đưa vào trường đáp án/hướng dẫn chấm. Hãy xem trước và chỉnh sửa trước khi tạo đề.";
       msg("oeCreateMsg","Đã nhập nội dung từ Word vào trình soạn đề. Chưa lưu lên hệ thống.");
     }catch(error){status.textContent="Import chưa thành công: "+(error.message||error);msg("oeCreateMsg","File chưa được nhập. Thầy có thể sửa mẫu và thử lại.");}
   }
