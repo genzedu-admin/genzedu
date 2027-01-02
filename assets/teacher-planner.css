@@ -1,5 +1,5 @@
 
-.teacher-planner{max-width:1450px;margin:0 auto;padding:8px 0 32px}
+.teacher-planner{width:100%;max-width:none;margin:0;padding:8px 0 32px}
 .tp-top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
 .tp-back{border:1px solid #dbe7f3;background:#fff;color:#315f8d;border-radius:10px;padding:9px 13px;font:800 11px Nunito,sans-serif;cursor:pointer}
 .tp-heading h1{font:800 25px Mali,sans-serif;color:#174477;margin:0}.tp-heading p{font:12px Nunito,sans-serif;color:#8295aa;margin:5px 0 0}
