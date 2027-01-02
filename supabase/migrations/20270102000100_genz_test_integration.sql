@@ -112,7 +112,7 @@ begin
  if v_uid is null or not public.genztest_is_staff() then raise exception 'Bạn không có quyền tạo đề kiểm tra.'; end if;
  if length(trim(coalesce(p_title,'')))<3 or p_grade not between 1 and 12 or p_duration not between 1 and 300 then raise exception 'Thông tin đề kiểm tra không hợp lệ.'; end if;
  if jsonb_typeof(p_questions)<>'array' or jsonb_array_length(p_questions)=0 then raise exception 'Đề phải có ít nhất một câu hỏi.'; end if;
- loop v_code:=upper(substr(encode(gen_random_bytes(6),'hex'),1,8)); exit when not exists(select 1 from genztest_exams where access_code=v_code); end loop;
+ loop v_code:=upper(substr(replace(gen_random_uuid()::text,'-',''),1,8)); exit when not exists(select 1 from genztest_exams where access_code=v_code); end loop;
  insert into genztest_exams(owner_id,title,subject,grade,duration_minutes,status,access_code,public_access)
  values(v_uid,trim(p_title),trim(p_subject),p_grade,p_duration,'live',v_code,true) returning * into v_exam;
  for v_q in select value from jsonb_array_elements(p_questions) loop
