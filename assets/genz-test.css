@@ -10,3 +10,35 @@
 .genztest-page .online-card button{cursor:pointer}.genztest-page .online-code{display:inline-block;padding:12px 18px;border-radius:12px;background:#edf4ff;color:#1749a2;font-size:27px;font-weight:900;letter-spacing:4px}.genztest-page .online-q{padding:15px;border:1px solid #e2eaf2;border-radius:12px;margin:12px 0;background:#fff}.genztest-page .online-q label{display:flex;align-items:flex-start;font-weight:500}
 .genztest-page .online-timer{font-size:28px;font-weight:900;color:#148052;font-variant-numeric:tabular-nums}.genztest-page .online-table{width:100%;border-collapse:collapse}.genztest-page .online-table td,.genztest-page .online-table th{padding:9px;border-bottom:1px solid #e8edf4;text-align:left;font-size:12px}.genztest-page .table-wrap{overflow-x:auto}
 @media(max-width:650px){.genztest-hero{padding:20px;align-items:flex-start}.genztest-hero h1{font-size:24px}.genztest-mark{width:50px;height:50px}.genztest-page .online-grid{grid-template-columns:1fr}.genztest-tabs button{flex:1}}
+
+
+/* GenZ Test · internal delivery and guest sharing */
+.genztest-page .oe-section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.genztest-page .oe-section-head h2{margin:4px 0;color:#174477;font:800 19px "Mali",sans-serif}
+.genztest-page .oe-section-head p,.genztest-page .oe-muted{margin:4px 0;color:#8294a8;font-size:12px;line-height:1.65}
+.genztest-page .oe-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.genztest-page .oe-assign-panel,.genztest-page .oe-share-panel{margin-top:14px;padding:17px;border:1px solid #dce9f5;border-radius:14px;background:linear-gradient(145deg,#f8fbff,#eef6ff)}
+.genztest-page .oe-assign-panel>label{display:grid;gap:7px;margin:12px 0;color:#526d89;font-size:12px;font-weight:800}
+.genztest-page .oe-student-picker{max-height:290px;overflow:auto;padding:10px 12px;border:1px solid #dce7f1;border-radius:12px;background:#fff;margin:12px 0}
+.genztest-page .oe-student-option{display:flex!important;align-items:center!important;gap:10px!important;padding:8px 2px;border-bottom:1px solid #edf2f7}
+.genztest-page .oe-student-option:last-child{border-bottom:0}
+.genztest-page .oe-student-option input,.genztest-page .oe-check-all input{width:17px!important;height:17px;flex:none}
+.genztest-page .oe-student-option span{display:grid;gap:2px}
+.genztest-page .oe-student-option small{font-size:10px;color:#91a0b1}
+.genztest-page .oe-check-all{display:flex!important;align-items:center!important;gap:9px!important}
+.genztest-page .oe-assigned-item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid #e9f0f7}
+.genztest-page .oe-assigned-item:last-child{border-bottom:0}
+.genztest-page .oe-assigned-item p{margin:4px 0;color:#6d8197;font-size:12px}
+.genztest-page .oe-assigned-item small{color:#8799ad;font-size:11px}
+.genztest-page .oe-status-done{padding:7px 10px;border-radius:9px;background:#eaf8f0;color:#238451;font-size:11px;font-weight:800}
+.genztest-page .oe-share-panel h3{margin:5px 0;color:#174477}
+.genztest-page .oe-share-panel p{font-size:12px;line-height:1.6}
+.genztest-page .oe-share-url{overflow-wrap:anywhere}
+.genztest-page .oe-qr{display:inline-block;padding:12px;margin:8px 0;border-radius:13px;background:#fff;border:1px solid #e3edf6}
+.genztest-page .online-card button,.genztest-page .oe-assign-panel button{font:800 12px "Mali",sans-serif!important;border-radius:11px!important;padding:10px 15px!important;transition:transform .18s ease,box-shadow .18s ease,background .18s ease!important}
+.genztest-page .online-card button:hover,.genztest-page .oe-assign-panel button:hover{transform:translateY(-1px);box-shadow:0 6px 16px #246fc126}
+.genztest-page .online-card button.primary,.genztest-page .oe-assign-panel button.primary{background:linear-gradient(135deg,#347fc8,#2469b3)!important;color:#fff!important;border:1px solid #2469b3!important}
+.genztest-page .online-card button.secondary,.genztest-page .oe-assign-panel button.secondary{background:#fff!important;color:#286db1!important;border:1px solid #cfe0f0!important}
+.genztest-page .online-card button.danger{background:#fff5f4!important;color:#b42318!important;border:1px solid #f1c5c1!important}
+.genztest-page .online-card button:disabled,.genztest-page .oe-assign-panel button:disabled{opacity:.48;cursor:not-allowed;transform:none;box-shadow:none}
+@media(max-width:650px){.genztest-page .oe-assigned-item{align-items:flex-start;flex-direction:column}.genztest-page .oe-section-head{align-items:flex-start}.genztest-page .oe-actions button{flex:1 1 auto}}
