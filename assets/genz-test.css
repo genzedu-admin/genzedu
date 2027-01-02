@@ -50,3 +50,6 @@
 #myClassGenZAssigned .oe-assigned-item small{color:#8799ad;font-size:11px}
 #myClassGenZAssigned .oe-assigned-item button{padding:9px 13px;border-radius:10px}
 @media(max-width:650px){#myClassGenZAssigned .oe-assigned-item{align-items:flex-start;flex-direction:column}}
+
+.genztest-page .oe-danger{border-color:#f2c7c7!important;color:#b42318!important;background:#fff7f7!important}
+.genztest-page .oe-danger:hover{background:#feecec!important}
