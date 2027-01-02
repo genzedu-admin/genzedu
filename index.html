@@ -2237,6 +2237,7 @@ supabase.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){setSi
 const {data,error}=await supabase.auth.getSession();if(error)message(error.message,true);else await applySession(data.session);
 </script>
 <script src="./assets/teacher-planner.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="./assets/online-exam.js"></script>
 <script src="./assets/genz-test.js"></script>
 
