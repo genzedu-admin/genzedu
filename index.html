@@ -1155,7 +1155,7 @@ function renderLoginState(){
  if(valid)renderGreeting();
 }
 const loginModal=document.getElementById('loginModal');
-function openLogin(){loginModal.classList.add('show');document.getElementById('loginEmail').focus();}
+function openLogin(){loginModal.classList.add('show');document.getElementById('loginId').focus();}
 function closeLogin(){loginModal.classList.remove('show');document.getElementById('loginForm').reset();}
 document.getElementById('loginOpen').addEventListener('click',openLogin);
 document.getElementById('loginClose').addEventListener('click',closeLogin);
