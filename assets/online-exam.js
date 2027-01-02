@@ -51,7 +51,7 @@
     const answerLines=answerStart>=0?lines.slice(answerStart+1):[];
     const questionRx=/^Câu\s+(\d+)\s*[.:)]?\s*(?:\(([0-9]+(?:[.,][0-9]+)?)\s*điểm\))?/i;
     const isEnd=x=>/^—+\s*HẾT\s*—*$/i.test(x)||/^HẾT$/i.test(x);
-    const titleLine=paperLines.find(x=>/^(KIỂM TRA|ĐỀ KIỂM TRA|BÀI KIỂM TRA)/i.test(x));
+    const titleLine=paperLines.find(x=>/^(?!ĐỀ KIỂM TRA MÔN)(KIỂM TRA|ĐỀ KIỂM TRA|BÀI KIỂM TRA)/i.test(x));
     const durationLine=paperLines.find(x=>/Thời gian làm bài/i.test(x))||"";
     const gradeMatch=durationLine.match(/LỚP\s*(\d{1,2})/i);
     const durationMatch=durationLine.match(/(\d+)\s*phút/i);
@@ -102,7 +102,7 @@
       const sum=parsed.questions.reduce((s,q)=>s+q.points,0);if(parsed.total>0&&Math.abs(sum-parsed.total)>0.0001)throw new Error("Tổng điểm câu hỏi ("+sum+") chưa khớp tổng điểm suy ra ("+parsed.total+").");
       $("#oeTitle").value=parsed.title||file.name.replace(/\.docx$/i,"");$("#oeSubject").value=parsed.subject||"Ngữ văn";$("#oeGrade").value=String(Math.min(12,Math.max(1,parsed.grade)));$("#oeDuration").value=parsed.duration;$("#oeTotalPoints").value=parsed.total||10;$("#oePassage").value=parsed.questions.every(q=>q.passage)?parsed.questions[0].passage:"";
       const host=$("#oeQuestionBuilder");host.innerHTML="";
-      parsed.questions.forEach(q=>{let answerKey=q.answer;if(q.type==="multiple_choice")answerKey=q.answer.split(/[;,]/).map(x=>x.trim().toUpperCase());const cardData={type:q.type,prompt:q.prompt,points:q.points,options:q.options,answer_key:q.type==="essay"||q.type==="short_answer"?q.answer:answerKey,passage:q.passage};addQuestionCard(cardData);});
+      parsed.questions.forEach(q=>{let answerKey=q.answer;if(q.type==="single_choice"||q.type==="multiple_choice"){const matched=q.answer.match(/Đáp án\\s*:\\s*([A-D](?:\\s*[,;]\\s*[A-D])*)/i);answerKey=(matched?matched[1]:q.answer.trim().split(/\\r?\\n/)[0]).trim();if(q.type==="multiple_choice")answerKey=answerKey.split(/[;,]/).map(x=>x.trim().toUpperCase());}const cardData={type:q.type,prompt:q.prompt,points:q.points,options:q.options,answer_key:q.type==="essay"||q.type==="short_answer"?q.answer:answerKey,passage:q.passage};addQuestionCard(cardData);});
       status.textContent="Đã đọc "+parsed.questions.length+" câu · "+(parsed.questions[0]?.passage?"1 ngữ liệu chung":"không có ngữ liệu chung")+" · tổng "+sum+" điểm. Nội dung đáp án đã được đưa vào trường đáp án/hướng dẫn chấm. Hãy xem trước và chỉnh sửa trước khi tạo đề.";
       msg("oeCreateMsg","Đã nhập nội dung từ Word vào trình soạn đề. Chưa lưu lên hệ thống.");
     }catch(error){status.textContent="Import chưa thành công: "+(error.message||error);msg("oeCreateMsg","File chưa được nhập. Thầy có thể sửa mẫu và thử lại.");}
