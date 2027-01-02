@@ -8,8 +8,14 @@
   const db=()=>window.genzeduSupabase;
   const isStaff=()=>!!(window.genzeduCurrentUserId&&(window.genzeduCurrentIsOwner===true||(window.genzeduCurrentApproved===true&&(window.genzeduCurrentIsTeacher===true||window.genzeduCurrentIsAdmin===true))));
   const msg=(id,s)=>{const el=$("#"+id)||document.querySelector('[data-oe-file-state="'+id.replace("oe-file-state-","")+'"]');if(el)el.textContent=s;};
+  let initialized=false,initAttempts=0;
   function init(){
-    const exam=$("#view-exams"),student=$("#view-student"),teacher=$("#view-teacher");if(!exam||!student||!teacher)return;
+    if(initialized)return;
+    const exam=$("#view-exams"),student=$("#view-student"),teacher=$("#view-teacher");
+    if(!exam||!student||!teacher){
+      if(initAttempts++<20)setTimeout(init,250);
+      return;
+    }
     const creator=document.createElement("div");creator.className="online-card";creator.innerHTML='<span class="eyebrow">KIỂM TRA TRỰC TUYẾN</span><h2>Tạo đề kiểm tra</h2><div class="online-grid"><label>Tên đề<input id="oeTitle" placeholder="Kiểm tra Ngữ văn"></label><label>Môn học<input id="oeSubject" value="Ngữ văn"></label><label>Khối lớp<select id="oeGrade">'+Array.from({length:12},(_,i)=>'<option>'+(i+1)+'</option>').join("")+'</select></label><label>Thời lượng (phút)<input id="oeDuration" type="number" min="1" max="300" value="45"></label></div><label>Ngữ liệu chung cho cả bài (không bắt buộc)<textarea id="oePassage" rows="8" placeholder="Nhập hoặc dán văn bản, đoạn trích, bài thơ hoặc tư liệu dùng chung cho toàn bộ câu hỏi..."></textarea></label><div id="oeQuestionBuilder"></div><p><button type="button" class="secondary" id="oeAddQuestion">+ Thêm câu hỏi</button> <button type="button" class="primary" id="oeCreate">Tạo đề trực tuyến</button> <span id="oeCreateMsg"></span></p><div id="oeCode"></div>';
     exam.prepend(creator);
     const examManager=document.createElement("div");examManager.className="online-card";examManager.innerHTML='<h2>Đề kiểm tra đã tạo</h2><button type="button" class="secondary" id="oeReloadExams">Làm mới danh sách</button><div id="oeExamList"></div>';exam.after(examManager);
@@ -19,6 +25,7 @@
     $("#oeCreate").onclick=createExam;$("#oeAddQuestion").onclick=()=>addQuestionCard();$("#oeReloadExams").onclick=loadExamList;addQuestionCard();$("#oeStart").onclick=startExam;$("#oeSubmit").onclick=()=>{if(confirm("Em chắc chắn muốn nộp bài?"))submit(false);};$("#oeRefresh")?.addEventListener("click",loadResults);
     document.addEventListener("change",e=>{if(e.target.matches("[data-oe-answer],[data-oe-file]"))saveAnswer(e.target);});document.addEventListener("input",e=>{if(e.target.matches("[data-oe-answer]"))saveAnswer(e.target);});
     document.addEventListener("genzedu-user-changed",()=>{creator.classList.toggle("hidden",!isStaff());examManager.classList.toggle("hidden",!isStaff());if(isStaff()){loadResults();loadExamList();}});creator.classList.toggle("hidden",!isStaff());examManager.classList.toggle("hidden",!isStaff());if(isStaff()){loadResults();loadExamList();}restore();const directCode=new URLSearchParams(window.location.search).get("exam");if(directCode){$("#oeAccessCode").value=directCode.toUpperCase();if(typeof window.showGenZTestTab==="function")window.showGenZTestTab("student");if(typeof window.showAppPage==="function")window.showAppPage("test");}
+    initialized=true;
   }
   function addQuestionCard(q=null){
     const host=$("#oeQuestionBuilder"),n=host.children.length+1,card=document.createElement("article");card.className="online-q oe-builder-q";if(q?.id)card.dataset.qId=q.id;
@@ -81,5 +88,6 @@
     });
   }
   $("#oeRows").addEventListener("click",e=>{const b=e.target.closest("[data-oe-open]");if(b)openAttempt(b.dataset.oeOpen);});
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+  document.addEventListener("genzedu-user-changed",()=>{if(!initialized)init();});
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
