@@ -58,7 +58,7 @@
       const findLine=(prefix)=>s.lines.findIndex(x=>new RegExp("^"+prefix+"\\s*:","i").test(x));
       const field=(prefix)=>{const i=findLine(prefix);return i<0?"":s.lines[i].replace(new RegExp("^"+prefix+"\\s*:\\s*","i"),"").trim();};
       const pIndex=findLine("Nội dung"),pEnd=s.lines.findIndex((x,i)=>i>(pIndex<0?-1:pIndex)&&(/^[A-D][.)]\s/i.test(x)||/^(Đáp án|Điểm tối đa|Mức độ|Ngữ liệu|Hướng dẫn chấm)\s*:/i.test(x)));
-      const prompt=pIndex<0?"":[s.lines[pIndex].replace(/^Nội dung\s*:\s*/i,""),...s.lines.slice(pIndex+1,pEnd<0?s.lines.length:pEnd)].filter(Boolean)].join("\n").trim();
+      const prompt=pIndex<0?"":[s.lines[pIndex].replace(/^Nội dung\s*:\s*/i,""),...s.lines.slice(pIndex+1,pEnd<0?s.lines.length:pEnd)].filter(Boolean).join("\n").trim();
       const answer=field("Đáp án"),pointsText=field("Điểm tối đa").replace(",", "."),points=Number(pointsText),passageId=field("Ngữ liệu");
       const rubricIndex=findLine("Hướng dẫn chấm"),rubric=rubricIndex<0?"":s.lines.slice(rubricIndex+1).filter(x=>!/^Điểm tối đa\s*:/i.test(x)&&!/^Mức độ\s*:/i.test(x)).join("\n").trim();
       return {number,type,prompt,options:options.map(x=>x.text),answer,points,passage:passageId?passages[passageId]||"": "",passageId,rubric};
